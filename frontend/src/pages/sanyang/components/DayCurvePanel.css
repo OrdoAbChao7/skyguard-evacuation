@@ -1,0 +1,93 @@
+.sy-daycurve { padding: 14px; }
+.sy-daycurve-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sy-daycurve-head h2 { margin: 0; font: 600 14px var(--font-display); word-break: keep-all; }
+.sy-daycurve-head small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+.sy-daycurve-tag {
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  color: var(--warn);
+  font: 9px var(--font-mono);
+  white-space: nowrap;
+}
+
+.sy-daycurve-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  margin: 12px 0 0;
+}
+.sy-daycurve-stats div {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+}
+.sy-daycurve-stats dt { color: var(--muted); font-size: 9px; }
+.sy-daycurve-stats dd {
+  margin: 2px 0 0;
+  font: 600 12px var(--font-mono);
+  color: var(--text);
+}
+
+.sy-daycurve-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+}
+.sy-daycurve-grid { stroke: var(--line); stroke-width: 1; }
+.sy-daycurve-tick { fill: var(--faint); font: 8px var(--font-mono); }
+.sy-daycurve-band { fill: rgba(242, 193, 92, .10); }
+.sy-daycurve-band.is-evening { fill: rgba(255, 107, 129, .12); }
+.sy-daycurve-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.sy-daycurve-line.is-overnight {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.sy-daycurve-point { fill: var(--accent-text); stroke: var(--accent); stroke-width: 2; }
+.sy-daycurve-label {
+  fill: var(--text);
+  font: 8.5px var(--font-sans);
+  paint-order: stroke;
+  stroke: var(--panel-2);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.sy-daycurve-bands {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 9px;
+}
+.sy-daycurve-bands li { display: flex; align-items: center; gap: 6px; }
+.sy-daycurve-bands i {
+  width: 12px;
+  height: 8px;
+  flex: none;
+  border: 1px solid var(--border);
+  background: rgba(242, 193, 92, .18);
+}
+.sy-daycurve-bands li[data-band='evening'] i { background: rgba(255, 107, 129, .20); }
+
+.sy-daycurve-note {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}

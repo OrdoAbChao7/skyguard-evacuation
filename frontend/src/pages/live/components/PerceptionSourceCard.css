@@ -1,0 +1,101 @@
+/* 感知数据源：与 P2 其他中列卡片一致的深色面板，不新增颜色变量。 */
+.perception-source-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.perception-source-card > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.perception-source-card > header span {
+  color: var(--accent);
+  font: 9px var(--font-mono);
+  letter-spacing: .08em;
+}
+.perception-source-card > header h2 {
+  margin: 2px 0 10px;
+  color: var(--text);
+  font-size: 14px;
+}
+.perception-source-card > header small {
+  color: var(--muted);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.perception-source-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+.perception-source-list > div {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+.perception-source-list dt {
+  color: var(--muted);
+  font-size: 10px;
+}
+.perception-source-list dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 10px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.perception-source-card .is-muted { color: var(--muted); }
+.perception-source-card .is-ok { color: var(--ok); }
+.perception-source-card .is-bad { color: var(--bad); }
+
+.perception-source-dependency {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+  padding: 9px 10px;
+  border-left: 2px solid var(--ok);
+  background: color-mix(in srgb, var(--ok) 6%, var(--panel-2));
+}
+.perception-source-dependency > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.perception-source-dependency span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.perception-source-dependency strong {
+  font: 650 14px var(--font-display);
+}
+.perception-source-dependency p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.perception-source-url {
+  color: var(--accent) !important;
+  font-family: var(--font-mono);
+}
+
+.perception-source-note {
+  margin: 8px 0 0;
+  color: var(--faint);
+  font-size: 9px;
+}
+
+@media (max-width: 720px) {
+  .perception-source-list > div { grid-template-columns: 1fr; gap: 2px; }
+}

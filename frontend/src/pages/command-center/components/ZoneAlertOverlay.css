@@ -1,0 +1,11 @@
+/* 覆盖层与主 SVG 完全重合；不接收指针事件，不影响地图拖拽缩放。 */
+.cc-map-wrap > .zone-alert-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+/* 覆盖层只做视觉提示：不得拦截地图拖拽 / 缩放 / 点选。 */
+.zone-alert-overlay .map-region { pointer-events: none; }

@@ -1,0 +1,173 @@
+.plan-page { min-height: 100vh; background: var(--bg); color: var(--text); }
+.plan-content { width: min(1900px, calc(100% - 36px)); margin: 0 auto; padding: 22px 0 36px; }
+.plan-heading, .plan-panel > header { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.plan-heading { margin-bottom: 16px; }
+.plan-heading > div > span, .plan-panel header span { color: var(--accent); font: 10px var(--font-mono); }
+.plan-heading h1 { margin: 4px 0; font: 600 27px var(--font-display); }
+.plan-heading p, .plan-panel header small, .plan-data-note, .plan-footnote, .plan-disclaimer { color: var(--muted); font-size: 11px; }
+.plan-heading p { margin: 0; }
+.plan-heading > strong { padding: 9px 12px; border: 1px solid var(--border); background: var(--panel); font: 12px var(--font-mono); }
+.plan-heading > strong[data-state="REJECT"] { color: var(--bad); border-color: var(--bad); }
+.plan-heading > strong[data-state="DEGRADED"] { color: var(--degraded); }
+.plan-error { padding: 10px; color: var(--bad); border-left: 2px solid var(--bad); background: var(--panel); }
+.plan-columns { display: grid; grid-template-columns: minmax(330px, 420px) minmax(560px, 1fr) minmax(300px, 400px); align-items: start; gap: 12px; }
+.plan-panel { min-width: 0; padding: 14px; border: 1px solid var(--border); background: var(--panel); }
+.plan-panel h2 { margin: 3px 0 0; font: 600 16px var(--font-display); }
+.plan-inputs { display: grid; gap: 12px; }
+.plan-field-row { display: grid; grid-template-columns: 1.3fr .7fr; gap: 9px; }
+.plan-field { display: grid; gap: 5px; color: var(--muted); font-size: 11px; }
+.plan-field input { min-width: 0; padding: 9px; border: 1px solid var(--border); color: var(--text); background: var(--panel-2); }
+.plan-field-static { display: flex; align-items: baseline; gap: 8px; margin: 0; color: var(--muted); font-size: 11px; }
+.plan-field-static span { flex: 0 0 auto; }
+.plan-field-static b { color: var(--text); font-size: 12px; font-weight: 500; }
+.plan-data-note { margin: 0; padding: 8px; border-left: 2px solid var(--warn); background: var(--panel-2); }
+/* 闸口失效 / 局部区域封控勾选：默认折叠，只在展开时渲染选项网格。 */
+.plan-scenario { padding: 10px; border: 1px solid var(--border); background: var(--panel-2); }
+.plan-check { display: flex; align-items: flex-start; gap: 9px; }
+.plan-check input, .plan-option input { accent-color: var(--accent); }
+.plan-check span, .plan-option span { display: grid; gap: 3px; }
+.plan-check small, .plan-option small { color: var(--muted); font-size: 10px; }
+.plan-expand { margin: 8px 0 0 24px; padding: 0; border: 0; color: var(--accent); background: transparent; cursor: pointer; font-size: 11px; }
+.plan-options { margin: 9px 0 0 24px; }
+.plan-shortcuts { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+.plan-shortcuts button { padding: 5px 8px; border: 1px solid var(--border); color: var(--muted); background: transparent; cursor: pointer; font-size: 10px; }
+.plan-shortcuts button:hover { border-color: var(--accent); color: var(--accent); }
+.plan-option-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; max-height: 250px; overflow: auto; }
+.plan-option { display: flex; align-items: flex-start; min-width: 0; gap: 6px; padding: 6px; border: 1px solid var(--border); font-size: 10px; }
+.plan-option > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.plan-option i { color: var(--faint); font-size: 9px; font-style: normal; }
+.plan-option i[data-gate-state="restricted"] { color: var(--warn); }
+.plan-option i[data-gate-state="closed"] { color: var(--bad); }
+.plan-option i[data-gate-state="unknown"] { color: var(--muted); }
+.plan-selection-note { margin: 0; padding: 7px 8px; border-left: 2px solid var(--border); color: var(--muted); font-size: 10px; line-height: 1.6; }
+.plan-selection-note[data-selection="active"] { border-left-color: var(--accent); }
+.plan-map-source { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.plan-map-source[data-source="selection"] { color: var(--accent); }
+.plan-middle { display: grid; gap: 12px; }
+.plan-rules-wrap, .plan-matrix-wrap { overflow: auto; min-width: 0; margin-top: 12px; }
+.plan-rules, .plan-matrix table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.plan-rules th, .plan-matrix th { padding: 9px 7px; color: var(--muted); background: var(--panel-2); text-align: left; }
+.plan-rules td, .plan-matrix td { padding: 9px 7px; border-top: 1px solid var(--border); }
+.plan-rules tr[data-reject="true"] { color: var(--bad); background: color-mix(in srgb, var(--bad) 7%, var(--panel)); }
+.plan-rules tr[data-reject="true"] td:first-child { font-weight: 700; }
+.plan-footnote { margin: 10px 0 0; }
+/* 优先级规则表折叠为一行；默认收起，避免静态内容占据中间列首屏。 */
+.plan-priority { padding: 10px 14px; }
+.plan-priority-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left;
+}
+.plan-priority-toggle > span { color: var(--accent); font: 10px var(--font-mono); white-space: nowrap; }
+.plan-priority-toggle > strong { flex: 1; min-width: 0; color: var(--text); font-size: 11px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plan-priority-toggle > i { color: var(--muted); font-size: 10px; font-style: normal; white-space: nowrap; }
+.plan-priority-toggle:hover > i { color: var(--accent); }
+.plan-matrix td { white-space: nowrap; }
+.plan-matrix td:nth-child(3) { color: var(--warn); }
+.plan-matrix header button { padding: 6px 9px; border: 1px solid var(--border); color: var(--text); background: var(--panel-2); cursor: pointer; }
+.plan-matrix header button:disabled { opacity: .55; cursor: wait; }
+.plan-matrix td[data-state="NORMAL"] { color: var(--ok); }
+.plan-matrix td[data-state="REROUTE"] { color: var(--warn); }
+.plan-matrix td[data-state="DEGRADED"] { color: var(--degraded); }
+.plan-matrix td[data-state="REJECT"] { color: var(--bad); }
+.plan-cell-error { display: block; max-width: 220px; margin-top: 3px; color: var(--bad); white-space: normal; }
+.plan-cell-measure { display: block; max-width: 220px; margin-top: 3px; color: var(--accent); font-size: 9px; white-space: normal; }
+.plan-map .cc-map { display: block; width: 100%; min-height: 430px; height: min(58vh, 620px); }
+.plan-region-options { margin-top: 9px; }
+.plan-conclusion { display: grid; gap: 12px; }
+.plan-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.plan-counts > div { display: grid; gap: 4px; padding: 9px; border: 1px solid var(--border); background: var(--panel-2); }
+.plan-counts span, .plan-result > span { color: var(--muted); font-size: 10px; }
+.plan-counts strong { font: 600 22px var(--font-display); }
+.plan-counts [data-kind="feasible"] strong { color: var(--ok); }
+.plan-counts [data-kind="degraded"] strong { color: var(--degraded); }
+.plan-counts [data-kind="rejected"] strong { color: var(--bad); }
+.plan-result, .plan-findings { padding-top: 10px; border-top: 1px solid var(--border); }
+.plan-result { display: grid; gap: 7px; }
+.plan-result > strong { font-size: 16px; }
+.plan-result p, .plan-result small, .plan-findings p, .plan-findings li { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.plan-result p, .plan-findings p { margin: 0; }
+.plan-findings h3 { margin: 0 0 7px; font-size: 12px; }
+.plan-findings ul { display: grid; gap: 5px; margin: 0; padding-left: 18px; }
+.plan-empty { color: var(--faint) !important; }
+.plan-research { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.plan-research article { padding: 14px; border: 1px solid var(--border); background: var(--panel); }
+.plan-research article > span { color: var(--accent); font: 9px var(--font-mono); }
+.plan-research h2 { margin: 4px 0 8px; font-size: 14px; }
+.plan-research p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.plan-research strong { display: block; margin-bottom: 6px; color: var(--text); }
+/* 仅剩一张卡片时铺满整行，避免右侧留空；仍保留两列栅格以便后续扩展。 */
+.plan-research > article:only-child { grid-column: 1 / -1; }
+.plan-limits { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.plan-disclaimer { margin: 14px 0 0; }
+.plan-field input[aria-invalid="true"] { border-color: var(--bad); }
+.plan-matrix tr[data-state="REJECT"] td { background: color-mix(in srgb, var(--bad) 7%, var(--panel)); }
+.plan-matrix td[data-state="PENDING"] { color: var(--muted); }
+.plan-advice-toggle { padding: 5px 8px; border: 1px solid var(--bad); color: var(--bad); background: transparent; font-size: 10px; cursor: pointer; }
+.plan-advice-toggle:hover { background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.plan-advice-row > td { padding: 10px; white-space: normal; background: var(--panel-2); }
+.plan-advice { display: grid; gap: 10px; }
+.plan-advice h3 { margin: 0; font-size: 12px; }
+.plan-advice-block { display: grid; gap: 6px; }
+.plan-advice-block ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.plan-advice-block li { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 8px; border: 1px solid var(--border); background: var(--panel); }
+.plan-advice-block li > div { display: grid; min-width: 0; gap: 4px; }
+.plan-advice-block li strong { font-size: 12px; }
+.plan-advice-block li small { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.plan-advice-block li code { color: var(--accent); font: 10px var(--font-mono); }
+.plan-advice-block p { margin: 0; font-size: 11px; line-height: 1.5; }
+.plan-advice-apply { flex: 0 0 auto; padding: 6px 9px; border: 1px solid var(--accent); color: var(--accent); background: transparent; font-size: 10px; cursor: pointer; }
+.plan-advice-apply:disabled { opacity: .5; border-color: var(--border); color: var(--muted); cursor: not-allowed; }
+.plan-advice-all { justify-self: start; padding: 8px 12px; border: 1px solid var(--warn); color: var(--warn); background: transparent; font-weight: 600; cursor: pointer; }
+.plan-advice-all:disabled { opacity: .5; border-color: var(--border); color: var(--muted); cursor: not-allowed; }
+.plan-readonly-note { margin: 0 0 12px; color: var(--muted); font-size: 11px; }
+.plan-readonly-note summary { color: var(--accent); cursor: pointer; font-size: 12px; }
+.plan-readonly-note p { margin: 5px 0 0; padding: 10px 0 0 16px; border-left: 2px solid var(--border); font-size: 11px; line-height: 1.55; }
+.plan-field-with-echo { display: flex; align-items: center; min-width: 0; gap: 6px; }
+.plan-field-with-echo input { flex: 1; min-width: 0; }
+.plan-field-echo { flex: 0 0 auto; color: var(--ok); font-size: 9px; white-space: nowrap; }
+.plan-field-echo[data-valid="false"] { color: var(--bad); }
+.plan-capacity-note { padding: 9px; border: 1px solid var(--border); border-left: 2px solid var(--warn); background: var(--panel-2); }
+.plan-capacity-note strong { color: var(--warn); font-size: 11px; }
+.plan-capacity-note p { margin: 5px 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.plan-capacity-note b { color: var(--text); }
+.plan-capacity-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.plan-capacity-actions button { padding: 6px 8px; border: 1px solid var(--warn); color: var(--warn); background: transparent; font-size: 10px; cursor: pointer; }
+.plan-capacity-actions button:hover { background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.plan-capacity-actions button:disabled { opacity: .5; cursor: wait; }
+.plan-matrix-scope { margin: 10px 0 0; padding: 9px 10px; border-left: 3px solid var(--warn); background: color-mix(in srgb, var(--warn) 7%, var(--panel-2)); color: var(--muted); font-size: 11px; line-height: 1.6; }
+.plan-matrix-scope strong { color: var(--text); }
+.plan-matrix-param { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+.plan-matrix-applied { margin: 10px 0 0; padding: 7px 8px; border-left: 2px solid var(--accent); background: var(--panel-2); color: var(--muted); font-size: 10px; }
+.plan-matrix td.plan-advice-cell { min-width: 240px; white-space: normal; }
+.plan-advice-inline { display: grid; gap: 5px; }
+.plan-advice-headline { display: block; max-width: 280px; overflow: hidden; color: var(--bad); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.plan-advice-inline-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.plan-advice-inline-actions .plan-advice-apply, .plan-advice-inline-actions .plan-advice-toggle { padding: 4px 6px; font-size: 9px; }
+.plan-advice-inline-actions .plan-advice-toggle { border-color: var(--border); color: var(--muted); }
+.plan-advice-inline-actions .plan-advice-toggle:hover { background: var(--panel-2); }
+.plan-cell-plan-diff { display: block; color: var(--warn); font-size: 9px; white-space: normal; }
+@media (max-width: 1250px) { .plan-columns { grid-template-columns: minmax(290px, .85fr) minmax(420px, 1.15fr); }.plan-conclusion { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }.plan-conclusion > header, .plan-conclusion > .plan-counts { grid-column: 1 / -1; } }
+/* 「生成预案」按钮与执行反馈（自动重算保留，按钮给出显式结果）。 */
+.plan-run-bar { display: grid; gap: 8px; margin-top: 4px; }
+.plan-run {
+  min-height: 40px;
+  border: 1px solid var(--accent);
+  color: var(--accent-text);
+  background: var(--accent);
+  font: 600 12px var(--font-sans);
+  font-weight: 700;
+  cursor: pointer;
+}
+.plan-run:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 80%, var(--panel)); }
+.plan-run:disabled { opacity: .55; cursor: wait; }
+.plan-run-feedback {
+  padding: 7px 9px;
+  border-left: 2px solid var(--border);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.plan-run-feedback[data-state="ok"] { border-color: var(--ok); color: var(--ok); }
+.plan-run-feedback[data-state="warn"] { border-color: var(--warn); color: var(--warn); }
+.plan-run-feedback[data-state="error"] { border-color: var(--bad); color: var(--bad); }
+@media (max-width: 780px) { .plan-content { width: calc(100% - 20px); padding-top: 14px; }.plan-columns { grid-template-columns: 1fr; }.plan-conclusion { grid-column: auto; grid-template-columns: 1fr; }.plan-conclusion > header, .plan-conclusion > .plan-counts { grid-column: auto; }.plan-field-row { grid-template-columns: 1fr 1fr; }.plan-research { grid-template-columns: 1fr; } }

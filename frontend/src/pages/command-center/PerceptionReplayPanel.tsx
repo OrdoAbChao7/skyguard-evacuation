@@ -12,8 +12,10 @@ import type { PerceptionDisplayDetail, PerceptionFrame, PerceptionFrameQuality }
 import './PerceptionReplayPanel.css';
 
 interface Props {
-  /** 要回放的展示包 ID；默认使用仓库内的 CityStreet 示例包。 */
+  /** 要回放的展示包 ID；展示包缺失时面板明确显示不可用，不回退到合成数据。 */
   packageId?: string;
+  /** 外层容器已提供标题时，隐藏组件自带的标题行（徽章保留）。 */
+  hideOwnHeader?: boolean;
 }
 
 const PLAYBACK_INTERVAL_MS = 250;
@@ -31,7 +33,7 @@ function formatSeconds(ms: number): string {
   return `${(ms / 1000).toFixed(2)}s`;
 }
 
-export default function PerceptionReplayPanel({ packageId = 'citystreet-display' }: Props) {
+export default function PerceptionReplayPanel({ packageId = 'citystreet-display', hideOwnHeader = false }: Props) {
   const [display, setDisplay] = useState<PerceptionDisplayDetail | null>(null);
   const [frames, setFrames] = useState<PerceptionFrame[]>([]);
   const [index, setIndex] = useState(0);
@@ -106,8 +108,8 @@ export default function PerceptionReplayPanel({ packageId = 'citystreet-display'
   if (loading) {
     return (
       <section className="cc-panel perception-panel" aria-label="感知回放">
-        <div className="perception-head">
-          <h4>感知回放 · 单机位派生数据</h4>
+        <div className={`perception-head${hideOwnHeader ? ' is-headerless' : ''}`}>
+          {hideOwnHeader ? null : <h4>感知回放 · 单机位派生数据</h4>}
           <span className="perception-badge perception-badge-demo">DEMO 回放</span>
         </div>
         <p className="cc-muted">正在读取回放展示包…</p>
@@ -118,8 +120,8 @@ export default function PerceptionReplayPanel({ packageId = 'citystreet-display'
   if (error || !display || frames.length === 0) {
     return (
       <section className="cc-panel perception-panel" aria-label="感知回放">
-        <div className="perception-head">
-          <h4>感知回放 · 单机位派生数据</h4>
+        <div className={`perception-head${hideOwnHeader ? ' is-headerless' : ''}`}>
+          {hideOwnHeader ? null : <h4>感知回放 · 单机位派生数据</h4>}
           <span className="perception-badge perception-badge-demo">DEMO 回放</span>
         </div>
         <p className="cc-bad">不可用：{error ?? '展示包为空'}</p>
@@ -146,11 +148,13 @@ export default function PerceptionReplayPanel({ packageId = 'citystreet-display'
 
   return (
     <section className="cc-panel perception-panel" aria-label="感知回放">
-      <div className="perception-head">
-        <h4>
-          感知回放 · {display.scene_id} / {display.camera_id}
-          <span className="cc-muted"> {display.display_name}</span>
-        </h4>
+      <div className={`perception-head${hideOwnHeader ? ' is-headerless' : ''}`}>
+        {hideOwnHeader ? null : (
+          <h4>
+            感知回放 · {display.scene_id} / {display.camera_id}
+            <span className="cc-muted"> {display.display_name}</span>
+          </h4>
+        )}
         <div className="perception-badges">
           <span className="perception-badge perception-badge-demo">DEMO 回放 · 非实时</span>
           <span className={`perception-badge ${display.ground_truth_available ? 'perception-badge-ok' : 'perception-badge-warn'}`}>

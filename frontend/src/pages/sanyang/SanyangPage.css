@@ -1,0 +1,101 @@
+/* 三阳广场演示页：深色主题，颜色只用 index.css :root 变量。 */
+.sanyang-page { min-height: 100vh; background: var(--bg); color: var(--text); }
+.sanyang-content {
+  width: min(1780px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 20px 0 36px;
+}
+
+.sanyang-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.sanyang-head h1 { margin: 0; font: 600 22px var(--font-display); }
+.sanyang-head p { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+.sanyang-demo-tag {
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border));
+  color: var(--warn);
+  font: 10px var(--font-mono);
+  white-space: nowrap;
+}
+
+.sanyang-warning {
+  margin: 12px 0 0;
+  padding: 10px 13px;
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border));
+  background: color-mix(in srgb, var(--warn) 7%, transparent);
+  color: var(--warn);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.sanyang-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.4fr) minmax(320px, 0.95fr);
+  gap: 14px;
+  margin-top: 14px;
+  align-items: start;
+}
+/* 防止长表格 / 不换行标签把 fr 列撑破（否则 1440–1500px 会横向溢出）。 */
+.sanyang-grid > * { min-width: 0; }
+.sanyang-right {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.sanyang-panel {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  min-width: 0;
+}
+
+.sanyang-block-missing {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 1px dashed color-mix(in srgb, var(--bad) 45%, var(--border));
+  color: var(--bad);
+  font-size: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.sanyang-block-empty { margin: 10px 0 0; color: var(--muted); font-size: 10px; }
+
+.sanyang-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+.sanyang-notice button {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.sanyang-notice button:disabled { opacity: .55; cursor: wait; }
+
+@media (max-width: 1380px) {
+  .sanyang-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .sanyang-right { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .sanyang-grid, .sanyang-right { grid-template-columns: 1fr; }
+  .sanyang-right { grid-column: auto; }
+  .sanyang-head, .sanyang-notice { display: block; }
+  .sanyang-demo-tag { display: inline-block; margin-top: 10px; }
+  .sanyang-notice button { margin-top: 10px; }
+}

@@ -25,10 +25,32 @@ import { IncidentTransitionError } from '../../services/safety/incidents';
 import { buildCongestionPreview, buildMpcPreview } from '../../services/v70/research';
 import { shadowConfig, shadowComparisonsOf } from '../../services/safety/planning/v7-adapter';
 import { securityConfig } from '../../config/security';
+import { SafetyDecisionService } from '../../services/safety/decision-service';
+import { buildObservation, ObservationStore } from '../../services/safety/observations';
 
 export interface SafetyRouterOptions {
   /** 测试用：跳过 JWT（默认 false）。 */
   bypassAuth?: boolean;
+}
+
+/**
+ * GET /api/v1/safety/uav 响应体。
+ *
+ * 只读接口：`units` 原样来自场景 `venue.uav_units`（5 个字段，不补字段）；
+ * 后端没有航次数据，`sorties` 固定为空数组；无人机为事件驱动单次出动，
+ * 不提供连续视频流。不得在这里生成后端不存在的航次/媒体字段。
+ */
+export interface SafetyUavSummaryResponse {
+  units: Array<{ id: string; name: string; status: string; source: string; verified: boolean }>;
+  sorties: Array<{ id: string; unit_id: string; region_id: string; started_at: string; ended_at: string | null }>;
+  rules: Array<{ id: string; title: string; text: string }>;
+  dispatch_policy: {
+    mode: string;
+    triggers: Array<{ id: string; label: string; detail: string }>;
+    continuous_video: boolean;
+    note: string;
+  };
+  observation: { max_age_seconds: number; last_valid_at: string | null };
 }
 
 const OPERATOR_ROLES = new Set(['admin', 'safety_operator']);
@@ -190,6 +212,19 @@ const IncidentBody = z.object({
 const ParseBody = z.object({ text: z.string().min(1) });
 const ResolveBody = z.object({ note: z.string().optional(), recompute: z.boolean().optional() });
 const RecomputeBody = z.object({ trigger: z.string().optional() });
+const PlanSimulateBody = z.object({
+  disabled_exits: z.array(z.string().min(1)).default([]),
+  /** 本次只读推演中临时开放的出口（用于建议措施：开放备用闸口）。 */
+  opened_exits: z.array(z.string().min(1)).default([]),
+  closed_regions: z.array(z.string().min(1)).default([]),
+  /** 本次只读推演的规划时限（分钟）；覆盖场景默认值，参与求解。 */
+  horizon_minutes: z.number().int().positive().max(360).optional(),
+  scenario_name: z.string().min(1).max(200).optional(),
+  /** 本次只读推演的总人数；按各区域 holding_capacity_persons 比例分摊为合成观测。 */
+  estimated_persons: z.number().int().positive().max(10_000_000).optional(),
+  /** 建议措施：单向管制折算的通道容量倍率；null 表示不覆盖。 */
+  corridor_capacity_multiplier: z.number().min(1).max(2).optional(),
+});
 
 export function createSafetyRouter(options: SafetyRouterOptions = {}): Router {
   const router = Router();
@@ -313,6 +348,67 @@ export function createSafetyRouter(options: SafetyRouterOptions = {}): Router {
       errors: registry.errors,
       note: '仅返回配置元数据；完整流地址与凭据只保存在服务端，不通过 API 返回。',
     });
+  });
+
+  /**
+   * 无人机只读摘要。
+   *
+   * 数据全部来自场景 `venue` 与当前安全状态；后端没有航次或媒体数据，
+   * 因此 `sorties` 固定返回空数组，卡片必须显示「无在执行航次」，
+   * 不得由前端补造。
+   */
+  router.get('/uav', (_req, res) => {
+    const service = getSafetyService();
+    const scenario = service.getScenario();
+    const status = service.getStatus();
+
+    const allRules = scenario.venue?.rules ?? [];
+    const stairRules = allRules.filter(rule => rule.id === 'RULE_STAIR_CROWD_CONTROL');
+    const rules = (stairRules.length > 0 ? stairRules : allRules).map(rule => ({
+      id: rule.id,
+      title: rule.title,
+      text: rule.text,
+    }));
+
+    const payload: SafetyUavSummaryResponse = {
+      units: (scenario.venue?.uav_units ?? []).map(unit => ({
+        id: unit.id,
+        name: unit.name,
+        status: unit.status,
+        source: unit.source,
+        verified: unit.verified,
+      })),
+      sorties: [],
+      rules,
+      dispatch_policy: {
+        mode: 'event_driven',
+        triggers: [
+          {
+            id: 'entry_inspection',
+            label: '入场前闸口巡查',
+            detail: '活动开始前检查各入口排队与闸机状态',
+          },
+          {
+            id: 'exit_inspection',
+            label: '散场前出口巡查',
+            detail: '散场前 10 分钟检查出口外围滞留与通道畅通',
+          },
+          {
+            id: 'reverse_flow',
+            label: '流向反转时刻',
+            detail: '入场→散场、或单向管制切换时出动',
+          },
+        ],
+        continuous_video: false,
+        note: '无人机为事件驱动单次出动，不提供连续视频流；采集结果以带时间戳的数据快照与单帧图像的形式进入观测库。',
+      },
+      observation: {
+        max_age_seconds: scenario.config.max_observation_age_seconds,
+        last_valid_at: status.last_valid_observation_at ?? null,
+      },
+    };
+
+    res.json(payload);
   });
 
   // ------------------------------------------------------- V7 研究预览（只读）
@@ -569,6 +665,61 @@ export function createSafetyRouter(options: SafetyRouterOptions = {}): Router {
     }
   });
 
+  /**
+   * 清空观测历史。
+   *
+   * 演示注入必须先从「无观测」开始：ObservationStore 保留历史，历史上不同 provider
+   * 的人数差超过相对阈值时会被判为 conflicting_observations，整机进入 DEGRADED。
+   * 该接口只清空观测库并重算，不修改场景、约束、事件或已发布方案。
+   */
+  router.post('/observations/reset', ...writeGuard, (req, res) => {
+    const service = getSafetyService();
+    service.getObservationStore().reset();
+    const result = service.recompute(actorOf(req), 'observation.reset');
+    res.json({
+      reset: true,
+      observation_version: service.getObservationStore().getVersion(),
+      state: result.snapshot.state,
+      reason: '观测历史已清空；系统回到无观测状态，将进入 DEGRADED。',
+    });
+  });
+
+  /**
+   * 清除全部事件记录（演示复位）。
+   *
+   * 已确认事件会关闭其影响的出口/通道，四态判定至少进入 REROUTE（容量不足时 REJECT）。
+   * 残留事件会让后续演示注入一直落在 REROUTE/REJECT，看起来像「注入没生效」。
+   * 该接口清空事件库后立即重算，不修改场景、约束、观测或已发布方案；清除动作写审计。
+   */
+  router.post('/incidents/clear', ...writeGuard, (req, res) => {
+    const service = getSafetyService();
+    const actor = actorOf(req);
+    const store = service.getIncidentStore();
+    const before = store.list().length;
+    // clear() 同时把事件库版本归零；随后 recompute 按「无事件」重建有效路网。
+    store.clear();
+    const activeAfter = service.getIncidentStore().confirmed().length;
+    const result = service.recompute(actor, 'incident.clear');
+    service.getAuditLog().record({
+      actor: actor.username,
+      role: actor.role,
+      action: 'incident.clear',
+      entity_type: 'incident',
+      summary: `清除全部事件记录（${before} 条）；系统重新计算，四态为 ${result.snapshot.state}`,
+      result: 'success',
+      before: { incidents: before },
+      after: { incidents: 0, active: activeAfter, state: result.snapshot.state },
+      trace_id: result.trace?.trace_id,
+    });
+    res.json({
+      cleared: before,
+      active_after: activeAfter,
+      state: result.snapshot.state,
+      trace_id: result.trace?.trace_id,
+      reason: '已清除全部事件记录；系统重新计算，事件不再影响路线与四态判定。',
+    });
+  });
+
   // ------------------------------------------------------------------ 事件
   router.post('/incidents/parse', ...writeGuard, (req, res) => {
     const parsed = ParseBody.safeParse(req.body);
@@ -710,6 +861,144 @@ export function createSafetyRouter(options: SafetyRouterOptions = {}): Router {
     }
     const validation = getSafetyService().validateCandidate(parsed.data, actorOf(req));
     res.json({ validation, publishable: validation.valid });
+  });
+
+  router.post('/plan/simulate', (req, res) => {
+    const parsed = PlanSimulateBody.safeParse(req.body ?? {});
+    if (!parsed.success) {
+      fail(res, 400, 'INVALID_INPUT', '请求体不合法', parsed.error.issues);
+      return;
+    }
+
+    const started = Date.now();
+    try {
+      const base = getSafetyService();
+      const patched = structuredClone(base.getScenario());
+      const exclusions: Array<{
+        kind: 'exit' | 'region';
+        id: string;
+        reason: 'not_found' | 'disabled_by_simulation' | 'opened_by_simulation' | 'closed_by_simulation';
+      }> = [];
+      const updatedAt = new Date().toISOString();
+
+      for (const id of parsed.data.disabled_exits) {
+        const exit = patched.exits.find(item => item.id === id);
+        if (!exit) {
+          exclusions.push({ kind: 'exit', id, reason: 'not_found' });
+          continue;
+        }
+        exit.status = 'closed';
+        exit.status_source = 'simulation';
+        exit.updated_at = updatedAt;
+        exclusions.push({ kind: 'exit', id, reason: 'disabled_by_simulation' });
+      }
+
+      for (const id of parsed.data.opened_exits) {
+        // 同一请求中同时关闭与开放的 ID 视为自相矛盾：保留关闭语义，避免静默放宽安全约束。
+        if (parsed.data.disabled_exits.includes(id)) continue;
+        const exit = patched.exits.find(item => item.id === id);
+        if (!exit) {
+          exclusions.push({ kind: 'exit', id, reason: 'not_found' });
+          continue;
+        }
+        exit.status = 'open';
+        exit.status_source = 'simulation';
+        exit.updated_at = updatedAt;
+        exclusions.push({ kind: 'exit', id, reason: 'opened_by_simulation' });
+      }
+
+      for (const id of parsed.data.closed_regions) {
+        const region = patched.regions.find(item => item.id === id);
+        if (!region) {
+          exclusions.push({ kind: 'region', id, reason: 'not_found' });
+          continue;
+        }
+        region.enabled = false;
+        exclusions.push({ kind: 'region', id, reason: 'closed_by_simulation' });
+      }
+
+      // 推演时限参与求解：覆盖克隆场景的规划时限（不修改进程内真实场景）。
+      if (parsed.data.horizon_minutes !== undefined) {
+        patched.config.horizon_minutes = parsed.data.horizon_minutes;
+      }
+
+      // 建议措施「单向管制」：在只读推演中按倍率折算通道容量。
+      // 该倍率是未标定启发式，只用于情景对比，不代表真实场馆测量值。
+      if (parsed.data.corridor_capacity_multiplier !== undefined) {
+        const multiplier = parsed.data.corridor_capacity_multiplier;
+        for (const corridor of patched.corridors) {
+          if (corridor.capacity_per_min === null) continue;
+          corridor.capacity_per_min = Math.round(corridor.capacity_per_min * multiplier);
+        }
+      }
+
+      // 若提供了预计人数，则按各区域 holding_capacity_persons 比例分摊为合成观测，
+      // 使推演以该人数作为需求（只读推演，不写回真实观测，也不会污染当前运行状态）。
+      // 使用最大余数法保证分摊后的人数合计精确等于 estimated_persons。
+      let observationStore = base.getObservationStore();
+      if (parsed.data.estimated_persons !== undefined) {
+        const enabled = patched.regions.filter(region => region.enabled);
+        const totalCapacity = enabled.reduce((sum, region) => sum + region.holding_capacity_persons, 0);
+        observationStore = new ObservationStore();
+        const estimateAt = new Date();
+        if (totalCapacity > 0 && enabled.length > 0) {
+          const total = parsed.data.estimated_persons;
+          const shares = enabled.map(region => ({
+            region,
+            exact: total * region.holding_capacity_persons / totalCapacity,
+          }));
+          const counts = shares.map(item => Math.floor(item.exact));
+          const assigned = counts.reduce((sum, value) => sum + value, 0);
+          const order = shares
+            .map((item, index) => ({ index, fraction: item.exact - counts[index] }))
+            .sort((a, b) => b.fraction - a.fraction || a.index - b.index);
+          for (let index = 0; index < total - assigned; index += 1) {
+            counts[order[index % order.length].index] += 1;
+          }
+          shares.forEach((item, index) => {
+            observationStore.ingest(buildObservation({
+              region: item.region,
+              count: counts[index],
+              confidence: 0.9,
+              source: 'simulation',
+              provider: 'plan-simulate',
+              modelVersion: 'estimated-persons/1.1.0',
+              observedAt: estimateAt,
+              receivedAt: estimateAt,
+            }));
+          });
+        }
+      }
+
+      const temp = new SafetyDecisionService({
+        scenario: patched,
+        observationStore,
+        incidentStore: base.getIncidentStore(),
+        now: () => new Date(),
+      });
+      const result = temp.recompute(actorOf(req), 'plan:simulate');
+      const stamp = new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 15);
+
+      res.json({
+        simulation_id: `sim-${stamp}-${Math.random().toString(16).slice(2, 6)}`,
+        scenario_name: parsed.data.scenario_name ?? '未命名情景',
+        applied: {
+          disabled_exits: parsed.data.disabled_exits,
+          opened_exits: parsed.data.opened_exits,
+          closed_regions: parsed.data.closed_regions,
+          horizon_minutes: parsed.data.horizon_minutes ?? null,
+          estimated_persons: parsed.data.estimated_persons ?? null,
+          corridor_capacity_multiplier: parsed.data.corridor_capacity_multiplier ?? null,
+        },
+        state: result.snapshot,
+        plan: result.plan ?? null,
+        validation: result.validation ?? null,
+        exclusions,
+        solve_ms: Date.now() - started,
+      });
+    } catch (error) {
+      fail(res, 500, 'SIMULATION_FAILED', '情景推演失败', (error as Error).message);
+    }
   });
 
   // ------------------------------------------------------------------ 演示 / 运维

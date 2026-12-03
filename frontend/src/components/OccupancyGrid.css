@@ -1,0 +1,69 @@
+.occ-panel { padding: 14px; }
+.occ-heading,.drone-heading,.verdict-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.occ-heading > div:first-child { flex: 0 0 auto; }
+.occ-heading h2 { white-space: nowrap; }
+/* 范围说明可能较长（例：仅 33 个非闸口区域），允许换行而不是把标题挤成竖排。 */
+.occ-heading-meta { flex: 1 1 320px; }
+.verdict-kicker { color: var(--accent); font: 9px var(--font-mono); }
+.occ-legend { color: var(--muted); font-size: 9px; }
+.occ-heading-meta { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+.occ-motion-badge { padding: 2px 5px; border: 1px solid var(--border); color: var(--muted); font-size: 8px; white-space: nowrap; }
+.occ-motion-badge[data-motion="on"] { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); }
+.occ-motion-badge[data-motion="reduced"] { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--border)); }
+.occ-scope-note { color: var(--accent); font-size: 9px; white-space: nowrap; }
+.occ-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; max-height: 405px; overflow: auto; }
+.occ-cell { position: relative; min-width: 0; min-height: 67px; padding: 7px; border: 1px solid color-mix(in srgb, var(--occ-color, var(--border)) 60%, var(--border)); background: color-mix(in srgb, var(--occ-color, var(--panel-2)) 8%, var(--panel-2)); }
+.occ-cell[data-level="0"] { --occ-color: var(--dens-0); }
+.occ-cell[data-level="1"] { --occ-color: var(--warn); }
+.occ-cell[data-level="2"] { --occ-color: var(--dens-3); }
+.occ-cell[data-level="3"] { --occ-color: var(--bad); }
+/* 分区占用率 ≥85%（OccupancyGrid.tsx 添加 zone-card--alert）：红框硬切换闪烁。
+   告警只保留这一条边框路径；data-over 只用于给 occ-meter 上色，避免两条 border 规则打架。
+   border-width/style 与 animation 带 !important，border-color 不带，否则动画会被静态声明压制。 */
+.zone-card--alert {
+  border-width: 2px !important;
+  border-style: solid !important;
+  border-color: var(--bad);
+  animation: zone-alert-pulse 1.1s steps(2, end) infinite !important;
+}
+.occ-alert-badge { position: absolute; top: 4px; right: 4px; z-index: 1; padding: 2px 4px; color: var(--bad); background: color-mix(in srgb, var(--bg) 88%, transparent); font-size: 8px; line-height: 1.2; }
+.occ-alert-badge.is-high { color: var(--degraded); }
+/* 只闪 border-color / background-color，不依赖 box-shadow：.occ-grid 的 overflow:auto 会裁掉外发光。 */
+@keyframes zone-alert-pulse {
+  0% {
+    border-color: var(--bad);
+    background-color: color-mix(in srgb, var(--bad) 10%, var(--panel-2));
+  }
+  100% {
+    border-color: color-mix(in srgb, var(--bad) 35%, var(--text));
+    background-color: color-mix(in srgb, var(--bad) 22%, var(--panel-2));
+  }
+}
+/* 安全告警不跟随系统 reduced-motion 降级成一次 0.001ms 动画（那等于没有提示）：
+   改为常亮强红 + 静态外发光 + 静态角标。全局 reduced-motion 规则仍保留。 */
+@media (prefers-reduced-motion: reduce) {
+  .zone-card--alert {
+    animation: none !important;
+    border-color: var(--bad) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 45%, transparent), 0 0 14px color-mix(in srgb, var(--bad) 35%, transparent) !important;
+  }
+  .zone-card--alert::before {
+    content: '●';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    color: var(--bad);
+    font-size: 11px;
+    line-height: 1;
+  }
+}
+.occ-cell-head { display: flex; justify-content: space-between; gap: 4px; color: var(--text); font-size: 10px; }
+.occ-cell-head strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.occ-cell-head span { color: var(--occ-color); white-space: nowrap; font-family: var(--font-mono); }
+.occ-meter { height: 5px; margin: 7px 0 4px; background: var(--bg); }
+.occ-meter i { display: block; height: 100%; background: var(--occ-color); }
+.occ-cell[data-over="true"] .occ-meter i { background: var(--bad); }
+.occ-cell > small,.occ-footnote { color: var(--faint); font-size: 9px; }
+.occ-footnote { margin: 10px 0 0; }
+.occ-empty { display: grid; min-height: 130px; place-items: center; color: var(--muted); }
+@media (max-width: 700px) { .occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: none; } }

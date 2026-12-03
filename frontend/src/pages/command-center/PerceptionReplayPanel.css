@@ -18,6 +18,10 @@
   padding-bottom: 13px;
   border-bottom: 1px solid var(--line);
 }
+.cc-root .perception-head.is-headerless {
+  justify-content: flex-end;
+  padding-bottom: 10px;
+}
 .cc-root .perception-head h4 {
   display: flex;
   align-items: baseline;

@@ -1,0 +1,87 @@
+.map-line-annotation {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  max-width: min(460px, calc(100% - 24px));
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  backdrop-filter: blur(3px);
+  pointer-events: none;
+}
+
+.map-line-annotation[data-mode="validated"] { border-left-color: var(--ok); }
+.map-line-annotation[data-mode="candidate"] { border-left-color: var(--degraded); }
+.map-line-annotation[data-mode="none"] { border-left-color: var(--bad); }
+
+.map-line-annotation-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.map-line-annotation-row strong { font-size: 11px; font-weight: 600; }
+
+.map-line-annotation-line {
+  flex: 0 0 34px;
+  height: 0;
+  border-top: 2px solid var(--border);
+}
+
+.map-line-annotation[data-mode="validated"] .map-line-annotation-line {
+  border-top-color: var(--ok);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--ok) 65%, transparent);
+}
+
+.map-line-annotation[data-mode="candidate"] .map-line-annotation-line {
+  border-top-color: var(--degraded);
+  border-top-style: dashed;
+}
+
+.map-line-annotation-detail { margin: 2px 0 0; color: var(--muted); }
+.map-line-annotation-alert { margin: 0; color: var(--bad); font-weight: 600; }
+.map-line-annotation-critical {
+  margin-bottom: 6px;
+  padding: 5px 6px;
+  border-left: 2px solid #ff2d3f;
+  background: color-mix(in srgb, #ff2d3f 10%, transparent);
+}
+.map-line-annotation-critical strong { color: #ff9aa6; font-size: 10px; line-height: 1.55; }
+.map-line-annotation-critical p { margin: 2px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+.map-line-annotation-channel { margin: 5px 0 0; color: var(--faint); overflow-wrap: anywhere; }
+
+.map-line-annotation-footer {
+  margin: 6px 0 0;
+  padding-top: 5px;
+  border-top: 1px solid var(--border);
+  color: var(--faint);
+  font-size: 9px;
+}
+
+/*
+ * 容器高度不足时折叠为一行，避免遮住半个地图。
+ * 使用视口高度媒体查询是因为 .cc-map-wrap 的高度由内部 SVG 决定；
+ * 若改用 size 容器查询会给自动高度元素引入尺寸包含，反而坍缩地图。
+ */
+@media (max-height: 320px) {
+  .map-line-annotation {
+    padding: 5px 8px;
+    line-height: 1.4;
+  }
+  .map-line-annotation-detail,
+  .map-line-annotation-channel,
+  .map-line-annotation-footer { display: none; }
+  .map-line-annotation-alert,
+  .map-line-annotation-row strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,418 @@
+/* 演示注入：默认折叠为灰色小按钮，展开面板锚定在按钮下方。 */
+.demo-inject {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.demo-inject-toggle {
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.demo-inject-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.demo-inject-toggle[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent);
+}
+
+.demo-inject-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  gap: 9px;
+  width: min(480px, calc(100vw - 32px));
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .95);
+}
+
+.demo-inject-panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+}
+.demo-inject-panel > header strong {
+  color: var(--text);
+  font-size: 11px;
+}
+.demo-inject-close {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.demo-inject-close:hover { color: var(--text); border-color: var(--border-strong); }
+
+.demo-inject-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  gap: 8px;
+}
+.demo-inject-fields label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.demo-inject-fields label > span {
+  color: var(--muted);
+  font-size: 9px;
+}
+.demo-inject-fields select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 7px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 10px;
+}
+.demo-inject-fields select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+/* 五档压力梯度：可点击档块 + 5 段强度条；强度条颜色随 level（0–2 绿 / 3 黄 / 4 红）。 */
+.demo-preset-group {
+  display: grid;
+  gap: 5px;
+}
+.demo-preset-group-title {
+  color: var(--muted);
+  font-size: 9px;
+}
+.demo-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+  gap: 5px;
+}
+.demo-preset-block {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  justify-items: stretch;
+  padding: 6px 7px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.demo-preset-block:hover:not(:disabled) { border-color: var(--border-strong); }
+.demo-preset-block:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.demo-preset-block[data-selected="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel-2));
+  color: var(--accent);
+}
+.demo-preset-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  line-height: 1.45;
+}
+.demo-preset-key {
+  flex: none;
+  padding: 1px 3px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent);
+  font-size: 8px;
+}
+.demo-preset-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 100%;
+}
+.demo-preset-bar i {
+  height: 4px;
+  background: color-mix(in srgb, var(--border-strong) 55%, transparent);
+}
+.demo-preset-bar i[data-on="true"] { background: var(--ok); }
+.demo-preset-block[data-level="3"] .demo-preset-bar i[data-on="true"] { background: var(--warn); }
+.demo-preset-block[data-level="4"] .demo-preset-bar i[data-on="true"] { background: var(--bad); }
+
+/* 选中档说明与预期结果（数值来自 demoPresets.ts 实测表，不在组件里推算）。 */
+.demo-preset-detail {
+  display: grid;
+  gap: 3px;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+}
+.demo-preset-desc {
+  margin: 0;
+  color: var(--text);
+  font-size: 9px;
+  line-height: 1.5;
+}
+.demo-preset-expected {
+  margin: 0;
+  color: var(--accent);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* 自定义加压：独立于五档梯度，只影响手选注入。 */
+.demo-inject-custom {
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.demo-inject-custom-title {
+  color: var(--muted);
+  font-size: 9px;
+}
+.demo-inject-custom .demo-inject-actions {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+.demo-inject-custom .demo-inject-actions small {
+  color: var(--faint);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.demo-inject-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 7px;
+}
+.demo-inject-actions button {
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 10px;
+  cursor: pointer;
+}
+.demo-inject-actions button:first-child {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel-2));
+  color: var(--accent);
+}
+.demo-inject-actions button:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+.demo-inject-actions button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.demo-inject-actions-main {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.demo-inject-actions-main button {
+  padding: 7px 6px;
+  white-space: normal;
+  line-height: 1.45;
+}
+.demo-inject-actions-main button:nth-child(3) {
+  color: var(--muted);
+}
+
+.demo-inject-clear-note {
+  margin: -3px 0 0;
+  color: var(--faint);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* 残留事件警示：必须醒目到「先看这里」，只用既有 warn 变量。 */
+.demo-inject-incident-alert {
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--warn) 55%, var(--border));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--warn) 12%, var(--panel-2));
+  color: var(--warn);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.demo-inject-steps {
+  display: grid;
+  gap: 3px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.demo-inject-steps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+.demo-inject-steps p:last-child {
+  color: var(--text);
+}
+
+/* 档位实测结果：满足预期用绿色左边框，偏离预期用黄色并保留原因提示。 */
+.demo-inject-result {
+  display: grid;
+  gap: 3px;
+  padding: 8px 9px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--ok);
+  background: color-mix(in srgb, var(--ok) 5%, var(--panel-2));
+}
+.demo-inject-result[data-match="false"] {
+  border-left-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 6%, var(--panel-2));
+}
+.demo-inject-result header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.demo-inject-result header strong {
+  color: var(--text);
+  font-size: 10px;
+}
+.demo-inject-result header span {
+  color: var(--ok);
+  font-size: 9px;
+}
+.demo-inject-result[data-match="false"] header span { color: var(--warn); }
+.demo-inject-result p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+.demo-inject-result-warning {
+  color: var(--warn) !important;
+  font-weight: 600;
+}
+
+/* 实测 vs 预期对照表：逐行 ✓/⚠，行内不符时整行标黄。 */
+.demo-inject-compare {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 0;
+}
+.demo-inject-compare > div {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1.1fr) minmax(0, 1.3fr) 14px;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.demo-inject-compare dt { color: var(--muted); }
+.demo-inject-compare dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.demo-inject-compare dd:nth-of-type(2) { color: var(--muted); }
+.demo-inject-compare > div > dd:last-child {
+  color: var(--ok);
+  text-align: right;
+}
+.demo-inject-compare > div[data-match="false"] > dd:last-child { color: var(--warn); }
+
+.demo-inject-keep {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+}
+.demo-inject-keep button {
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 10px;
+  cursor: pointer;
+}
+.demo-inject-keep button:first-child {
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
+  color: var(--ok);
+}
+.demo-inject-keep button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.demo-inject-keep span {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.demo-inject-busy,
+.demo-inject-message,
+.demo-inject-error,
+.demo-inject-warning,
+.demo-inject-note {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.demo-inject-busy { color: var(--muted); }
+.demo-inject-message { color: var(--ok); }
+.demo-inject-error { color: var(--bad); }
+
+/* 注入失败且与登录相关时，给出现场可点击的跳转入口。 */
+.demo-inject-login-link {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 10px;
+  text-decoration: none;
+}
+.demo-inject-login-link:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.demo-inject-warning {
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+  color: var(--warn);
+}
+.demo-inject-note {
+  color: var(--faint);
+}
+
+@media (max-width: 1160px) {
+  .demo-inject-panel {
+    position: static;
+    width: auto;
+    margin-top: 6px;
+  }
+  .demo-inject-fields { grid-template-columns: 1fr; }
+  .demo-inject-actions { grid-template-columns: 1fr; }
+  .demo-inject-actions-main { grid-template-columns: 1fr; }
+  .demo-preset-grid { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+  .demo-inject-custom .demo-inject-actions { grid-template-columns: 1fr; }
+  .demo-inject-keep { grid-template-columns: auto auto; }
+  .demo-inject-keep span { grid-column: 1 / -1; }
+}

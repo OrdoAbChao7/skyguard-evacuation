@@ -1,0 +1,199 @@
+/* ==========================================================================
+   SkyGuard · P3 感知算法验证区块
+   深色主题；只使用 index.css 已有的颜色变量，不新增颜色令牌。
+   ========================================================================== */
+
+.replay-verification {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.replay-verification-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+.replay-verification-head > span {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+.replay-verification-head h2 {
+  margin: 0;
+  font: 600 20px/1.35 var(--font-display);
+  color: var(--text);
+}
+
+.replay-verification-warning {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--warn);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.replay-verification-warning > span:first-child { color: var(--warn); }
+
+.replay-verification-grid {
+  display: grid;
+  grid-template-columns: minmax(255px, .9fr) minmax(420px, 1.45fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.replay-verification-metrics,
+.replay-verification-source {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+}
+
+.replay-verification h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.replay-verification h3::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 13px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  vertical-align: -2px;
+}
+.replay-verification h4 {
+  margin: 14px 0 6px;
+  color: var(--faint);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.replay-verification h3 + h4 { margin-top: 0; }
+
+.replay-verification-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+.replay-verification-list > div {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+.replay-verification-list > div:last-child { border-bottom: 0; }
+.replay-verification-list dt {
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+.replay-verification-list dd {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.55;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.replay-verification-caveat {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--warn);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+.replay-verification-source-note {
+  margin: 8px 0 0;
+  color: var(--faint);
+  font-size: 9.5px;
+  line-height: 1.55;
+}
+
+.replay-verification-replay { min-width: 0; }
+
+.replay-verification-unavailable {
+  padding: 18px;
+  border: 1px dashed color-mix(in srgb, var(--bad) 55%, var(--border));
+  background: var(--panel-2);
+  color: var(--text);
+}
+.replay-verification-unavailable p { margin: 0 0 8px; }
+.replay-verification-unavailable p:last-child { margin-bottom: 0; }
+.replay-verification-unavailable code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.replay-verification-loading {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--muted);
+}
+
+/* 复用现有回放面板时，只提供作用域样式；不改 PerceptionReplayPanel 逻辑。 */
+.replay-verification .replay-perception-embed {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 13px;
+}
+.replay-verification .replay-perception-embed::before,
+.replay-verification .replay-perception-embed::after { display: none; }
+.replay-verification .replay-perception-embed .perception-panel { padding: 16px; }
+.replay-verification .replay-perception-embed .perception-body {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.replay-verification .replay-perception-embed .perception-canvas { max-width: 100%; }
+.replay-verification .replay-perception-embed .perception-zonetable { max-height: 180px; }
+
+.replay-verification-notes {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+.replay-verification-notes li + li { margin-top: 3px; }
+.replay-verification-prohibited { color: var(--bad); }
+
+@media (max-width: 1280px) {
+  .replay-verification-grid {
+    grid-template-columns: minmax(240px, .8fr) minmax(400px, 1.4fr);
+  }
+  .replay-verification-source { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .replay-verification-grid { grid-template-columns: 1fr; }
+  .replay-verification-source { grid-column: auto; }
+}
+
+@media (max-width: 600px) {
+  .replay-verification { padding: 14px; }
+  .replay-verification-head h2 { font-size: 17px; }
+  .replay-verification-list > div { grid-template-columns: 1fr; gap: 2px; }
+  .replay-verification-list dd { text-align: left; }
+}

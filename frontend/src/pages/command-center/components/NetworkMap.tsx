@@ -6,7 +6,7 @@ import type {
   SafetyStatus,
   ScenarioMap,
 } from '../../../services/safetyApi';
-import { MAP_DRAG_CLICK_THRESHOLD_PX, MAP_WHEEL_FACTOR, MAP_MAX_ZOOM, MAP_MIN_ZOOM, centreOf, formatSince } from '../commandCenterUtils';
+import { MAP_DRAG_CLICK_THRESHOLD_PX, MAP_WHEEL_FACTOR, MAP_MAX_ZOOM, MAP_MIN_ZOOM, centreOf, formatSince, resolveRouteDisplayMode } from '../commandCenterUtils';
 
 
 /** 地图上使用短标签：完整区域名在点选详情里展示。 */
@@ -101,8 +101,9 @@ function NetworkMap({ map, status, selectedRegion, onSelectRegion, allowRoutes, 
   const suppressClick = useRef(false);
   const plan = status.plan;
   const candidate = status.candidate_plan;
-  const showValidated = allowRoutes && Boolean(plan) && status.state.state !== 'REJECT' && status.state.validated_route_display_allowed;
-  const showCandidate = allowRoutes && !showValidated && Boolean(candidate) && status.state.candidate_route_display_allowed;
+  const displayMode = resolveRouteDisplayMode(status, allowRoutes);
+  const showValidated = displayMode === 'validated';
+  const showCandidate = displayMode === 'candidate';
   const activePlan = showValidated ? plan : showCandidate ? candidate : null;
 
   const bounds = useMemo(() => {

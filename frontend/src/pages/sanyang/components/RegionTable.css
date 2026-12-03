@@ -1,0 +1,67 @@
+.sy-region { padding: 14px; }
+.sy-region-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sy-region-head h2 { margin: 0; font: 600 14px var(--font-display); }
+.sy-region-head small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+.sy-region-legend {
+  max-width: 58%;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.sy-region-scroll { margin-top: 10px; max-width: 100%; overflow-x: auto; }
+.sy-region-table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: collapse;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.sy-region-table th {
+  padding: 6px 7px;
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--muted);
+  font-weight: 500;
+  text-align: right;
+}
+.sy-region-table th:first-child { text-align: left; }
+.sy-region-table td {
+  padding: 6px 7px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-family: var(--font-mono);
+}
+.sy-region-table td:first-child {
+  border-left: 3px solid var(--border);
+  text-align: left;
+  font-family: var(--font-sans);
+}
+.sy-region-table td strong { display: block; font: 600 10px var(--font-mono); }
+.sy-region-table td small { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; }
+.sy-region-table tr[data-level='0'] td:first-child { border-left-color: var(--dens-0); }
+.sy-region-table tr[data-level='1'] td:first-child { border-left-color: var(--warn); }
+.sy-region-table tr[data-level='2'] td:first-child { border-left-color: var(--dens-3); }
+.sy-region-table tr[data-level='3'] td:first-child { border-left-color: var(--bad); }
+.sy-region-table tr[data-level='1'] .sy-region-density { color: var(--warn); }
+.sy-region-table tr[data-level='2'] .sy-region-density { color: var(--dens-3); }
+.sy-region-table tr[data-level='3'] .sy-region-density { color: var(--bad); }
+/* 当前批次有进出流量的行：整行左侧加强调色内边框 + 行内 ↑↓ 标记。 */
+.sy-region-table tr[data-changing='true'] { box-shadow: inset 2px 0 var(--accent); background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.sy-region-delta { color: var(--accent); font-weight: 600; }
+.sy-region-flow { color: var(--muted); }
+.sy-region-synthetic { color: var(--warn); font-size: 8.5px; }
+
+.sy-region-foot {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.6;
+}

@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import path from 'path';
 import { randomUUID } from 'node:crypto';
 import { apiRouter } from './api/v1/router';
+import { sanyangRouter } from './api/v1/sanyang';
 import { verifyToken } from './api/v1/auth';
 import { rateLimit, securityConfig } from './config/security';
 import { mcpHttpHandler } from './mcp/server';
@@ -76,6 +77,8 @@ export function createApp(): Express {
     });
   }
 
+  // 三阳广场独立演示数据：只读、与 safety 基线互不影响（见 data/sanyang/PROVENANCE.md）。
+  app.use('/api/v1/sanyang', sanyangRouter);
   app.use('/api/v1', apiRouter);
 
   app.get('/health', (_req, res) => {

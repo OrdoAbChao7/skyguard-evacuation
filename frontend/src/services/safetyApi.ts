@@ -18,6 +18,18 @@ client.interceptors.request.use(config => {
   return config;
 });
 
+client.interceptors.response.use(
+  response => response,
+  error => {
+    if (error?.response?.status === 401 && typeof localStorage !== 'undefined') {
+      // 24h 有效期到期：清除失效凭证，避免后续请求继续携带坏 token。
+      localStorage.removeItem('admin_token');
+      localStorage.removeItem('admin_username');
+    }
+    return Promise.reject(error);
+  },
+);
+
 export type SafetyStateName = 'NORMAL' | 'REROUTE' | 'DEGRADED' | 'REJECT';
 export type RiskLevel = 'normal' | 'watch' | 'high' | 'critical' | 'unknown';
 
@@ -186,6 +198,31 @@ export interface AuditEntry {
   summary: string;
   result: 'success' | 'failure' | 'rejected';
   reason?: string;
+  trace_id?: string;
+}
+
+export interface PlanSimulationExclusion {
+  kind: 'exit' | 'region';
+  id: string;
+  reason: 'not_found' | 'disabled_by_simulation' | 'opened_by_simulation' | 'closed_by_simulation';
+}
+
+export interface PlanSimulationResult {
+  simulation_id: string;
+  scenario_name: string;
+  applied: {
+    disabled_exits: string[];
+    opened_exits: string[];
+    closed_regions: string[];
+    horizon_minutes: number | null;
+    estimated_persons: number | null;
+    corridor_capacity_multiplier: number | null;
+  };
+  state: SafetyStateSnapshot;
+  plan: EvacuationPlan | null;
+  validation: SafetyValidationResult | null;
+  exclusions: PlanSimulationExclusion[];
+  solve_ms: number;
 }
 
 export interface ProviderStatus {
@@ -264,6 +301,35 @@ export interface SafetyStatus {
   last_valid_observation_at: string | null;
 }
 
+export interface SafetyUavUnit {
+  id: string;
+  name: string;
+  status: string;
+  source: string;
+  verified: boolean;
+}
+
+export interface SafetyUavSortie {
+  id: string;
+  unit_id: string;
+  region_id: string;
+  started_at: string;
+  ended_at: string | null;
+}
+
+export interface SafetyUavSummary {
+  units: SafetyUavUnit[];
+  sorties: SafetyUavSortie[];
+  rules: Array<{ id: string; title: string; text: string }>;
+  dispatch_policy: {
+    mode: string;
+    triggers: Array<{ id: string; label: string; detail: string }>;
+    continuous_video: boolean;
+    note: string;
+  };
+  observation: { max_age_seconds: number; last_valid_at: string | null };
+}
+
 export interface DemoRunResult {
   demo_id: string;
   expected_state: SafetyStateName;
@@ -301,6 +367,7 @@ export const safetyApi = {
   status: () => client.get<SafetyStatus>('/safety/status').then(response => response.data),
   v70Mpc: () => client.get<V70MpcPreview>('/safety/v70/mpc-preview').then(response => response.data),
   scenario: () => client.get<SafetyScenarioSummary>('/safety/scenario').then(response => response.data),
+  uav: () => client.get<SafetyUavSummary>('/safety/uav').then(response => response.data),
   scenarios: () =>
     client.get<{ active: string; files: Array<Record<string, unknown>> }>('/safety/scenarios').then(response => response.data),
   audit: (limit = 50) =>
@@ -308,8 +375,26 @@ export const safetyApi = {
   providers: () =>
     client.get<{ providers: ProviderStatus[] }>('/safety/providers').then(response => response.data.providers),
   recompute: () => client.post('/safety/plan/recompute', {}).then(response => response.data),
+  simulatePlan: (body: {
+    disabled_exits?: string[];
+    opened_exits?: string[];
+    closed_regions?: string[];
+    horizon_minutes?: number;
+    scenario_name?: string;
+    estimated_persons?: number;
+    corridor_capacity_multiplier?: number;
+  }) => client.post<PlanSimulationResult>('/safety/plan/simulate', body).then(response => response.data),
   simulate: (observations: Record<string, { count: number; confidence: number }>) =>
     client.post('/safety/observations/simulate', { observations }).then(response => response.data),
+  resetObservations: () =>
+    client.post<{ reset: boolean; observation_version: number; state: string; reason: string }>(
+      '/safety/observations/reset',
+    ).then(response => response.data),
+  /** 清除全部事件记录（演示复位）：已确认事件会关闭出口并改变四态判定。 */
+  clearIncidents: () =>
+    client.post<{ cleared: number; active_after: number; state: string; reason: string }>(
+      '/safety/incidents/clear',
+    ).then(response => response.data),
   runDemo: (id: string) => client.post<DemoRunResult>(`/safety/demo/${id}/run`, {}).then(response => response.data),
   createIncident: (body: {
     type: string;
