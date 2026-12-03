@@ -1,6 +1,6 @@
 .replay-page { min-height: 100vh; background: var(--bg); color: var(--text); }
 .replay-content { width: min(1480px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 40px; }
-.replay-title, .replay-timeline, .replay-snapshot, .replay-reasoning > section, .replay-notice { border: 1px solid var(--border); background: var(--panel); }
+.replay-title, .replay-timeline, .replay-snapshot, .replay-reasoning > section, .replay-notice { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--panel); box-shadow: var(--shadow-card); }
 .replay-title, .replay-timeline, .replay-snapshot, .replay-reasoning > section { padding: 18px; }
 .replay-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .replay-title h1, .replay-title p, .replay-title span, .replay-timeline-head, .replay-snapshot h2, .replay-snapshot span, .replay-reasoning h2, .replay-reasoning h3, .replay-reasoning p, .replay-reasoning small, .replay-notice { margin: 0; }
@@ -8,14 +8,14 @@
 .replay-title p, .replay-snapshot span, .replay-reasoning small, .replay-notice { color: var(--muted); }
 .replay-demo-tag { color: var(--accent); white-space: nowrap; }
 .replay-title-actions { display: grid; gap: 9px; justify-items: end; }
-.replay-title-actions button { padding: 7px 12px; border: 1px solid var(--border); color: var(--text); background: var(--panel-2); cursor: pointer; }
+.replay-title-actions button { padding: 7px 14px; border: 1px solid var(--border); border-radius: var(--radius-control); color: var(--text); background: var(--panel-2); cursor: pointer; }
 .replay-title-actions button:disabled { opacity: .55; cursor: wait; }
 .replay-timeline { margin-top: 14px; }
 .replay-timeline-head, .replay-event-points, .replay-layout, .replay-kpis, .replay-evidence-grid { display: grid; gap: 12px; }
 .replay-timeline-head { grid-template-columns: 1fr auto; align-items: center; }
 .replay-timeline input { width: 100%; accent-color: var(--accent); }
 .replay-event-points { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin-top: 12px; }
-.replay-event-points button { min-height: 54px; border: 1px solid var(--border); background: var(--panel-2); color: var(--muted); text-align: left; cursor: pointer; }
+.replay-event-points button { min-height: 54px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-inner); background: var(--panel-2); color: var(--muted); text-align: left; cursor: pointer; }
 .replay-event-points button[aria-pressed='true'] { border-color: var(--accent); color: var(--text); }
 .replay-event-points small, .replay-event-points i { display: block; }
 .replay-event-points i { width: 8px; height: 8px; margin-bottom: 6px; border-radius: 50%; background: var(--accent); }
@@ -26,14 +26,14 @@
 .replay-snapshot { margin-top: 14px; }
 .replay-snapshot .cc-map { display: block; width: 100%; min-height: 440px; height: min(62vh, 660px); margin-top: 12px; }
 .replay-snapshot header, .replay-evidence header { display: flex; justify-content: space-between; gap: 12px; }
-.replay-evidence { padding: 18px; border: 1px solid var(--border); background: var(--panel); }
+.replay-evidence { padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--panel); box-shadow: var(--shadow-card); }
 .replay-evidence header h2 { margin: 0; }
 .replay-evidence header span { color: var(--muted); font-size: 11px; }
 .replay-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .replay-snapshot .replay-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.replay-snapshot .replay-kpis article { padding: 12px; border: 1px solid var(--border); background: var(--panel-2); }
+.replay-snapshot .replay-kpis article { padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-inner); background: var(--panel-2); }
 .replay-snapshot .replay-kpis article span { color: var(--muted); font-size: 10px; }
-.replay-kpis > div, .replay-evidence-grid article { padding: 12px; border: 1px solid var(--border); background: var(--panel-2); }
+.replay-kpis > div, .replay-evidence-grid article { padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-inner); background: var(--panel-2); }
 .replay-kpis strong, .replay-evidence-grid strong { display: block; margin-top: 6px; }
 .replay-evidence-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .replay-chain { display: grid; gap: 10px; margin: 14px 0 0; padding-left: 22px; }
