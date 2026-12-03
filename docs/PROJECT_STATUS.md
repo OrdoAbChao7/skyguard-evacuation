@@ -847,3 +847,11 @@ Docker daemon/CI 实跑、第三方安全评审与真实演练。
 - 新增 `backend/tests/safety/safety-api-ascend.test.ts`（3 项：成功接线、不可用 fail-closed、权限/区域/参数）；
   后端 **370/370**、前端 **21/21**、两端构建通过。
 - 仍未实机：本机无 NPU/CANN/`.om`；`verified_on_this_host` 保持 `false`，不能声称“昇腾已实机验证”。
+
+### 2026-12-03：前端现场总览重构、三阳广场底图整合与自定义主题色
+
+- **设计体系升级（Daylight Civic Operations Folio）**：自托管 `Public Sans` 字体、日间浅雾绿底与柔和圆角卡片（`--radius-card: 16px` / `--radius-inner: 12px` / `--radius-control: 10px`），消除原有 90° 硬角视觉；同步沉淀 [`PRODUCT.md`](../PRODUCT.md)、[`DESIGN.md`](../DESIGN.md) 与 `.impeccable/design.json`。
+- **「现场总览」(`/live`) 五区主次分层**：以三阳广场交互地图热力为核心视觉焦点（支持一键切换 44 区汉口江滩疏散拓扑），下方展示高负荷热点聚焦与后端安全判定摘要，右侧集中呈现总人数、出入口速率、含上限线的趋势图、风险占比环形图与各区人数/容量台账；将执勤、占用、告警、感知来源与回放等次级细节折叠收拢到下方分组工作区。
+- **全站自定义主题色**：新增 `ThemeSettings`（8 组快捷主题色、4 套明暗预设、导航栏/主色调独立 Hex 与取色器、基于 WCAG 相对亮度自动计算前景对比色、持久同步至 `:root` 与 `<meta name="theme-color">`），同时严格隔离安全四态语义色（`NORMAL` / `REROUTE` / `REJECT` / `DEGRADED`），不被自定义主题色覆盖。
+- **数据边界未变更**：三阳广场 12 区合成模拟数据仍严格只读展示，不进入后端 44 区规划器、独立校验器与四态状态机；未新增任何算法、平台或硬件实机验证主张。
+- **验证（本机）**：后端 **398/398**、前端 **20 文件 / 152/152**、`npm run demo`（安全三场景）、`npm run demo:mvp`（MVP 三场景）与 `npm run build` 全部通过。

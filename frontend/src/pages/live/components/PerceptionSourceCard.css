@@ -1,9 +1,11 @@
 /* 感知数据源：与 P2 其他中列卡片一致的深色面板，不新增颜色变量。 */
 .perception-source-card {
   min-width: 0;
-  padding: 14px;
+  padding: 15px;
   border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--panel);
+  box-shadow: var(--shadow-card);
 }
 
 .perception-source-card > header {
@@ -61,8 +63,9 @@
   display: grid;
   gap: 4px;
   margin: 10px 0;
-  padding: 9px 10px;
-  border-left: 2px solid var(--ok);
+  padding: 9px 11px;
+  border-left: 3px solid var(--ok);
+  border-radius: var(--radius-inner);
   background: color-mix(in srgb, var(--ok) 6%, var(--panel-2));
 }
 .perception-source-dependency > div {

@@ -1,24 +1,70 @@
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/public-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/public-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  --font-display: 'Bahnschrift', 'DIN Alternate', 'Segoe UI Variable Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-sans: 'Public Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC',
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Public Sans', 'PingFang SC', 'Microsoft YaHei',
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --bg: #070b13;
-  --panel: #0c131f;
-  --panel-2: #111a29;
-  --text: #e9eff8;
-  --muted: #8295ad;
-  --faint: #6b7f99;
-  --border: #1d2a3d;
-  --border-strong: #2a3b55;
-  --line: #162032;
-  --accent: #34e0c8;
-  --accent-text: #04110f;
-  --ok: #43e0a0;
-  --warn: #f2c15c;
-  --degraded: #ff9b57;
-  --bad: #ff6b81;
-  --info: #7aa2ff;
-  color-scheme: dark;
+
+  /* Daylight Civic Operations Folio 默认配色（支持自定义主题色实时覆盖） */
+  --bg: #f2f5f3;
+  --panel: #ffffff;
+  --panel-2: #f6f9f7;
+  --panel-3: #edf3ef;
+  --text: #16241d;
+  --muted: #4d6558;
+  --faint: #677e71;
+  --border: #dce6e0;
+  --border-strong: #bfd1c7;
+  --line: #e6eee9;
+
+  --accent: #1b4332;
+  --accent-text: #f0f9ff;
+  --rail-bg: #1b4332;
+  --rail-fg: #f2f8f5;
+  --rail-muted: #a7cbb8;
+  --rail-chip-bg: rgba(255, 255, 255, 0.15);
+  --rail-foot-bg: rgba(0, 0, 0, 0.18);
+
+  /* 四态安全语义色（严格独立，不受自定义主题色覆盖） */
+  --ok: #059669;
+  --warn: #b45309;
+  --degraded: #7c3aed;
+  --bad: #dc2626;
+  --info: #0284c7;
+
+  /* 密度色阶 */
+  --dens-0: #059669;
+  --dens-1: #0ea5e9;
+  --dens-2: #d97706;
+  --dens-3: #ea580c;
+  --dens-4: #dc2626;
+
+  /* 柔和圆角与轻阴影体系 */
+  --radius-card: 16px;
+  --radius-inner: 12px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 12px 30px -22px rgba(20, 44, 32, 0.22);
+
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -29,17 +75,18 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 button, input, select, textarea { font: inherit; }
-::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); color: #fff; }
-* { scrollbar-width: thin; scrollbar-color: #33465f transparent; }
-*::-webkit-scrollbar { width: 9px; height: 9px; }
-*::-webkit-scrollbar-thumb { background: #2a3b55; border-radius: 9px; border: 2px solid transparent; background-clip: content-box; }
-*::-webkit-scrollbar-thumb:hover { background: #3d5474; background-clip: content-box; }
+.tabular-nums, table, code, kbd, samp, pre { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--text); }
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 *::-webkit-scrollbar-track { background: transparent; }
 
 .app-loading {
@@ -48,12 +95,9 @@ button, input, select, textarea { font: inherit; }
   align-items: center;
   justify-content: center;
   color: var(--muted);
-  letter-spacing: .12em;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  background:
-    radial-gradient(900px 480px at 70% -10%, rgba(52, 224, 200, .09), transparent 60%),
-    var(--bg);
+  letter-spacing: 0.04em;
+  font-size: 13px;
+  background: var(--bg);
 }
 
 @media (prefers-reduced-motion: reduce) {

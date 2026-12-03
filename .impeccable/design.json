@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T08:34:00+08:00",
+  "title": "Design System: SkyGuard",
+  "extensions": {
+    "colorMeta": {
+      "civic-forest": {
+        "role": "primary",
+        "displayName": "Civic Forest",
+        "canonical": "#1b4332",
+        "tonalRamp": ["#0b1d15", "#122e22", "#1b4332", "#275d46", "#3d7a60", "#6ba188", "#a8ceb9", "#e5f2eb"]
+      },
+      "alabaster-sage": {
+        "role": "neutral",
+        "displayName": "Alabaster Sage",
+        "canonical": "#f2f5f3",
+        "tonalRamp": ["#16241d", "#2c3f35", "#4d6558", "#677e71", "#9bb0a4", "#cbd8d0", "#e6eee9", "#f2f5f3"]
+      },
+      "porcelain-surface": {
+        "role": "neutral",
+        "displayName": "Porcelain Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#1f2924", "#45544c", "#74857c", "#a3b2aa", "#cfd9d4", "#e7eeea", "#f6f9f7", "#ffffff"]
+      },
+      "safety-normal": {
+        "role": "semantic",
+        "displayName": "Safety Normal Emerald",
+        "canonical": "#059669",
+        "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#059669", "#10b981", "#34d399", "#a7f3d0", "#ecfdf5"]
+      },
+      "safety-reroute": {
+        "role": "semantic",
+        "displayName": "Safety Reroute Amber",
+        "canonical": "#b45309",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fde68a", "#fffbeb"]
+      },
+      "safety-reject": {
+        "role": "semantic",
+        "displayName": "Safety Reject Crimson",
+        "canonical": "#dc2626",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#dc2626", "#ef4444", "#f87171", "#fecaca", "#fef2f2"]
+      },
+      "safety-degraded": {
+        "role": "semantic",
+        "displayName": "Safety Degraded Violet",
+        "canonical": "#7c3aed",
+        "tonalRamp": ["#2e1065", "#4c1d95", "#5b21b6", "#7c3aed", "#8b5cf6", "#a78bfa", "#ddd6fe", "#f5f3ff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Numerals", "purpose": "Hero total crowd and focused peak-zone headcount." },
+      "headline": { "displayName": "View Headline", "purpose": "Topbar active view title." },
+      "title": { "displayName": "Card Title", "purpose": "Primary card headings across overview and secondary views." },
+      "body": { "displayName": "Body", "purpose": "Operational labels, lists, tables, and form inputs." },
+      "label": { "displayName": "Monospace Code", "purpose": "Safety state codes, versions, and diagnostic identifiers." }
+    },
+    "shadows": [
+      { "name": "card-ambient", "value": "0 12px 30px -22px rgba(20, 44, 32, 0.22)", "purpose": "Subtle elevation separating porcelain cards from alabaster-sage ground." },
+      { "name": "rail-active", "value": "0 8px 20px -12px rgba(0, 0, 0, 0.35)", "purpose": "Gentle lift on the active white pill inside the civic-forest navigation rail." }
+    ],
+    "motion": [
+      { "name": "state-transition", "value": "0.16s ease", "purpose": "Crisp hover, focus, selection, and progress bar transitions." }
+    ],
+    "breakpoints": [
+      { "name": "lg", "value": "1280px" },
+      { "name": "md", "value": "980px" },
+      { "name": "sm", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary operational action such as writing simulated observations or confirming an incident.",
+      "html": "<button class=\"ds-btn-primary\">写入模拟观测</button>",
+      "css": ".ds-btn-primary { min-height: 36px; padding: 0 14px; border: 1px solid var(--accent, #1b4332); border-radius: 10px; background: var(--accent, #1b4332); color: #ffffff; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.16s ease; } .ds-btn-primary:hover { background: #143326; } .ds-btn-primary:focus-visible { outline: 2px solid #1b4332; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Action Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Neutral action button for refresh, layer toggle, or secondary form actions.",
+      "html": "<button class=\"ds-btn-secondary\">刷新</button>",
+      "css": ".ds-btn-secondary { min-height: 36px; padding: 0 14px; border: 1px solid var(--border, #dce6e0); border-radius: 10px; background: var(--panel, #ffffff); color: var(--text, #16241d); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease; } .ds-btn-secondary:hover { background: var(--panel-2, #f6f9f7); border-color: var(--border-strong, #bfd1c7); }"
+    },
+    {
+      "name": "Overview Surface Card",
+      "kind": "card",
+      "refersTo": "surface-card",
+      "description": "Soft-cornered porcelain card holding maps, trend charts, or occupancy ledgers.",
+      "html": "<section class=\"ds-card\"><h3>现场总人数</h3><p>覆盖 11 / 11 个观测区域</p></section>",
+      "css": ".ds-card { padding: 16px; border: 1px solid var(--border, #dce6e0); border-radius: 16px; background: var(--panel, #ffffff); color: var(--text, #16241d); box-shadow: 0 12px 30px -22px rgba(20, 44, 32, 0.22); } .ds-card h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; } .ds-card p { margin: 0; font-size: 12px; color: var(--muted, #4d6558); }"
+    },
+    {
+      "name": "Four-State Safety Pill",
+      "kind": "chip",
+      "refersTo": "state-pill",
+      "description": "Singleton status indicator pairing semantic color dot, state code, and Chinese label.",
+      "html": "<span class=\"ds-state-pill\"><i></i><strong>NORMAL</strong><span>常态运行</span></span>",
+      "css": ".ds-state-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(5, 150, 105, 0.34); background: rgba(5, 150, 105, 0.09); font-size: 12px; } .ds-state-pill i { width: 8px; height: 8px; border-radius: 50%; background: #059669; } .ds-state-pill strong { font-family: monospace; color: #059669; font-weight: 700; } .ds-state-pill span { color: #16241d; font-weight: 600; }"
+    },
+    {
+      "name": "Left Rail Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-rail-active",
+      "description": "Active and resting view-switcher buttons inside the civic-forest left rail.",
+      "html": "<div class=\"ds-rail\"><button class=\"ds-rail-btn is-active\">现场总览</button><button class=\"ds-rail-btn\">事件与决策</button></div>",
+      "css": ".ds-rail { background: #1b4332; padding: 12px; border-radius: 14px; display: flex; flex-direction: column; gap: 6px; width: 204px; } .ds-rail-btn { min-height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: #d5eadf; font-size: 13px; text-align: left; cursor: pointer; } .ds-rail-btn:hover { background: rgba(255,255,255,0.11); } .ds-rail-btn.is-active { background: #ffffff; color: #16241d; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Daylight Civic Operations Folio",
+    "overview": "SkyGuard's visual system replaces generic near-black, 90-degree boxy AI command screens with a calm, daylight-legible municipal operations folio. A committed deep civic-forest navigation rail anchors the shell on the left, while pure porcelain rounded sheets float over an alabaster-sage ground so the active venue heatmap immediately dominates visual attention.",
+    "keyCharacteristics": [
+      "Committed civic-forest left rail anchoring a daylight alabaster-sage workspace (with optional dark presets preserved for low-light rooms).",
+      "Soft, deliberate corner radii across all cards, map frames, controls, and pills—zero harsh 90-degree boxy chrome.",
+      "Map-first five-region overview fitting cleanly within one 1440×900 desktop viewport; secondary workflows live behind left-rail view tabs.",
+      "Strictly decoupled four-state safety semantics (NORMAL, REROUTE, REJECT, DEGRADED) paired with text and non-color patterns."
+    ],
+    "rules": [
+      {
+        "name": "The Quarantined Chroma Rule",
+        "body": "Saturated hues appear only inside the heatmap layer, safety four-state badges, risk indicators, and the capacity ceiling line—never as decorative chrome or multi-colored KPI tiles.",
+        "section": "colors"
+      },
+      {
+        "name": "The Non-Color Safety Rule",
+        "body": "Every safety state, closed corridor, unknown channel, and unverified candidate route pairs color with explicit Chinese/code labels and dashed or distinct stroke geometry.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Eyebrow Rule",
+        "body": "Card and page headings speak for themselves; never place uppercase kickers or eyebrows above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "Every numeric count, occupancy percentage, rate, and timestamp uses font-variant-numeric: tabular-nums.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep the active venue map/heatmap as the largest visual anchor of 现场总览.",
+      "Do route secondary workflows (incidents, Agent/work orders, perception replay, audit) through left-rail views instead of stacking them below the overview.",
+      "Do preserve role=\"status\" strictly as a singleton on the topbar four-state safety badge.",
+      "Do mark synthetic scenarios, uncalibrated sensors, and degraded states plainly without hiding provenance."
+    ],
+    "donts": [
+      "Don't use sharp 90-degree corners (border-radius: 0) on cards, panels, or map region blocks.",
+      "Don't add eyebrows/kickers above headings, gradient text, neon halos, or one-sided accent bars on rounded containers.",
+      "Don't hardcode venue names or fabricate entrance/crowd counts—all numbers must come from scenario JSON and backend APIs.",
+      "Don't render green/validated routes under REJECT or present stale DEGRADED observations as live."
+    ]
+  }
+}

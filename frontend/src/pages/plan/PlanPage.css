@@ -6,23 +6,23 @@
 .plan-heading h1 { margin: 4px 0; font: 600 27px var(--font-display); }
 .plan-heading p, .plan-panel header small, .plan-data-note, .plan-footnote, .plan-disclaimer { color: var(--muted); font-size: 11px; }
 .plan-heading p { margin: 0; }
-.plan-heading > strong { padding: 9px 12px; border: 1px solid var(--border); background: var(--panel); font: 12px var(--font-mono); }
+.plan-heading > strong { padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--panel); font: 12px var(--font-mono); }
 .plan-heading > strong[data-state="REJECT"] { color: var(--bad); border-color: var(--bad); }
 .plan-heading > strong[data-state="DEGRADED"] { color: var(--degraded); }
-.plan-error { padding: 10px; color: var(--bad); border-left: 2px solid var(--bad); background: var(--panel); }
-.plan-columns { display: grid; grid-template-columns: minmax(330px, 420px) minmax(560px, 1fr) minmax(300px, 400px); align-items: start; gap: 12px; }
-.plan-panel { min-width: 0; padding: 14px; border: 1px solid var(--border); background: var(--panel); }
+.plan-error { padding: 10px 12px; border-radius: var(--radius-inner); color: var(--bad); border-left: 3px solid var(--bad); background: var(--panel); }
+.plan-columns { display: grid; grid-template-columns: minmax(330px, 420px) minmax(560px, 1fr) minmax(300px, 400px); align-items: start; gap: 14px; }
+.plan-panel { min-width: 0; padding: 15px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--panel); box-shadow: var(--shadow-card); }
 .plan-panel h2 { margin: 3px 0 0; font: 600 16px var(--font-display); }
 .plan-inputs { display: grid; gap: 12px; }
 .plan-field-row { display: grid; grid-template-columns: 1.3fr .7fr; gap: 9px; }
 .plan-field { display: grid; gap: 5px; color: var(--muted); font-size: 11px; }
-.plan-field input { min-width: 0; padding: 9px; border: 1px solid var(--border); color: var(--text); background: var(--panel-2); }
+.plan-field input { min-width: 0; padding: 9px 10px; border: 1px solid var(--border); border-radius: var(--radius-control); color: var(--text); background: var(--panel-2); }
 .plan-field-static { display: flex; align-items: baseline; gap: 8px; margin: 0; color: var(--muted); font-size: 11px; }
 .plan-field-static span { flex: 0 0 auto; }
 .plan-field-static b { color: var(--text); font-size: 12px; font-weight: 500; }
-.plan-data-note { margin: 0; padding: 8px; border-left: 2px solid var(--warn); background: var(--panel-2); }
+.plan-data-note { margin: 0; padding: 8px 10px; border-left: 3px solid var(--warn); border-radius: var(--radius-inner); background: var(--panel-2); }
 /* 闸口失效 / 局部区域封控勾选：默认折叠，只在展开时渲染选项网格。 */
-.plan-scenario { padding: 10px; border: 1px solid var(--border); background: var(--panel-2); }
+.plan-scenario { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-inner); background: var(--panel-2); }
 .plan-check { display: flex; align-items: flex-start; gap: 9px; }
 .plan-check input, .plan-option input { accent-color: var(--accent); }
 .plan-check span, .plan-option span { display: grid; gap: 3px; }
@@ -75,7 +75,7 @@
 .plan-region-options { margin-top: 9px; }
 .plan-conclusion { display: grid; gap: 12px; }
 .plan-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-.plan-counts > div { display: grid; gap: 4px; padding: 9px; border: 1px solid var(--border); background: var(--panel-2); }
+.plan-counts > div { display: grid; gap: 4px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-inner); background: var(--panel-2); }
 .plan-counts span, .plan-result > span { color: var(--muted); font-size: 10px; }
 .plan-counts strong { font: 600 22px var(--font-display); }
 .plan-counts [data-kind="feasible"] strong { color: var(--ok); }
@@ -90,7 +90,7 @@
 .plan-findings ul { display: grid; gap: 5px; margin: 0; padding-left: 18px; }
 .plan-empty { color: var(--faint) !important; }
 .plan-research { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.plan-research article { padding: 14px; border: 1px solid var(--border); background: var(--panel); }
+.plan-research article { padding: 15px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--panel); box-shadow: var(--shadow-card); }
 .plan-research article > span { color: var(--accent); font: 9px var(--font-mono); }
 .plan-research h2 { margin: 4px 0 8px; font-size: 14px; }
 .plan-research p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
@@ -152,6 +152,7 @@
 .plan-run {
   min-height: 40px;
   border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
   color: var(--accent-text);
   background: var(--accent);
   font: 600 12px var(--font-sans);

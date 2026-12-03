@@ -1,4 +1,35 @@
-.segment-switch { display: flex; min-width: 0; padding: 3px; border: 1px solid var(--border); background: var(--panel); }
-.segment-switch button { display: grid; min-width: 105px; padding: 7px 9px; border: 0; color: var(--muted); background: transparent; cursor: pointer; }
-.segment-switch button[data-active="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
-@media (max-width: 650px) { .segment-switch { width: 100%; } .segment-switch button { flex: 1; min-width: 0; padding-inline: 3px; font-size: 11px; } }
+.segment-switch {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rail-line);
+  border-radius: 10px;
+  background: var(--rail-chip-bg);
+}
+.segment-switch button {
+  display: grid;
+  min-width: 92px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--rail-fg-muted);
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  transition: background 140ms ease, color 140ms ease;
+}
+.segment-switch button:hover {
+  color: var(--rail-fg);
+  background: color-mix(in srgb, var(--rail-fg) 10%, transparent);
+}
+.segment-switch button[data-active="true"] {
+  color: var(--rail-bg);
+  background: var(--rail-fg);
+  font-weight: 600;
+}
+@media (max-width: 650px) {
+  .segment-switch { width: 100%; }
+  .segment-switch button { flex: 1; min-width: 0; padding-inline: 4px; font-size: 11px; }
+}

@@ -1,16 +1,16 @@
-/* 三阳广场底图（纯 SVG）。颜色只使用 index.css :root 变量；
-   FOV / 面填充按规范使用 accent 的 rgba 半透明。 */
+/* 三阳广场底图（纯 SVG），适配日间市政晴岚、深色预设与任意自定义主题色。 */
 .sanyang-map-canvas {
   position: relative;
   margin-top: 10px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  border-radius: var(--radius-inner, 12px);
+  background: color-mix(in srgb, var(--accent) 4%, var(--panel-2));
   overflow: hidden;
 }
 .sanyang-map-canvas svg {
   display: block;
   width: 100%;
-  height: min(70vh, 900px);
+  height: min(64vh, 720px);
 }
 .sanyang-map-head {
   display: flex;
@@ -18,69 +18,73 @@
   justify-content: space-between;
   gap: 10px;
 }
-.sanyang-map-head h2 { margin: 0; font: 600 14px var(--font-display); }
-.sanyang-map-head small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
-.sanyang-map-meta { color: var(--muted); font: 10px var(--font-mono); white-space: nowrap; }
+.sanyang-map-head h2 { margin: 0; font: 700 14.5px var(--font-display); }
+.sanyang-map-head small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+.sanyang-map-meta { color: var(--faint); font: 10.5px var(--font-mono); white-space: nowrap; }
 .sanyang-map-head-side { display: grid; gap: 6px; justify-items: end; }
 
-/* 范围切换：核心段（默认，机位与分区所在）/ 全段（含 G07–G12 六个闸口）。 */
 .sanyang-view-switch { display: flex; gap: 4px; }
 .sanyang-view-switch button {
-  padding: 4px 9px;
+  padding: 4px 10px;
   border: 1px solid var(--border);
+  border-radius: 8px;
   color: var(--muted);
   background: var(--panel-2);
-  font: 10px var(--font-sans);
+  font: 600 11px var(--font-sans);
   cursor: pointer;
 }
 .sanyang-view-switch button[aria-pressed='true'] {
   border-color: var(--accent);
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--panel-2));
+  color: var(--accent-text);
+  background: var(--accent);
 }
 
-/* 1 非人行区域 → 背景面 */
-[data-feature-class='non_walkable'] { fill: #0a1220; }
+/* 1 非人行区域 → 主题自适应背景面 */
+[data-feature-class='non_walkable'] { fill: color-mix(in srgb, var(--accent) 6%, var(--panel-2)); }
 /* 2 广场 / 走廊面 */
 [data-feature-class='plaza'],
-[data-feature-class='flat_corridor_area'] { fill: rgba(52, 224, 200, .10); stroke: var(--border); stroke-width: .6; }
+[data-feature-class='flat_corridor_area'] {
+  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 36%, var(--border));
+  stroke-width: 0.7;
+}
 /* 3 走廊中心线 */
-[data-feature-class='flat_corridor_centerline'] { fill: none; stroke: var(--border-strong); stroke-width: 1; opacity: .5; }
-/* 图边（非必需元素，弱化） */
-[data-feature-class='graph_edge'] { fill: none; stroke: var(--border-strong); stroke-width: .6; opacity: .3; }
-/* 4 台阶 */
+[data-feature-class='flat_corridor_centerline'] { fill: none; stroke: var(--border-strong); stroke-width: 1; opacity: 0.65; }
+[data-feature-class='graph_edge'] { fill: none; stroke: var(--border-strong); stroke-width: 0.6; opacity: 0.35; }
+/* 4 台阶 & 5 坡道 */
 [data-feature-class='stairs'] { fill: none; stroke: var(--warn); stroke-width: 1.4; stroke-dasharray: 4 3; }
-/* 5 坡道 */
 [data-feature-class='ramp'] { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 6 3; }
-/* 孤立多边形（可达性隔离，弱化面） */
-[data-feature-class='isolated_polygon_active'] { fill: rgba(122, 162, 255, .08); stroke: var(--border); stroke-width: .5; }
+[data-feature-class='isolated_polygon_active'] { fill: color-mix(in srgb, var(--info) 12%, transparent); stroke: var(--border); stroke-width: 0.5; }
 /* 6 封闭交叉 */
 .sanyang-blocked { fill: var(--bad); }
 
 /* 8 机位 FOV */
-.sanyang-camera-fov { fill: rgba(52, 224, 200, .06); stroke: rgba(52, 224, 200, .35); stroke-width: .5; }
-.sanyang-camera-dot { fill: var(--accent); opacity: .75; }
+.sanyang-camera-fov {
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 44%, transparent);
+  stroke-width: 0.6;
+}
+.sanyang-camera-dot { fill: var(--accent); opacity: 0.85; }
 
 /* 7 闸口 */
-.sanyang-gate { fill: var(--bg); stroke: var(--accent); stroke-width: 1.2; }
+.sanyang-gate { fill: var(--panel); stroke: var(--accent); stroke-width: 1.4; }
 .sanyang-gate-label {
   fill: var(--text);
-  font: 9px var(--font-sans);
+  font: 600 9.5px var(--font-sans);
   paint-order: stroke;
-  stroke: var(--bg);
-  stroke-width: 2.5;
+  stroke: var(--panel);
+  stroke-width: 3;
   stroke-linejoin: round;
 }
 
 /* 9 UAV-01 */
-.sanyang-uav { fill: var(--warn); stroke: var(--bg); stroke-width: .8; }
-.sanyang-uav-label { fill: var(--warn); font: 9px var(--font-mono); }
+.sanyang-uav { fill: var(--warn); stroke: var(--panel); stroke-width: 0.8; }
+.sanyang-uav-label { fill: var(--warn); font: 600 9.5px var(--font-mono); }
 
-/* 图例 + 全段定位缩略条：左下角竖排，缩略条在图例上方。 */
 .sanyang-map-overlays {
   position: absolute;
-  left: 8px;
-  bottom: 8px;
+  left: 10px;
+  bottom: 10px;
   display: grid;
   gap: 6px;
   justify-items: start;
@@ -92,42 +96,41 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 3px 10px;
   margin: 0;
-  padding: 7px 9px;
+  padding: 7px 10px;
   list-style: none;
+  border-radius: 10px;
   border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   color: var(--muted);
-  font-size: 9px;
+  font-size: 9.5px;
 }
 .sanyang-map-legend li { display: flex; align-items: center; gap: 5px; }
-.sanyang-map-legend i { width: 11px; height: 8px; flex: none; border: 1px solid var(--border); }
-.sanyang-map-legend i.is-plaza { background: rgba(52, 224, 200, .18); border-color: var(--accent); }
+.sanyang-map-legend i { width: 11px; height: 8px; flex: none; border-radius: 2px; border: 1px solid var(--border); }
+.sanyang-map-legend i.is-plaza { background: color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent); }
 .sanyang-map-legend i.is-line { height: 2px; border: 0; background: var(--border-strong); }
 .sanyang-map-legend i.is-stairs { height: 2px; border: 0; background: repeating-linear-gradient(90deg, var(--warn) 0 3px, transparent 3px 5px); }
 .sanyang-map-legend i.is-ramp { height: 2px; border: 0; background: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 8px); }
 .sanyang-map-legend i.is-blocked { width: 6px; height: 6px; border-radius: 50%; border: 0; background: var(--bad); }
-.sanyang-map-legend i.is-gate { background: var(--bg); border-color: var(--accent); }
-.sanyang-map-legend i.is-fov { background: rgba(52, 224, 200, .10); border-color: rgba(52, 224, 200, .45); }
+.sanyang-map-legend i.is-gate { background: var(--panel); border-color: var(--accent); }
+.sanyang-map-legend i.is-fov { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .sanyang-map-legend i.is-uav { width: 8px; height: 8px; border: 0; background: var(--warn); transform: rotate(45deg); }
 
-.sanyang-map-note { margin: 9px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.sanyang-map-note { margin: 8px 0 0; color: var(--faint); font-size: 10.5px; line-height: 1.55; }
 .sanyang-map { padding: 14px; }
+.sanyang-map-canvas [data-in-view='false'] { opacity: 0.16; }
 
-/* 视口外要素：灰化保留上下文，不当作"有数据"的面。 */
-.sanyang-map-canvas [data-in-view='false'] { opacity: .15; }
-
-/* 全段定位缩略条：160px 宽，标出当前视口在全段 2.1km × 3.3km 内的位置。 */
 .sanyang-minimap {
   display: grid;
   gap: 3px;
-  width: 160px;
+  width: 156px;
   margin: 0;
   padding: 6px;
+  border-radius: 10px;
   border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
 }
-.sanyang-minimap svg { display: block; width: 100%; height: 80px; }
-.sanyang-minimap-area { fill: rgba(52, 224, 200, .12); stroke: rgba(52, 224, 200, .35); stroke-width: .5; }
-.sanyang-minimap-view { fill: none; stroke: var(--warn); stroke-width: 1.4; }
+.sanyang-minimap svg { display: block; width: 100%; height: 74px; }
+.sanyang-minimap-area { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: color-mix(in srgb, var(--accent) 40%, transparent); stroke-width: 0.5; }
+.sanyang-minimap-view { fill: none; stroke: var(--warn); stroke-width: 1.5; }
 .sanyang-minimap figcaption { display: grid; gap: 2px; color: var(--muted); font-size: 9px; line-height: 1.4; }
 .sanyang-minimap figcaption span[data-minimap-label] { color: var(--warn); }
