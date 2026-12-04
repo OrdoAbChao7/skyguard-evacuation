@@ -1,0 +1,436 @@
+{
+  "timestamp": "2026-11-10T18:29:00.141Z",
+  "baseline_metrics": {
+    "t50": 3.8,
+    "t90": 9.2,
+    "tct": 14,
+    "peak_density": 0.5
+  },
+  "oat_results": [
+    {
+      "parameter_name": "平地自由流速 (v0_flat)",
+      "baseline_value": 75,
+      "perturbed_value": 60,
+      "perturbation_ratio": -0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "平地自由流速 (v0_flat)",
+      "baseline_value": 75,
+      "perturbed_value": 67.5,
+      "perturbation_ratio": -0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "平地自由流速 (v0_flat)",
+      "baseline_value": 75,
+      "perturbed_value": 82.5,
+      "perturbation_ratio": 0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 13.8,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.1429,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "平地自由流速 (v0_flat)",
+      "baseline_value": 75,
+      "perturbed_value": 90,
+      "perturbation_ratio": 0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 13.8,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.0714,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "上行楼梯速度 (v0_stair_up)",
+      "baseline_value": 36,
+      "perturbed_value": 28.8,
+      "perturbation_ratio": -0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "上行楼梯速度 (v0_stair_up)",
+      "baseline_value": 36,
+      "perturbed_value": 32.4,
+      "perturbation_ratio": -0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "上行楼梯速度 (v0_stair_up)",
+      "baseline_value": 36,
+      "perturbed_value": 39.6,
+      "perturbation_ratio": 0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 13.8,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.1429,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "上行楼梯速度 (v0_stair_up)",
+      "baseline_value": 36,
+      "perturbed_value": 43.2,
+      "perturbation_ratio": 0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 13.8,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.0714,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "平地比流量 (q_max_flat)",
+      "baseline_value": 80,
+      "perturbed_value": 64,
+      "perturbation_ratio": -0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "平地比流量 (q_max_flat)",
+      "baseline_value": 80,
+      "perturbed_value": 72,
+      "perturbation_ratio": -0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "平地比流量 (q_max_flat)",
+      "baseline_value": 80,
+      "perturbed_value": 88,
+      "perturbation_ratio": 0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "平地比流量 (q_max_flat)",
+      "baseline_value": 80,
+      "perturbed_value": 96,
+      "perturbation_ratio": 0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "楼梯比流量 (q_max_stair)",
+      "baseline_value": 48,
+      "perturbed_value": 38.4,
+      "perturbation_ratio": -0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 10.4,
+      "tct_minute": 16.8,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -1,
+      "elasticity_t90": -0.6522
+    },
+    {
+      "parameter_name": "楼梯比流量 (q_max_stair)",
+      "baseline_value": 48,
+      "perturbed_value": 43.2,
+      "perturbation_ratio": -0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.6,
+      "tct_minute": 15.2,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.8571,
+      "elasticity_t90": -0.4348
+    },
+    {
+      "parameter_name": "楼梯比流量 (q_max_stair)",
+      "baseline_value": 48,
+      "perturbed_value": 52.8,
+      "perturbation_ratio": 0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 8.8,
+      "tct_minute": 13,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.7143,
+      "elasticity_t90": -0.4348
+    },
+    {
+      "parameter_name": "楼梯比流量 (q_max_stair)",
+      "baseline_value": 48,
+      "perturbed_value": 57.6,
+      "perturbation_ratio": 0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 8.6,
+      "tct_minute": 12.2,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.6429,
+      "elasticity_t90": -0.3261
+    },
+    {
+      "parameter_name": "阻塞密度 (rho_jam)",
+      "baseline_value": 4.5,
+      "perturbed_value": 3.6,
+      "perturbation_ratio": -0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "阻塞密度 (rho_jam)",
+      "baseline_value": 4.5,
+      "perturbed_value": 4.05,
+      "perturbation_ratio": -0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "阻塞密度 (rho_jam)",
+      "baseline_value": 4.5,
+      "perturbed_value": 4.95,
+      "perturbation_ratio": 0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 13.8,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.1429,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "阻塞密度 (rho_jam)",
+      "baseline_value": 4.5,
+      "perturbed_value": 5.4,
+      "perturbation_ratio": 0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 13.8,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.0714,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "反压临界密度 (rho_crit)",
+      "baseline_value": 2,
+      "perturbed_value": 1.6,
+      "perturbation_ratio": -0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "反压临界密度 (rho_crit)",
+      "baseline_value": 2,
+      "perturbed_value": 1.8,
+      "perturbation_ratio": -0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "反压临界密度 (rho_crit)",
+      "baseline_value": 2,
+      "perturbed_value": 2.2,
+      "perturbation_ratio": 0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "反压临界密度 (rho_crit)",
+      "baseline_value": 2,
+      "perturbed_value": 2.4,
+      "perturbation_ratio": 0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "速度衰减指数 (alpha)",
+      "baseline_value": 1,
+      "perturbed_value": 0.8,
+      "perturbation_ratio": -0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "速度衰减指数 (alpha)",
+      "baseline_value": 1,
+      "perturbed_value": 0.9,
+      "perturbation_ratio": -0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "速度衰减指数 (alpha)",
+      "baseline_value": 1,
+      "perturbed_value": 1.1,
+      "perturbation_ratio": 0.1,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "速度衰减指数 (alpha)",
+      "baseline_value": 1,
+      "perturbed_value": 1.2,
+      "perturbation_ratio": 0.2,
+      "t50_minute": 3.8,
+      "t90_minute": 9.2,
+      "tct_minute": 13.8,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.0714,
+      "elasticity_t90": 0
+    },
+    {
+      "parameter_name": "防洪闸口开敞有效宽度 (W_gate)",
+      "baseline_value": 1,
+      "perturbed_value": 0.8,
+      "perturbation_ratio": -0.2,
+      "t50_minute": 4.4,
+      "t90_minute": 10.2,
+      "tct_minute": 14.2,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.0714,
+      "elasticity_t90": -0.5435
+    },
+    {
+      "parameter_name": "防洪闸口开敞有效宽度 (W_gate)",
+      "baseline_value": 1,
+      "perturbed_value": 0.9,
+      "perturbation_ratio": -0.1,
+      "t50_minute": 4,
+      "t90_minute": 9.6,
+      "tct_minute": 14,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": 0,
+      "elasticity_t90": -0.4348
+    },
+    {
+      "parameter_name": "防洪闸口开敞有效宽度 (W_gate)",
+      "baseline_value": 1,
+      "perturbed_value": 1.1,
+      "perturbation_ratio": 0.1,
+      "t50_minute": 3.6,
+      "t90_minute": 9,
+      "tct_minute": 13.8,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.1429,
+      "elasticity_t90": -0.2174
+    },
+    {
+      "parameter_name": "防洪闸口开敞有效宽度 (W_gate)",
+      "baseline_value": 1,
+      "perturbed_value": 1.2,
+      "perturbation_ratio": 0.2,
+      "t50_minute": 3.2,
+      "t90_minute": 8.8,
+      "tct_minute": 13.8,
+      "peak_density_p_m2": 0.5,
+      "elasticity_tct": -0.0714,
+      "elasticity_t90": -0.2174
+    }
+  ],
+  "parameter_ranking": [
+    {
+      "parameter": "楼梯比流量 (q_max_stair)",
+      "max_abs_elasticity": 1,
+      "impact_tier": "HIGH"
+    },
+    {
+      "parameter": "平地自由流速 (v0_flat)",
+      "max_abs_elasticity": 0.1429,
+      "impact_tier": "LOW"
+    },
+    {
+      "parameter": "上行楼梯速度 (v0_stair_up)",
+      "max_abs_elasticity": 0.1429,
+      "impact_tier": "LOW"
+    },
+    {
+      "parameter": "阻塞密度 (rho_jam)",
+      "max_abs_elasticity": 0.1429,
+      "impact_tier": "LOW"
+    },
+    {
+      "parameter": "防洪闸口开敞有效宽度 (W_gate)",
+      "max_abs_elasticity": 0.1429,
+      "impact_tier": "LOW"
+    },
+    {
+      "parameter": "速度衰减指数 (alpha)",
+      "max_abs_elasticity": 0.0714,
+      "impact_tier": "LOW"
+    }
+  ],
+  "monte_carlo_summary": {
+    "total_runs": 30,
+    "tct_mean": 14.23,
+    "tct_std": 1.13,
+    "tct_min": 12.6,
+    "tct_max": 16.4,
+    "peak_density_mean": 0.5,
+    "peak_density_max": 0.5
+  }
+}

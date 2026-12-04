@@ -1,0 +1,9 @@
+audit_time_utc=2026-11-10T18:39:38Z
+node=v24.19.0
+npm=11.17.0
+git_branch=feat/skyguard-mvp-e2e
+git_head=66eb9d50f592b27f90de41fb207fea6a0eaf0d89
+git_head_short=66eb9d5
+worktree_path=E:/Projects/skyguard-evacuation
+audit_target=evaluation/realworld_hankou
+os=MINGW64_NT-10.0-26200 LAPTOP-DWJZCA 3.6.4-b9f03e96.x86_64 2025-07-16 18:17 UTC x86_64 Msys
