@@ -1,0 +1,179 @@
+{
+ "regions": 15,
+ "corridors": 23,
+ "exits": 11,
+ "area_sum": 180500,
+ "region_ids": [
+  "R_S1_L1",
+  "R_S1_L2",
+  "R_S1_L3",
+  "R_S2_L1",
+  "R_S2_L2",
+  "R_S2_L3",
+  "R_S3_L1",
+  "R_S3_L2",
+  "R_S3_L3",
+  "R_S4_L1",
+  "R_S4_L2",
+  "R_S4_L3",
+  "R_S5_L1",
+  "R_S5_L2",
+  "R_S5_L3"
+ ],
+ "corridor_ids": [
+  "C_L1_S1_S2",
+  "C_L1_S2_S3",
+  "C_L1_S3_S4",
+  "C_L1_S4_S5",
+  "C_L2_S1_S2",
+  "C_L2_S2_S3",
+  "C_L2_S3_S4",
+  "C_L2_S4_S5",
+  "C_L3_S1_S2",
+  "C_L3_S2_S3",
+  "C_L3_S3_S4",
+  "C_L3_S4_S5",
+  "C_STAIR_S1_L3_L2",
+  "C_STAIR_S2_L3_L2",
+  "C_STAIR_S3_L3_L2",
+  "C_STAIR_S4_L3_L2",
+  "C_STAIR_S5_L3_L2",
+  "C_STAIR_S1_L2_L1",
+  "C_STAIR_S2_L2_L1",
+  "C_STAIR_S3_L2_L1",
+  "C_STAIR_S4_L2_L1",
+  "C_STAIR_S5_L2_L1",
+  "C_FLOOD_ESCAPE_UNKNOWN"
+ ],
+ "exit_ids": [
+  "G01_JIANGHAN",
+  "G02_HUAQING",
+  "G03_LANLING",
+  "G04_DONGTING",
+  "G05_YUEHAN",
+  "G06_YIYUAN",
+  "G07_SANYANG",
+  "G08_WUFU",
+  "G09_SIWEI",
+  "G10_YONGQING",
+  "G11_HUANGPU"
+ ],
+ "exit_caps": [
+  [
+   "G01_JIANGHAN",
+   840
+  ],
+  [
+   "G02_HUAQING",
+   384
+  ],
+  [
+   "G03_LANLING",
+   496
+  ],
+  [
+   "G04_DONGTING",
+   640
+  ],
+  [
+   "G05_YUEHAN",
+   960
+  ],
+  [
+   "G06_YIYUAN",
+   520
+  ],
+  [
+   "G07_SANYANG",
+   1440
+  ],
+  [
+   "G08_WUFU",
+   440
+  ],
+  [
+   "G09_SIWEI",
+   400
+  ],
+  [
+   "G10_YONGQING",
+   1120
+  ],
+  [
+   "G11_HUANGPU",
+   800
+  ]
+ ],
+ "corridor_sample": [
+  {
+   "id": "C_L1_S1_S2",
+   "name": "L1大平台通道(S1-S2)",
+   "from_region_id": "R_S1_L1",
+   "to_region_id": "R_S2_L1",
+   "status": "open",
+   "direction": "both",
+   "capacity_per_min": 1200,
+   "capacity_provenance": "estimated",
+   "traversal_seconds": 120,
+   "status_source": "patrol",
+   "verified": false,
+   "updated_at": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "C_L1_S2_S3",
+   "name": "L1大平台通道(S2-S3)",
+   "from_region_id": "R_S2_L1",
+   "to_region_id": "R_S3_L1",
+   "status": "open",
+   "direction": "both",
+   "capacity_per_min": 1500,
+   "capacity_provenance": "estimated",
+   "traversal_seconds": 120,
+   "status_source": "patrol",
+   "verified": false,
+   "updated_at": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "C_L1_S3_S4",
+   "name": "L1大平台通道(S3-S4)",
+   "from_region_id": "R_S3_L1",
+   "to_region_id": "R_S4_L1",
+   "status": "open",
+   "direction": "both",
+   "capacity_per_min": 1500,
+   "capacity_provenance": "estimated",
+   "traversal_seconds": 120,
+   "status_source": "patrol",
+   "verified": false,
+   "updated_at": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "C_L1_S4_S5",
+   "name": "L1大平台通道(S4-S5)",
+   "from_region_id": "R_S4_L1",
+   "to_region_id": "R_S5_L1",
+   "status": "open",
+   "direction": "both",
+   "capacity_per_min": 1200,
+   "capacity_provenance": "estimated",
+   "traversal_seconds": 120,
+   "status_source": "patrol",
+   "verified": false,
+   "updated_at": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "C_L2_S1_S2",
+   "name": "L2慢步通道(S1-S2)",
+   "from_region_id": "R_S1_L2",
+   "to_region_id": "R_S2_L2",
+   "status": "open",
+   "direction": "both",
+   "capacity_per_min": 600,
+   "capacity_provenance": "estimated",
+   "traversal_seconds": 150,
+   "status_source": "patrol",
+   "verified": false,
+   "updated_at": "2026-10-01T00:00:00.000Z"
+  }
+ ]
+}
