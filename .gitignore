@@ -55,3 +55,30 @@ submission/demo-run-*/
 # 自动录屏产物（体积大，不随仓库分发；原始录像目录在脚本结束后应被清理）
 submission/**/video-*.webm
 submission/**/video-raw/
+
+# 本地草稿与过程备份（第一版归档分离的候选图、旧截图备份、审稿轨迹等）
+archive/
+.aris/
+paper/.aris/
+.playwright-cli/
+
+# 竞赛第一版大体积渲染成品与报名模板（保留在本地，哈希登记于 submission/SHA256SUMS_V1_20261215.txt）
+submission/*.docx
+submission/*.pptx
+submission/*.pdf
+submission/video/*.mp4
+submission/official_template/
+submission/ppt_slides_gflow/
+scripts/ref_template_assets/
+
+# 论文 LaTeX 编译临时文件与大体积渲染成品（保留源码、实验数据与 paper/SHA256SUMS_V1_20261215.txt）
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/main.pdf
+paper/main_final.pdf
+paper/submission_package/*.pdf
+paper/submission_package/*.docx
+paper/submission_package/SkyGuard_Source_LaTeX/
