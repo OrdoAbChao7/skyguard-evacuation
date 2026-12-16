@@ -1,0 +1,190 @@
+\section{Experimental Results}\label{sec:results}
+
+\subsection{44-Zone Hankou Evacuation, Lock-In Attribution, and L4 Audit}\label{sec:res_hankou}
+
+\begin{table*}[!t]
+\centering
+\caption{Hankou 44-Zone Results Across Frozen V7.5.2 (60-Min Horizon, Ending With Unserved Evacuees in \texttt{ST-02}) and Colab E1 (180-Min Horizon, $n=30$ Seeds/Cell; $^*$E1 Right-Censored Proxy When Unserved $>0$)}
+\label{tab:e1_hankou}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Suite / Scenario & Strategy & Completed & Unserved & Makespan (min) & Peak $\rho$ ($\text{p/m}^2$) & Switch Events & Queue ($\times 10^3$ p$\cdot$min) \\
+\midrule
+V7.5.2 \texttt{ST-02} & \texttt{STATIC\_SHORTEST\_PATH} & $59{,}300.0$ & $60{,}700.0$ & $60.00$ & $1.391$ & $0.0$ & $5{,}136.2$ \\
+V7.5.2 \texttt{ST-02} & \texttt{GREEDY\_DYNAMIC} & $63{,}984.9$ & $56{,}015.1$ & $60.00$ & $1.975$ & $510.0$ & $4{,}896.3$ \\
+V7.5.2 \texttt{ST-02} & \texttt{V73\_STABILITY} & $63{,}629.7$ & $56{,}370.3$ & $60.00$ & $1.720$ & $354.3$ & $4{,}881.4$ \\
+V7.5.2 \texttt{ST-02} & \texttt{V74\_COMMITMENT} (neg.) & $53{,}165.0$ & $66{,}835.0$ & $60.00$ & $2.461$ & $75.3$ & $4{,}926.9$ \\
+\midrule
+E1 \texttt{SC-1} (Peak) & \texttt{STATIC\_SHORTEST} (30/30 cens.) & $102{,}785.3$ & $31{,}578.3$ & $180.00^*$ & $1.171$ & $0.0$ & $11{,}273.3$ \\
+E1 \texttt{SC-1} (Peak) & \texttt{GREEDY\_DYNAMIC} & $134{,}363.6$ & $0.0$ & $151.05$ & $1.275$ & $749.8$ & $7{,}949.6$ \\
+E1 \texttt{SC-1} (Peak) & \texttt{MPC\_V73\_STABILITY} & $134{,}363.6$ & $0.0$ & $160.13$ & $1.469$ & $436.1$ & $8{,}096.6$ \\
+E1 \texttt{SC-1} (Peak) & \texttt{MPC\_V74\_COMMITMENT} (2/30 cens.) & $134{,}333.4$ & $30.2$ & $163.41^*$ & $1.525$ & $415.1$ & $8{,}216.4$ \\
+E1 \texttt{SC-1} (Peak) & \texttt{MPC\_PARETO\_GATED} & $134{,}363.6$ & $0.0$ & $156.03$ & $1.383$ & $560.6$ & $8{,}019.4$ \\
+\midrule
+E1 \texttt{SC-2} (Block) & \texttt{STATIC\_SHORTEST} & $65{,}745.2$ & $0.0$ & $64.88$ & $0.244$ & $0.0$ & $1{,}380.3$ \\
+E1 \texttt{SC-2} (Block) & \texttt{GREEDY\_DYNAMIC} & $65{,}745.2$ & $0.0$ & $62.74$ & $0.233$ & $19.2$ & $1{,}169.9$ \\
+E1 \texttt{SC-2} (Block) & \texttt{MPC\_V73\_STABILITY} (trap) & $65{,}745.2$ & $0.0$ & $135.28$ & $0.378$ & $6.0$ & $2{,}013.1$ \\
+E1 \texttt{SC-2} (Block) & \texttt{MPC\_V74\_COMMITMENT} (trap) & $65{,}745.2$ & $0.0$ & $136.86$ & $0.383$ & $6.0$ & $2{,}037.6$ \\
+E1 \texttt{SC-2} (Block) & \texttt{MPC\_PARETO\_GATED} & $65{,}745.2$ & $0.0$ & $64.82$ & $0.233$ & $8.5$ & $1{,}245.2$ \\
+\midrule
+E1 \texttt{SC-3} / \texttt{SC-4} & All 5 strategies identical & $95{,}165.2$ / $48{,}716.6$ & $0.0$ & $90.11$ / $42.29$ & $0.361$ / $0.124$ & $0.0$ & $2{,}353.9$ / $474.5$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+All $600$ frozen V7.5.2 runs satisfied all five physical execution invariants ($600/600$ mass balance, $0$ unvalidated executions, $0$ unknown-corridor entries, $0$ dangerous publications, $0$ negative queues) alongside $600/600$ initialized-zero \texttt{oracle\_reads\_zero} telemetry flags. However, deterministic inflows yielded zero seed variance on $4/5$ scenarios (\texttt{ST-01,03,04,05}; Gate~E limitation), with variance only in \texttt{ST-02} ($80/120$ distinct totals). Under \texttt{ST-02} shock ($120{,}000$ evacuees, $25\%$ exit factor, $7$ gates closed at $t=5\text{ min}$, Table~\ref{tab:e1_hankou}, Fig.~\ref{fig:ctm}a), \texttt{GREEDY\_DYNAMIC} completed $63{,}984.9$ vs.\ \texttt{STATIC} $59{,}300.0$ ($+4{,}684.9$, $95\%$ CI $[4{,}135.1, 5{,}148.4]$, $p=0.0005$); \texttt{V73\_STABILITY} lowered peak density ($1.7195\text{ p/m}^2$) and switches ($354.3$ vs.\ $510.0$), whereas \texttt{V74\_COMMITMENT} collapsed to $53{,}165.0$ ($-10{,}464.8$ vs.\ \texttt{V73}, $95\%$ CI $[-11{,}958.0, -9{,}084.9]$, $p=0.0005$, $29/30$ seeds). In \texttt{ST-04} recovery, \texttt{V73}/\texttt{V74} stalled at $49{,}962.0$ vs.\ \texttt{GREEDY}'s $59{,}385.0$, while \texttt{ST-05} triggered $225$ \texttt{degraded\_continue} holds/run.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.83\textwidth]{\figctm}
+\caption{Hankou 44-zone evacuation performance across V7.5.2 and Colab E1 ($n=30$ seeds per strategy). (a) V7.5.2 \texttt{ST-02} exposes \texttt{V74\_COMMITMENT}'s collapse; (b) E1 \texttt{SC-1} resolves seed invariance (right-censored proxies marked $^*$ for \texttt{Static} $30/30$ at $180.0^*\text{ min}$ and \texttt{V74} $2/30$ at $163.4^*\text{ min}$); (c) E1 \texttt{SC-2} shows \texttt{MPC\_PARETO\_GATED} cutting makespan by $-70.46\text{ min}$ vs.\ \texttt{V73} ($p_{\text{holm,20k}}=0.005$); (d) E1 \texttt{SC-5} scripted unsafe trials assigned vs.\ blocked ($30/30$ per class) by Python \texttt{validate\_dynamic()}.}
+\label{fig:ctm}
+\end{figure*}
+
+Colab E1 resolves deterministic variance with stochastic inflows and Weidmann speeds over $180\text{ min}$ (Table~\ref{tab:e1_hankou}, Fig.~\ref{fig:ctm}b--d). All $600$ E1 runs satisfied zero mass residual and $0$ unvalidated executions ($30/30$ distinct completion totals/cell; \texttt{SC-3} [$95{,}165.2$] and \texttt{SC-4} [$48{,}716.6$] showed zero strategy divergence). All \texttt{total\_unknown\_corridor\_entries = 515} occurred as an aggregate skip-check count in \texttt{SC-2} ($\texttt{SC-1/3/4}=0$); because aggregate logs omit individual corridor IDs, attributing zero entries into \texttt{C\_FLOOD\_ESCAPE\_UNKNOWN} and interpreting remaining skips as sub-minute L3$\to$L2 closure transitions rests on inspection of \texttt{run\_colab\_e1\_hankou\_ctm.\allowbreak{}py} rather than per-event ID logging. Thirty-two runs ($32/600$) hit right-censoring at $180.0^*\text{ min}$: \texttt{SC-1 STATIC\_SHORTEST} ($30/30$, $31{,}578.3$ mean unserved) and \texttt{SC-1 MPC\_V74\_COMMITMENT} ($2/30$: seeds \texttt{20261216}/\texttt{20261226} with $140$/$766$ unserved, averaging $453.0$ censored vs.\ $30.2$ overall).
+
+Across all 30 \texttt{SC-2 MPC\_V73\_STABILITY} runs, zero high-density backpressure activations occurred (max $\rho = 0.4251\text{ p/m}^2$ vs.\ $\rho_{\text{crit}}=2.0$); relative to \texttt{GREEDY\_DYNAMIC}, \texttt{MPC\_V73\_STABILITY} adds $+72.5333\text{ min}$ and \texttt{MPC\_V74\_COMMITMENT} adds $+74.1167\text{ min}$. Python/NumPy replay \textbf{E3-A} ($300/300$ exact completion and makespan endpoint parity with \texttt{e1\_runs.\allowbreak{}jsonl}, Fig.~\ref{fig:lfour}a--b) confirms on seed \texttt{20261201} ($\text{mk}=126.50$ vs.\ $60.25\text{ min}$; \texttt{V73} peak $\rho=0.3577\text{ p/m}^2$ across both $15\text{-s}$ ticks and $1\text{-min}$ snapshots, \texttt{PARETO} peak $\rho=0.2042\text{ p/m}^2$ over $15\text{-s}$ E1 simulation ticks and $0.2038\text{ p/m}^2$ on the $1\text{-min}$ E3-A heatmap grid) that \texttt{V73}/\texttt{V74}'s simulated \texttt{SC-2} delays co-occur with zero backpressure and prolonged L1 spatial occupancy compatible with low-density commitment persistence after $t=20\text{ min}$ reopening. Combining frozen E1 paired bootstrap estimates ($2{,}000$ resamples, \texttt{seed=99}) with CUDA~L4 \textbf{E3-B}'s $20{,}000$-permutation Holm audit (Fig.~\ref{fig:lfour}c, matching frozen $n=2{,}000$ Holm decisions $100/100$ at $p_{\text{holm}}\le 0.05$): \texttt{SC-2 PARETO$-$V73} cut makespan $-70.4583\text{ min}$ (E1 pointwise unadjusted bootstrap $95\%$ CI $[-73.1250, -67.4917]$, frozen $p_{\text{holm,2k}}=0.05$, E3-B $p_{\text{holm,20k}}=0.005$) and switches $-55.6\%$ vs.\ \texttt{GREEDY} ($8.53$ vs.\ $19.23$, $p_{\text{holm,20k}}=0.005$), leaving a non-significant $+2.0750\text{ min}$ residual vs.\ \texttt{GREEDY} ($p_{\text{holm,2k}}=0.0740$, $p_{\text{holm,20k}}=0.0666$). In \texttt{SC-1}, \texttt{PARETO\_GATED} cut \texttt{GREEDY} switches $-25.2\%$ ($560.63$ vs.\ $749.77$, $p_{\text{holm,20k}}=0.005$) at $+4.9750\text{ min}$ ($p_{\text{holm,20k}}=0.005$); its $-4.1083\text{ min}$ edge over \texttt{V73} remained non-significant ($p_{\text{holm,20k}}=0.2808$). In \texttt{SC-5}, Python \texttt{validate\_dynamic()} blocked $120/120$ trials vs.\ $120/120$ scripted unsafe publications by \texttt{UNGATED\_PLANNER}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.83\textwidth]{\figlfour}
+\caption{Colab replay (\textbf{E3-A}, Python/NumPy) and CUDA~L4 permutation audit (\textbf{E3-B}). (a) 44-zone density maps displaying the first $155$ of $180$ minute-sampled snapshots on \texttt{SC-2} seed \texttt{20261201} ($126.50$ vs.\ $60.25\text{ min}$; zero backpressure, minute-grid \texttt{max} $0.3577$ vs.\ $0.2038\text{ p/m}^2$); (b) 30-seed \texttt{SC-2} mean cumulative traces with shaded empirical $p_{0.025}\text{--}p_{0.975}$ ($2.5\text{th}\text{--}97.5\text{th}$ percentile) envelope ($300/300$ combined \texttt{SC-1}/\texttt{SC-2} endpoint parity with frozen \texttt{e1\_runs.\allowbreak{}jsonl}); (c) 5 focal pairs from the $100$-test CUDA~L4 $n=20{,}000$ audit matching frozen $n=2{,}000$ Holm decisions $100/100$.}
+\label{fig:lfour}
+\end{figure*}
+
+\subsection{V7.5 Route Stability Pareto Frontier and Conditional Trade-Offs}\label{sec:res_stability}
+Across $240$ V7.5 8-region stress instances (Table~\ref{tab:v75_stability}, Fig.~\ref{fig:pareto}), \texttt{mpc\_standard} achieves the fastest makespan ($9.9167\text{ min}$) alongside $16.47$ unserved evacuees, $0.0542$ mean safety violations, and high switching ($3{,}820.75$ \texttt{switch\_persons}, $8.00$ \texttt{switch\_events}, $571.89$ \texttt{oscillation\_persons}), whereas \texttt{mpc\_capacity\_aware} attains a marginally lower mean queue ($20{,}004.08$ vs.\ $20{,}030.36\text{ p}\cdot\text{min}$, paired diff $-26.29$, $95\%$ bootstrap CI $[-40.03, -13.03]$). Stabilization schemes trade makespan, queue delay, and cumulative runtime for lower switching relative to \texttt{mpc\_standard} (Table~\ref{tab:v75_stability}): \texttt{mpc\_risk\_adaptive\_commit} lowers switching $-18.8\%$ ($3{,}100.66$) with $2.017$ releases and $2.87$ unserved; \texttt{mpc\_emergency\_recovery} ($-42.0\%$, $2{,}214.45$, $0.479$ releases) and \texttt{mpc\_global\_commitment} ($-59.1\%$, $1{,}561.14$) achieve $0.0$ unserved and $0.0$ violations; \texttt{mpc\_pareto\_gate} cuts switching $-51.9\%$ ($1{,}837.66$) and oscillation $-76.2\%$ with $3.896$ \texttt{gate\_rejections} ($40.9667\text{ ms/run}$); and \texttt{mpc\_adaptive\_v73} cuts switching $-64.2\%$ ($1{,}369.01$) at $+0.963\text{ min}$ and $+19.8\%$ queue. In Track~D offline Pareto analysis, $238/240$ instances exhibited non-trivial fronts (mean size $8.454$); offline knee bounds span \texttt{pareto\_stability} ($1{,}206.58$ \texttt{switch\_persons}, $-68.4\%$, $10.9292\text{ min}$, $24{,}182.76$ queue, $2.4395\text{ p/m}^2$—offline post-hoc bound) to \texttt{pareto\_efficiency} ($3{,}704.65$). Track~D's offline constrained selector picked \texttt{no\_commitment} in $139/240$, \texttt{emergency\_release} in $49/240$, \texttt{balanced} in $36/240$ ($21$ normal feasible selections + $15$ infeasible fallbacks), \texttt{efficiency} in $14/240$, and \texttt{region\_selective} in $2/240$. Four explicit negative findings reinforce Proposition~\ref{prop:cost_stability} (Table~\ref{tab:negatives}): zero-tolerance (\texttt{0/0}) gating rejected all candidates (\path{V74_EXPERIMENT_REPORT.md:66--72}); \texttt{risk\_sensitive} ($0.9$) matched \texttt{mpc\_adaptive\_v73} identically; \texttt{mpc\_region\_selective} raised switching ($1{,}623.70 > 1{,}561.14$); and \texttt{mpc\_capacity\_aware} yielded non-significant switching ($3{,}757.55$, $p_{\text{holm}}=0.0752$, $13.74$ unserved).
+
+\begin{table*}[!t]
+\centering
+\caption{V7.5 8-Region Route Stability Trade-Offs and Joint Costs ($n=240$ Instances; \texttt{solve\_ms} = Cumulative Run Planning Time)}
+\label{tab:v75_stability}
+\footnotesize
+\setlength{\tabcolsep}{2.9pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Policy & Unserved & Makespan (min) & Queue ($\text{p}\cdot\text{min}$) & Peak $\rho$ & Switch Pers.\ ($\Delta$ vs.\ Std) & Switch Ev. & Safety Viol. & Solve (ms/run) \\
+\midrule
+\texttt{legacy\_static} & $953.04$ & $19.625$ & $61{,}141.8$ & $1.952$ & $0.00$ \ ($-100.0\%$) & $0.00$ & $1.8042$ & $0.538$ \\
+\texttt{mpc\_standard} & $16.47$ & $9.917$ & $20{,}030.4$ & $2.145$ & $3{,}820.75$ \ (baseline) & $8.00$ & $0.0542$ & $9.021$ \\
+\texttt{mpc\_capacity\_aware} (neg.) & $13.74$ & $10.113$ & $20{,}004.1$ & $2.146$ & $3{,}757.55$ \ ($-1.7\%$, ns) & $6.79$ & $0.0458$ & $12.367$ \\
+\texttt{mpc\_emergency\_release} & $2.87$ & $10.250$ & $20{,}383.4$ & $2.146$ & $3{,}577.60$ \ ($-6.4\%$) & $7.13$ & $0.0083$ & $9.788$ \\
+\texttt{mpc\_risk\_adaptive\_commit} & $2.87$ & $10.579$ & $21{,}214.2$ & $2.158$ & $3{,}100.66$ \ ($-18.8\%$) & $6.00$ & $0.0083$ & $11.154$ \\
+\texttt{mpc\_emergency\_recovery} & $0.00$ & $10.592$ & $22{,}820.4$ & $2.339$ & $2{,}214.45$ \ ($-42.0\%$) & $4.60$ & $0.0000$ & $13.542$ \\
+\texttt{mpc\_pareto\_gate} & $3.81$ & $10.492$ & $20{,}892.3$ & $2.186$ & $1{,}837.66$ \ ($-51.9\%$) & $3.60$ & $0.0125$ & $40.967$ \\
+\texttt{mpc\_global\_commitment} & $0.00$ & $10.592$ & $23{,}714.5$ & $2.441$ & $1{,}561.14$ \ ($-59.1\%$) & $3.55$ & $0.0000$ & $16.038$ \\
+\texttt{mpc\_region\_selective} (neg.) & $0.00$ & $10.975$ & $23{,}904.6$ & $2.468$ & $1{,}623.70$ \ ($-57.5\%$) & $2.99$ & $0.0000$ & $16.658$ \\
+\texttt{mpc\_adaptive\_v73} & $0.00$ & $10.879$ & $23{,}998.6$ & $2.441$ & $1{,}369.01$ \ ($-64.2\%$) & $3.05$ & $0.0000$ & $16.046$ \\
+Offline \texttt{pareto\_stability} (bound) & $0.00$ & $10.929$ & $24{,}182.8$ & $2.440$ & $1{,}206.58$ \ ($-68.4\%$) & --- & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table}[!t]
+\centering
+\caption{Summary of Unredacted Negative Findings Across Benchmarks}
+\label{tab:negatives}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+Track & Claim / Mechanism & Preserved Negative Outcome \\
+\midrule
+V7.4 & Zero-tolerance gate (\texttt{0/0}) & Rejects all candidates (\path{V74_EXPERIMENT_REPORT.md:66--72}) \\
+V7.4 & \texttt{risk\_sensitive} ($0.9$) & Sample-identical to \texttt{mpc\_adaptive\_v73} \\
+V7.5 & \texttt{mpc\_region\_selective} & $1{,}623.70 > 1{,}561.14$ person-switches (\texttt{NOT\_SUPPORTED}) \\
+V7.5 & \texttt{mpc\_capacity\_aware} & $p_{\text{holm}}=0.0752$, $13.74$ unserved (\texttt{NOT\_SUPPORTED}) \\
+V7.5.2 & \texttt{V74\_COMMITMENT} \texttt{ST-02} & $-10{,}464.8$ evacuees vs.\ \texttt{V73} ($29/30$ seeds) \\
+Track~E & Fail-closed fusion & $-24.70\text{ pp}$ avail.; rotating bias $\text{MAE}=13.3338$ \\
+V6.4 & Fair multi-region VoI & Efficiency $0.2971 < \text{heuristic } 0.3961$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.80\textwidth]{\figpareto}
+\caption{V7.5 route stability vs.\ efficiency trade-offs ($n=240$ synthetic instances). (a) Cumulative queue vs.\ switch exposure shows tested online commitment strategies incur congestion penalties relative to \texttt{mpc\_standard}/\texttt{mpc\_capacity\_aware}, alongside Track~D offline knee bounds (\texttt{no\_commitment} $139/240$, \texttt{balanced} $36=21+15$ offline); (b) residual unserved vs.\ peak density.}
+\label{fig:pareto}
+\end{figure*}
+
+\subsection{Surge Detection, Fail-Closed Fusion, and E2/E3-C Perception Surface}\label{sec:res_perception}
+In Track~A (Table~\ref{tab:perception_fusion}, Fig.~\ref{fig:fusion}a), single-threshold detectors suffered $27.78\%\text{--}37.78\%$ no-change FPR ($25/90$ \texttt{naive3sigma}, $29/90$ \texttt{cusum}, $31/90$ \texttt{adaptive\_cusum}, $34/90$ \texttt{sprt}), whereas \texttt{reliability\_dual} achieved $120/120$ recall ($1.0000$) and $0/90$ FPR ($F_1=1.0000$) at $1\text{--}2$ step delay. Ablations confirm both gates: \texttt{dual\_persist1} reintroduced $9/90$ ($0.1000$) across \texttt{stable} ($0.1667$), \texttt{noisy} ($0.0333$), and \texttt{conflicting} ($0.1000$); \texttt{dual\_no\_multisensor} reintroduced $6/90$ ($0.0667$) solely on \texttt{conflicting} ($0.2000$).
+
+In Track~E multi-sensor fusion ($10{,}800$ ticks per method: $2{,}400$ strict fault, $7{,}200$ benign, $1{,}200$ stale; Fig.~\ref{fig:fusion}b), all four baselines emitted unsafe estimates on $2{,}400/2{,}400$ strict fault steps ($0.7744$ accuracy). SkyGuard's \texttt{pipeline} achieved $0/2{,}400$ unsafe fusions ($1{,}200$ stale, $3{,}600$ duplicate, $3{,}600$ clock-skew packet rejections), raising accuracy to $0.9719$ at $-24.70\text{ pp}$ availability ($0.7497$ vs.\ $0.9967$, $0.0421$ benign fail-close). Overall, \texttt{pipeline} attained $\text{MAE}=5.5380$, while on the $+40$ single-rotating-sensor bias condition (\texttt{biased}), \texttt{pipeline} recorded $\text{MAE}=13.3338$ vs.\ \texttt{median} $5.1655$.
+
+On ShanghaiTech Part~A ($182$ test images, CPU P2PNet), raw counting attained $\text{MAE}=57.2418$, $\text{RMSE}=96.0415$, $\text{NAE}=0.1319$, and $F_1\text{@8px}=0.7405$ ($\text{MAE}=111.78$ for $>500$ crowds). In E2's 540-row gated-median sweep (Fig.~\ref{fig:fusion}c), uncalibrated single-sensor estimates had $0.004905$ unsafe underestimation ($259/52{,}800$); naive median yielded $0.001098$ ($58/52{,}800$). Across $\tau_c \in \{0.40,\dots,0.90\}$, SkyGuard spans $(0.6886, 11/52{,}800)$ at $\tau_c=0.40$ to $(0.1358, 2/52{,}800)$ at $\tau_c=0.90$; both preset $\tau_c=0.50$ ($35{,}518/52{,}800=0.6727$ avail.) and $\tau_c=0.60$ ($34{,}621/52{,}800=0.6557$ avail., conditional $10/34{,}621=0.000289$) yielded $10/52{,}800$ total unsafe errors ($25.9\times$ raw reduction vs.\ single camera). Reusing $4.4\times 10^6$ Monte Carlo draws across $1.10\times 10^8$ threshold evaluations on CUDA~L4 (\textbf{E3-C}, Fig.~\ref{fig:fusion}d) traces nested non-increasing \emph{total} unsafe rate (\texttt{unsafe/\allowbreak{}176,000}) across $\tau_c$ on fixed draws—whereas the \emph{conditional} published unsafe rate (\texttt{unsafe/\allowbreak{}published}) rises at least once across $\tau_c$ in all $25$ $p_{\text{fault}}$ slices as availability contracts—while revealing finite-sample non-monotonic variation across low $p_{\text{fault}} \in \{0.00,\dots,0.06\}$ at $\tau_c=0.60$ ($0.000256, 0.000267, 0.000227, 0.000301$); at preset $(0.60, 0.28)$, availability reaches $0.654625$ (near the $65\%$ contour) with $31/176{,}000$ ($0.000176$) total and $31/115{,}214$ ($0.000269$) conditional unsafe rates (vs.\ $0.005506$ single and $0.001307$ median).
+
+\begin{table*}[!t]
+\centering
+\caption{Detection (Track~A), Fusion (Track~E), and E2 Sweep ($\tau_c=0.60$, $52{,}800$ Obs.)}
+\label{tab:perception_fusion}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Track & Method / Policy & Recall / Avail. & FPR / Strict Fail & Unsafe / MAE & Med.\ Delay / Acc. \\
+\midrule
+A & \texttt{naive3sigma} & $120/120$ & $25/90$ ($0.278$) & --- & $0\text{ step}$ \\
+A & \texttt{cusum} / \texttt{sprt} & $120/120$ & $29\text{--}34/90$ & --- & $0\text{--}1\text{ step}$ \\
+A & \texttt{dual\_persist1} (abl.) & $120/120$ & $9/90$ ($0.100$) & --- & $0\text{ step}$ \\
+A & \texttt{dual\_no\_multisensor} & $120/120$ & $6/90$ ($0.067$) & --- & $1\text{--}3\text{ step}$ \\
+A & \texttt{reliability\_dual} & $120/120$ & \textbf{0/90} ($0.000$) & --- & $1\text{--}2\text{ step}$ \\
+\midrule
+E & \texttt{median} baseline & $0.9967$ & $2{,}400/2{,}400$ & $\text{MAE}=4.677$ (all) & $0.7744$ \\
+E & \texttt{reliability\_weighted} & $0.9967$ & $2{,}400/2{,}400$ & $\text{MAE}=11.989$ (all) & $0.7744$ \\
+E & \texttt{pipeline} (SkyGuard) & $0.7497$ & \textbf{0/2,400} & \textbf{5.538} / 13.334 (bias) & \textbf{0.9719} \\
+\midrule
+E2 & \texttt{UNCALIBRATED\_SINGLE} & $52{,}800/52{,}800$ & --- & $259/52{,}800$ & err $0.1255$ \\
+E2 & \texttt{NAIVE\_MEDIAN\_FUSION} & $52{,}800/52{,}800$ & --- & $58/52{,}800$ & err $0.0811$ \\
+E2 & \texttt{SKYGUARD} ($\tau_c=0.60$) & $34{,}621/52{,}800$ & $18{,}179$ degr. & \textbf{10/52,800} ($25.9\times$) & err $0.0711$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.84\textwidth]{\figfusion}
+\caption{Perception and sensing safety assurance across Tracks~A, E, Colab E2, and CUDA~L4 \textbf{E3-C}. (a) Dual-threshold detection FPR (bar-top numerals show aggregate $F_1$); (b) fail-closed fusion cuts strict unsafe fusions to $0/2{,}400$; (c) 6-threshold E2 sweep ($540$ rows, $25.9\times$ reduction at $\tau_c=0.60$); (d) L4 $4.4\times 10^6$-draw reused across $25\times 25$ thresholds ($1.10\times 10^8$ evaluations; total unsafe/10k obs and $50\%$, $65\%$, $80\%$ availability contours).}
+\label{fig:fusion}
+\end{figure*}
+
+\subsection{Fair Multi-Region VoI and Scoped Runtime Latency}\label{sec:res_voi_latency}
+Table~\ref{tab:voi_fair} and Fig.~\ref{fig:voi}a report fair active-sensing comparisons across $1{,}200$ paired V6.4 trials ($30\times 40$, identical coverage and budget gate). Multi-region VoI achieved $+0.1711$ risk reduction vs.\ $+0.0446$ for \texttt{single}, a paired diff of $+0.1265$ ($d_z = 1.2722$; trial CI $[0.1209, 0.1321]$, seed CI $[0.1208, 0.1322]$, 2-stage cluster bootstrap [$1{,}000$ iter, \texttt{seed=29}] $[0.1187, 0.1342]$), vs.\ V6.2's asymmetric $+0.1682$ ($d_z=2.0583$). Because \texttt{multi} spent $0.5868$ cost over $6.74$ correlated zones, \texttt{heuristic} ($0.3961$) and \texttt{random} ($0.3433$) led \texttt{multi} ($0.2971$) in efficiency $\operatorname{mean}_i(B_i/C_i)$.
+
+Figures~\ref{fig:voi}b--c separate standalone per-tick Hankou graph timing from cumulative V7.5 planning time. On the Colab CPU VM (\texttt{NOT RECORDED} CPU SKU), E1 per-tick elapsed wall time (\texttt{time.\allowbreak{}perf\_counter()}, planning plus \texttt{validate\_dynamic()}) averaged $0.7730\text{ ms/tick}$ (\texttt{GREEDY\_DYNAMIC}) and $1.0819\text{ ms/tick}$ (\texttt{MPC\_PARETO\_GATED}). Separately on Windows Node.js, V7.5 cumulative per-run solver time (\texttt{total\_solve\_ms}) spanned $9.0208\text{ ms/run}$ (\texttt{mpc\_standard}) to $40.9667\text{ ms/run}$ (\texttt{mpc\_pareto\_gate}), while single-image CPU P2PNet inference on Windows PyTorch averaged $966.786\text{ ms/image}$ ($1.034\text{ FPS}$). These separate workload measurements show fast sub-second graph optimization on the tested CPU platforms while identifying unaccelerated neural crowd inference as an independent edge cost.
+
+\begin{table}[!t]
+\centering
+\caption{Fair Multi-Region VoI Comparison (V6.4, $1{,}200$ Pairs, Shared Coverage)}
+\label{tab:voi_fair}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Strategy & Risk Red.\ ($95\%$ CI) & Cost & Efficiency & Zones Cov. \\
+\midrule
+\texttt{heuristic} & $0.0317$ $[0.0305,0.0329]$ & $0.0800$ & \textbf{0.3961} & $2.00$ \\
+\texttt{random} & $0.0909$ $[0.0858,0.0961]$ & $0.3943$ & $0.3433$ & $4.26$ \\
+\texttt{fixed} & $0.0448$ $[0.0432,0.0465]$ & $0.4000$ & $0.1121$ & $2.00$ \\
+\texttt{single} & $0.0446$ $[0.0429,0.0464]$ & $0.2528$ & $0.2643$ & $1.62$ \\
+\texttt{multi} (V6.4) & \textbf{0.1711} $[0.1655,0.1768]$ & $0.5868$ & $0.2971$ & $6.74$ \\
+\midrule
+\multicolumn{5}{@{}p{\dimexpr\columnwidth-2pt}@{}}{{\raggedright Paired \texttt{multi$-$single} (V6.4): $+0.1265$, $d_z=1.2722$; trial CI $[0.1209,0.1321]$, seed CI $[0.1208,0.1322]$, cluster bootstrap $[0.1187,0.1342]$. V6.2 asymmetric bias: $+0.1682$, $d_z=2.0583$.\par}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.76\textwidth]{\figvoi}
+\caption{Active investigation trade-offs and separately scoped workload runtimes (error bars: $\pm 1\text{ SD}$ across runs). (a) V6.4 fair VoI shows \texttt{multi} maximizes risk reduction ($0.1711$) while \texttt{heuristic} leads efficiency ($0.3961$); (b) E1 Python \texttt{SC-1} per-tick wall-clock solve + \texttt{validate\_dynamic()} time (\texttt{ms/tick}, $n=30$); (c) V7.5 TypeScript cumulative per-run planning time (\texttt{ms/run}, $n=240$).}
+\label{fig:voi}
+\end{figure*}

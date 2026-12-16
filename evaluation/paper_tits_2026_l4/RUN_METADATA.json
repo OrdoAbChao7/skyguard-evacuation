@@ -1,0 +1,25 @@
+{
+  "generated_at_utc": "2026-12-13T10:34:49.823090+00:00",
+  "gpu": {
+    "cuda_available": true,
+    "device_name": "NVIDIA L4",
+    "device_count": 1,
+    "nvidia_smi": "NVIDIA L4, 23034 MiB, 580.82.07",
+    "torch_cuda_version": "13.0"
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6"
+  },
+  "input_sha256": {
+    "base_scenario": "65d0bb051f4622633068521c958faa27cb4cadbd9cc1396656c34553393c38cb",
+    "stress_scenario": "154244ef4804064f4fe8c23767539bef24010f77546bba3db87a08987cb7b6ac",
+    "e1_script": "ceb463529cc33cf1662115441c81543ed86afd084a34141e40e926a27ae67808",
+    "e1_runs": "fa94754bc2fc6533eb423fae8667b034e13b3369ea52fdfc82065ed93f5dbb52",
+    "e1_summary": "d07c65aa71a1c745207cbab96da86d3d5ba3204c212ffdaaf8f28c2690157fb3",
+    "real_data_results": "d7d1f69ef7901d7a36bc311f4da96ee6e069da7a75ca86cb52a9d0211565eae6"
+  }
+}

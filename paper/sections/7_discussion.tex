@@ -1,0 +1,20 @@
+\section{Threats to Validity, Negative Results, and External Deployment Blockers}\label{sec:discussion}
+
+We consolidate methodological limits and unverified engineering dependencies so reviewers observe exact capability boundaries.
+
+\subsection{Scenario Provenance, Model Assumptions, and Statistical Caveats}\label{sec:disc_threats}
+\begin{enumerate}
+  \item \textbf{Estimated Topology and Synthetic Flows}: Although Hankou's 44-zone graph mirrors real riverfront geography, all floor areas ($733{,}600~\text{m}^2$), corridor widths, travel times, and exit rates ($8{,}040\text{ p/min}$) are un-surveyed estimates (\texttt{verified: false}). Weidmann parameters~\cite{weidmann1993transporttechnik} reflect European pedestrian literature, and E1/V7.5 arrival waves are synthetic.
+  \item \textbf{Static Imagery vs.\ Dynamic Forecasting}: ShanghaiTech Part~A ($\text{MAE}=57.2418$, \texttt{UNVERIFIED} license) measures static head-point errors via official P2PNet weights. E2/E3-C evaluate empirical relative-residual resampling ($0.08$ tile scaling, synthetic faults) and cannot predict live video tracking or dynamic forecasting accuracy.
+  \item \textbf{SC-5 Validator vs.\ Production Kernel}: \texttt{SC-5} tests Python \texttt{validate\_dynamic()} against four fault classes ($120/120$ blocked); it does not substitute for full TypeScript checks across all 33 codes in \texttt{validate\-Safety\-Plan()}. Likewise, \texttt{oracle\_reads\_total = 0} initializes counter telemetry while dynamic validators legitimately read authoritative \texttt{vault.\allowbreak{}corridor\_status} and \texttt{vault.\allowbreak{}exit\_status}.
+  \item \textbf{Persistent Bias and Cost-Stability Trade-Offs}: By Theorem~\ref{thm:fusion}, weighted convex averaging cannot remove a shared common-mode offset across all sensors without cross-calibration; independently, Track~E demonstrates that a single rotating $+40$ sensor bias yields $\text{MAE}=13.3338$ vs.\ \texttt{median} $5.1655$ when spread remains below the conflict gate. Proposition~\ref{prop:cost_stability} and Table~\ref{tab:negatives} formalize conditional separation and document empirical trade-offs across the tested V7.4/V7.5/Hankou strategies (\texttt{V74\_COMMITMENT} \texttt{ST-02}) without claiming universal separation across untested traffic models.
+  \item \textbf{Deterministic Variance and Right-Censoring}: V7.5.2 shows zero seed variance on $4/5$ scenarios, and $32/600$ E1 runs hit $180\text{ min}$ right-censoring in \texttt{SC-1}. Holm adjustments are reported faithfully ($p_{\text{holm,2k}}=0.05$, $p_{\text{holm,20k}}=0.005$ for \texttt{SC-2 Pareto$-$V73}; $p_{\text{holm,2k}}=0.4548$, $p_{\text{holm,20k}}=0.2808$ ns in \texttt{SC-1 Pareto$-$V73}).
+\end{enumerate}
+
+\subsection{External Platform and Hardware Blockers}\label{sec:disc_blockers}
+Five external subsystems remain explicitly \textbf{blocked / unverified} and are never presented as deployed capabilities:
+\begin{itemize}
+  \item \textbf{AgentArts Cloud}: Status is \texttt{not\_configured} (no live tenant); tested only via local stub, idempotency, SSE, and role-rejection contracts.
+  \item \textbf{Ascend Edge NPU / CANN / \texttt{.om}}: Hardware tools (\texttt{npu-smi}, \texttt{atc}) are absent; only CPU ONNX (\texttt{CPUExecution\-Provider}, p50 $0.0107\text{ ms}$, mean $0.0109\text{ ms}$) and Colab~L4 GPU simulation (E3) ran—Ascend NPU accuracy/\texttt{.om} latency remain unverified.
+  \item \textbf{UAV Flight Control, Live RTSP, and Containers}: Only MAVLink bridge contracts and replay adapters are verified; live drone dispatch, live RTSP streams, and multi-instance Docker builds (\texttt{MVP\_STATE\_FILE} enforces atomic single-instance commits) remain externally blocked.
+\end{itemize}

@@ -1,0 +1,2896 @@
+{
+  "experiment": "Colab_E1_Stochastic_Weidmann_CTM",
+  "elapsed_seconds": 137.1,
+  "total_runs": 600,
+  "seeds": [
+    20261201,
+    20261202,
+    20261203,
+    20261204,
+    20261205,
+    20261206,
+    20261207,
+    20261208,
+    20261209,
+    20261210,
+    20261211,
+    20261212,
+    20261213,
+    20261214,
+    20261215,
+    20261216,
+    20261217,
+    20261218,
+    20261219,
+    20261220,
+    20261221,
+    20261222,
+    20261223,
+    20261224,
+    20261225,
+    20261226,
+    20261227,
+    20261228,
+    20261229,
+    20261230
+  ],
+  "horizon_min": 180.0,
+  "dt_min": 0.25,
+  "weidmann_params": {
+    "v0_m_per_s": 1.34,
+    "gamma_m2": 1.913,
+    "rho_max_pm2": 5.4,
+    "rho_crit_pm2": 2.0,
+    "rho_los_f_pm2": 2.17,
+    "rho_jam_pm2": 4.5,
+    "provenance": "literature_weidmann_1993_not_field_surveyed"
+  },
+  "base_scenario_sha256": "65d0bb051f4622633068521c958faa27cb4cadbd9cc1396656c34553393c38cb",
+  "stress_scenario_sha256": "154244ef4804064f4fe8c23767539bef24010f77546bba3db87a08987cb7b6ac",
+  "invariants": {
+    "all_mass_residuals_zero": true,
+    "total_oracle_reads": 0,
+    "total_unvalidated_execs": 0,
+    "total_unknown_corridor_entries": 515
+  },
+  "summary": {
+    "SC-1": {
+      "STATIC_SHORTEST": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 1,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 102785.3333,
+          "sd": 5359.4107,
+          "ci95": [
+            100821.4667,
+            104751.8333
+          ]
+        },
+        "unserved_persons": {
+          "mean": 31578.2667,
+          "sd": 2707.7584,
+          "ci95": [
+            30584.0333,
+            32504.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 180.0,
+          "sd": 0.0,
+          "ci95": [
+            180.0,
+            180.0
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 1.1712,
+          "sd": 0.0066,
+          "ci95": [
+            1.1688,
+            1.1735
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 11273323.2733,
+          "sd": 1088395.9989,
+          "ci95": [
+            10864174.0167,
+            11667582.22
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.2179,
+          "sd": 0.0264,
+          "ci95": [
+            0.2095,
+            0.2285
+          ]
+        }
+      },
+      "GREEDY_DYNAMIC": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 28,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 134363.6,
+          "sd": 7647.7629,
+          "ci95": [
+            131518.3667,
+            137095.5
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 151.05,
+          "sd": 7.6368,
+          "ci95": [
+            148.2083,
+            153.7167
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 1.2754,
+          "sd": 0.0326,
+          "ci95": [
+            1.2632,
+            1.2861
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 7949604.84,
+          "sd": 892404.6283,
+          "ci95": [
+            7610990.4467,
+            8264733.4233
+          ]
+        },
+        "route_switches": {
+          "mean": 749.7667,
+          "sd": 80.3684,
+          "ci95": [
+            719.6667,
+            779.1667
+          ]
+        },
+        "switched_persons": {
+          "mean": 792712.2333,
+          "sd": 142871.3823,
+          "ci95": [
+            740785.9667,
+            847196.1333
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.773,
+          "sd": 0.0937,
+          "ci95": [
+            0.7432,
+            0.8117
+          ]
+        }
+      },
+      "MPC_V73_STABILITY": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 29,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 134363.6,
+          "sd": 7647.7629,
+          "ci95": [
+            131518.3667,
+            137095.5
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 160.1333,
+          "sd": 10.1188,
+          "ci95": [
+            156.5917,
+            163.8667
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 1.4685,
+          "sd": 0.1743,
+          "ci95": [
+            1.4087,
+            1.5285
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 8096567.8333,
+          "sd": 967083.9904,
+          "ci95": [
+            7731895.5,
+            8447890.01
+          ]
+        },
+        "route_switches": {
+          "mean": 436.1333,
+          "sd": 55.4671,
+          "ci95": [
+            416.9333,
+            455.3
+          ]
+        },
+        "switched_persons": {
+          "mean": 476923.4667,
+          "sd": 90282.2446,
+          "ci95": [
+            446280.6667,
+            509282.3333
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 1.0608,
+          "sd": 0.1117,
+          "ci95": [
+            1.0267,
+            1.1034
+          ]
+        }
+      },
+      "MPC_V74_COMMITMENT": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 27,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 134333.4,
+          "sd": 7632.5516,
+          "ci95": [
+            131504.4333,
+            137040.4
+          ]
+        },
+        "unserved_persons": {
+          "mean": 30.2,
+          "sd": 141.2988,
+          "ci95": [
+            0.0,
+            85.9333
+          ]
+        },
+        "makespan_min": {
+          "mean": 163.4083,
+          "sd": 9.8592,
+          "ci95": [
+            159.975,
+            166.7917
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 1.5246,
+          "sd": 0.2094,
+          "ci95": [
+            1.4572,
+            1.607
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 8216357.72,
+          "sd": 910008.0029,
+          "ci95": [
+            7888620.9533,
+            8549538.3467
+          ]
+        },
+        "route_switches": {
+          "mean": 415.1,
+          "sd": 60.3578,
+          "ci95": [
+            393.7667,
+            436.8667
+          ]
+        },
+        "switched_persons": {
+          "mean": 446729.4667,
+          "sd": 92256.3612,
+          "ci95": [
+            414771.8333,
+            477167.9667
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 1.0904,
+          "sd": 0.1262,
+          "ci95": [
+            1.051,
+            1.1389
+          ]
+        }
+      },
+      "MPC_PARETO_GATED": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 29,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 134363.6,
+          "sd": 7647.7629,
+          "ci95": [
+            131518.3667,
+            137095.5
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 156.025,
+          "sd": 9.0856,
+          "ci95": [
+            152.6833,
+            159.275
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 1.3832,
+          "sd": 0.1283,
+          "ci95": [
+            1.3388,
+            1.4294
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 8019406.9233,
+          "sd": 935807.5844,
+          "ci95": [
+            7669676.2667,
+            8349885.6
+          ]
+        },
+        "route_switches": {
+          "mean": 560.6333,
+          "sd": 56.7854,
+          "ci95": [
+            538.6333,
+            580.3333
+          ]
+        },
+        "switched_persons": {
+          "mean": 545916.4667,
+          "sd": 106134.6841,
+          "ci95": [
+            505858.7,
+            583205.2667
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 1.0819,
+          "sd": 0.1375,
+          "ci95": [
+            1.038,
+            1.1357
+          ]
+        }
+      }
+    },
+    "SC-2": {
+      "STATIC_SHORTEST": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 24,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 65745.1667,
+          "sd": 4153.2238,
+          "ci95": [
+            64289.7667,
+            67270.3333
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 64.875,
+          "sd": 4.1547,
+          "ci95": [
+            63.45,
+            66.3583
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.2436,
+          "sd": 0.0221,
+          "ci95": [
+            0.2358,
+            0.2519
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 1380336.8133,
+          "sd": 170467.5673,
+          "ci95": [
+            1323197.5167,
+            1443868.1967
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.2221,
+          "sd": 0.0285,
+          "ci95": [
+            0.2133,
+            0.233
+          ]
+        }
+      },
+      "GREEDY_DYNAMIC": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 23,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 65745.1667,
+          "sd": 4153.2238,
+          "ci95": [
+            64289.7667,
+            67270.3333
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 62.7417,
+          "sd": 5.1333,
+          "ci95": [
+            60.9083,
+            64.5333
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.233,
+          "sd": 0.0208,
+          "ci95": [
+            0.2256,
+            0.2407
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 1169868.53,
+          "sd": 155452.6007,
+          "ci95": [
+            1117092.8033,
+            1228184.5467
+          ]
+        },
+        "route_switches": {
+          "mean": 19.2333,
+          "sd": 3.6548,
+          "ci95": [
+            18.0333,
+            20.5667
+          ]
+        },
+        "switched_persons": {
+          "mean": 106713.1333,
+          "sd": 25217.3468,
+          "ci95": [
+            98546.2,
+            115860.3667
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.6726,
+          "sd": 0.0748,
+          "ci95": [
+            0.6492,
+            0.7002
+          ]
+        }
+      },
+      "MPC_V73_STABILITY": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 28,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 65745.1667,
+          "sd": 4153.2238,
+          "ci95": [
+            64289.7667,
+            67270.3333
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 135.275,
+          "sd": 8.7954,
+          "ci95": [
+            132.1417,
+            138.475
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.3783,
+          "sd": 0.0261,
+          "ci95": [
+            0.3689,
+            0.3874
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 2013110.9233,
+          "sd": 274378.7173,
+          "ci95": [
+            1916343.58,
+            2116283.3967
+          ]
+        },
+        "route_switches": {
+          "mean": 6.0,
+          "sd": 0.0,
+          "ci95": [
+            6.0,
+            6.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 16676.1,
+          "sd": 1984.883,
+          "ci95": [
+            16028.9333,
+            17452.1667
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.8903,
+          "sd": 0.0991,
+          "ci95": [
+            0.8593,
+            0.9265
+          ]
+        }
+      },
+      "MPC_V74_COMMITMENT": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 27,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 65745.1667,
+          "sd": 4153.2238,
+          "ci95": [
+            64289.7667,
+            67270.3333
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 136.8583,
+          "sd": 11.4185,
+          "ci95": [
+            132.9667,
+            141.05
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.3827,
+          "sd": 0.0336,
+          "ci95": [
+            0.3712,
+            0.3954
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 2037636.6767,
+          "sd": 318967.1292,
+          "ci95": [
+            1927327.7133,
+            2158924.53
+          ]
+        },
+        "route_switches": {
+          "mean": 6.0,
+          "sd": 0.0,
+          "ci95": [
+            6.0,
+            6.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 16410.5333,
+          "sd": 1438.0554,
+          "ci95": [
+            15918.7667,
+            16941.8
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.8874,
+          "sd": 0.1028,
+          "ci95": [
+            0.8557,
+            0.9276
+          ]
+        }
+      },
+      "MPC_PARETO_GATED": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 24,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 65745.1667,
+          "sd": 4153.2238,
+          "ci95": [
+            64289.7667,
+            67270.3333
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 64.8167,
+          "sd": 4.4017,
+          "ci95": [
+            63.25,
+            66.3583
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.2331,
+          "sd": 0.0208,
+          "ci95": [
+            0.2256,
+            0.2407
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 1245221.0433,
+          "sd": 153420.4386,
+          "ci95": [
+            1192682.7133,
+            1302417.0133
+          ]
+        },
+        "route_switches": {
+          "mean": 8.5333,
+          "sd": 0.8996,
+          "ci95": [
+            8.2333,
+            8.8667
+          ]
+        },
+        "switched_persons": {
+          "mean": 28260.2,
+          "sd": 3325.9362,
+          "ci95": [
+            27086.9,
+            29530.8667
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.8496,
+          "sd": 0.0842,
+          "ci95": [
+            0.825,
+            0.8839
+          ]
+        }
+      }
+    },
+    "SC-3": {
+      "STATIC_SHORTEST": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 26,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 95165.1667,
+          "sd": 6750.4162,
+          "ci95": [
+            92988.3,
+            97680.0667
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 90.1083,
+          "sd": 7.1757,
+          "ci95": [
+            87.7833,
+            92.7917
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.3605,
+          "sd": 0.0285,
+          "ci95": [
+            0.3509,
+            0.3712
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 2353876.0133,
+          "sd": 356098.1924,
+          "ci95": [
+            2237084.4533,
+            2485732.2167
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.2165,
+          "sd": 0.0254,
+          "ci95": [
+            0.2091,
+            0.2266
+          ]
+        }
+      },
+      "GREEDY_DYNAMIC": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 26,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 95165.1667,
+          "sd": 6750.4162,
+          "ci95": [
+            92988.3,
+            97680.0667
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 90.1083,
+          "sd": 7.1757,
+          "ci95": [
+            87.7833,
+            92.7917
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.3605,
+          "sd": 0.0285,
+          "ci95": [
+            0.3509,
+            0.3712
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 2353876.0133,
+          "sd": 356098.1924,
+          "ci95": [
+            2237084.4533,
+            2485732.2167
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.6975,
+          "sd": 0.0781,
+          "ci95": [
+            0.674,
+            0.7266
+          ]
+        }
+      },
+      "MPC_V73_STABILITY": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 26,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 95165.1667,
+          "sd": 6750.4162,
+          "ci95": [
+            92988.3,
+            97680.0667
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 90.1083,
+          "sd": 7.1757,
+          "ci95": [
+            87.7833,
+            92.7917
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.3605,
+          "sd": 0.0285,
+          "ci95": [
+            0.3509,
+            0.3712
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 2353876.0133,
+          "sd": 356098.1924,
+          "ci95": [
+            2237084.4533,
+            2485732.2167
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.8996,
+          "sd": 0.0902,
+          "ci95": [
+            0.8713,
+            0.9339
+          ]
+        }
+      },
+      "MPC_V74_COMMITMENT": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 26,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 95165.1667,
+          "sd": 6750.4162,
+          "ci95": [
+            92988.3,
+            97680.0667
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 90.1083,
+          "sd": 7.1757,
+          "ci95": [
+            87.7833,
+            92.7917
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.3605,
+          "sd": 0.0285,
+          "ci95": [
+            0.3509,
+            0.3712
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 2353876.0133,
+          "sd": 356098.1924,
+          "ci95": [
+            2237084.4533,
+            2485732.2167
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.9119,
+          "sd": 0.1157,
+          "ci95": [
+            0.8765,
+            0.9571
+          ]
+        }
+      },
+      "MPC_PARETO_GATED": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 26,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 95165.1667,
+          "sd": 6750.4162,
+          "ci95": [
+            92988.3,
+            97680.0667
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 90.1083,
+          "sd": 7.1757,
+          "ci95": [
+            87.7833,
+            92.7917
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.3605,
+          "sd": 0.0285,
+          "ci95": [
+            0.3509,
+            0.3712
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 2353876.0133,
+          "sd": 356098.1924,
+          "ci95": [
+            2237084.4533,
+            2485732.2167
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.9143,
+          "sd": 0.1047,
+          "ci95": [
+            0.8827,
+            0.9532
+          ]
+        }
+      }
+    },
+    "SC-4": {
+      "STATIC_SHORTEST": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 22,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 48716.5667,
+          "sd": 3666.4217,
+          "ci95": [
+            47478.0333,
+            50001.9667
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 42.2917,
+          "sd": 3.1555,
+          "ci95": [
+            41.25,
+            43.4167
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.124,
+          "sd": 0.0109,
+          "ci95": [
+            0.1202,
+            0.1278
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 474488.9833,
+          "sd": 73959.1868,
+          "ci95": [
+            449524.21,
+            500549.64
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.2086,
+          "sd": 0.0233,
+          "ci95": [
+            0.2011,
+            0.2174
+          ]
+        }
+      },
+      "GREEDY_DYNAMIC": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 22,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 48716.5667,
+          "sd": 3666.4217,
+          "ci95": [
+            47478.0333,
+            50001.9667
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 42.2917,
+          "sd": 3.1555,
+          "ci95": [
+            41.25,
+            43.4167
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.124,
+          "sd": 0.0109,
+          "ci95": [
+            0.1202,
+            0.1278
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 474488.9833,
+          "sd": 73959.1868,
+          "ci95": [
+            449524.21,
+            500549.64
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.6795,
+          "sd": 0.0729,
+          "ci95": [
+            0.6573,
+            0.7082
+          ]
+        }
+      },
+      "MPC_V73_STABILITY": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 22,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 48716.5667,
+          "sd": 3666.4217,
+          "ci95": [
+            47478.0333,
+            50001.9667
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 42.2917,
+          "sd": 3.1555,
+          "ci95": [
+            41.25,
+            43.4167
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.124,
+          "sd": 0.0109,
+          "ci95": [
+            0.1202,
+            0.1278
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 474488.9833,
+          "sd": 73959.1868,
+          "ci95": [
+            449524.21,
+            500549.64
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.905,
+          "sd": 0.1733,
+          "ci95": [
+            0.852,
+            0.9754
+          ]
+        }
+      },
+      "MPC_V74_COMMITMENT": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 22,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 48716.5667,
+          "sd": 3666.4217,
+          "ci95": [
+            47478.0333,
+            50001.9667
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 42.2917,
+          "sd": 3.1555,
+          "ci95": [
+            41.25,
+            43.4167
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.124,
+          "sd": 0.0109,
+          "ci95": [
+            0.1202,
+            0.1278
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 474488.9833,
+          "sd": 73959.1868,
+          "ci95": [
+            449524.21,
+            500549.64
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.9064,
+          "sd": 0.1214,
+          "ci95": [
+            0.8694,
+            0.9516
+          ]
+        }
+      },
+      "MPC_PARETO_GATED": {
+        "n": 30,
+        "distinct_completed": 30,
+        "distinct_makespan": 22,
+        "max_mass_residual": 0,
+        "oracle_reads_total": 0,
+        "unvalidated_execs_total": 0,
+        "completed_persons": {
+          "mean": 48716.5667,
+          "sd": 3666.4217,
+          "ci95": [
+            47478.0333,
+            50001.9667
+          ]
+        },
+        "unserved_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "makespan_min": {
+          "mean": 42.2917,
+          "sd": 3.1555,
+          "ci95": [
+            41.25,
+            43.4167
+          ]
+        },
+        "max_density_pm2": {
+          "mean": 0.124,
+          "sd": 0.0109,
+          "ci95": [
+            0.1202,
+            0.1278
+          ]
+        },
+        "los_f_region_min": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "queue_person_min": {
+          "mean": 474488.9833,
+          "sd": 73959.1868,
+          "ci95": [
+            449524.21,
+            500549.64
+          ]
+        },
+        "route_switches": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched_persons": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "solve_ms_mean": {
+          "mean": 0.8835,
+          "sd": 0.0985,
+          "ci95": [
+            0.8558,
+            0.9258
+          ]
+        }
+      }
+    }
+  },
+  "paired_tests": [
+    {
+      "scenario_id": "SC-1",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "completed_persons",
+      "diff_mean": 31578.2667,
+      "ci95": [
+        30623.3333,
+        32514.7
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "makespan_min",
+      "diff_mean": -28.95,
+      "ci95": [
+        -31.6833,
+        -26.3167
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.1042,
+      "ci95": [
+        0.0931,
+        0.1134
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "route_switches",
+      "diff_mean": 749.7667,
+      "ci95": [
+        722.9,
+        778.9333
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "queue_person_min",
+      "diff_mean": -3323718.4333,
+      "ci95": [
+        -3404508.37,
+        -3237132.2
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "makespan_min",
+      "diff_mean": 9.0833,
+      "ci95": [
+        6.475,
+        11.3167
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.1931,
+      "ci95": [
+        0.1363,
+        0.2494
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "route_switches",
+      "diff_mean": -313.6333,
+      "ci95": [
+        -346.9333,
+        -282.4667
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "queue_person_min",
+      "diff_mean": 146962.9933,
+      "ci95": [
+        65767.57,
+        225359.05
+      ],
+      "p_raw": 0.001999,
+      "p_holm": 0.143928
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "completed_persons",
+      "diff_mean": -30.2,
+      "ci95": [
+        -85.9333,
+        0.0
+      ],
+      "p_raw": 0.486757,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "makespan_min",
+      "diff_mean": 3.275,
+      "ci95": [
+        0.4833,
+        6.2833
+      ],
+      "p_raw": 0.030485,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0561,
+      "ci95": [
+        -0.006,
+        0.1155
+      ],
+      "p_raw": 0.105447,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "route_switches",
+      "diff_mean": -21.0333,
+      "ci95": [
+        -49.2667,
+        8.1
+      ],
+      "p_raw": 0.166917,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "queue_person_min",
+      "diff_mean": 119789.8867,
+      "ci95": [
+        33262.5467,
+        215439.2633
+      ],
+      "p_raw": 0.017991,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "makespan_min",
+      "diff_mean": 4.975,
+      "ci95": [
+        3.15,
+        6.775
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.1078,
+      "ci95": [
+        0.0689,
+        0.1492
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "route_switches",
+      "diff_mean": -189.1333,
+      "ci95": [
+        -209.4667,
+        -171.0
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "queue_person_min",
+      "diff_mean": 69802.0833,
+      "ci95": [
+        15039.61,
+        120121.6067
+      ],
+      "p_raw": 0.013993,
+      "p_holm": 0.965517
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "makespan_min",
+      "diff_mean": -4.1083,
+      "ci95": [
+        -6.425,
+        -1.6833
+      ],
+      "p_raw": 0.006497,
+      "p_holm": 0.45479
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "max_density_pm2",
+      "diff_mean": -0.0853,
+      "ci95": [
+        -0.1348,
+        -0.0331
+      ],
+      "p_raw": 0.002999,
+      "p_holm": 0.212929
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "route_switches",
+      "diff_mean": 124.5,
+      "ci95": [
+        102.8,
+        145.6667
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-1",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "queue_person_min",
+      "diff_mean": -77160.91,
+      "ci95": [
+        -142041.2833,
+        -10000.2267
+      ],
+      "p_raw": 0.026987,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "makespan_min",
+      "diff_mean": -2.1333,
+      "ci95": [
+        -3.1667,
+        -1.2333
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "max_density_pm2",
+      "diff_mean": -0.0106,
+      "ci95": [
+        -0.0128,
+        -0.008
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "route_switches",
+      "diff_mean": 19.2333,
+      "ci95": [
+        17.9333,
+        20.5333
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "queue_person_min",
+      "diff_mean": -210468.2833,
+      "ci95": [
+        -223790.1,
+        -197575.8033
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "makespan_min",
+      "diff_mean": 72.5333,
+      "ci95": [
+        70.15,
+        74.9167
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.1453,
+      "ci95": [
+        0.1404,
+        0.1502
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "route_switches",
+      "diff_mean": -13.2333,
+      "ci95": [
+        -14.5333,
+        -11.9333
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "queue_person_min",
+      "diff_mean": 843242.3933,
+      "ci95": [
+        797324.5667,
+        888653.11
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "makespan_min",
+      "diff_mean": 1.5833,
+      "ci95": [
+        0.2417,
+        3.3
+      ],
+      "p_raw": 0.041479,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0044,
+      "ci95": [
+        0.0007,
+        0.0093
+      ],
+      "p_raw": 0.041479,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "queue_person_min",
+      "diff_mean": 24525.7533,
+      "ci95": [
+        3537.61,
+        51849.93
+      ],
+      "p_raw": 0.041479,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "makespan_min",
+      "diff_mean": 2.075,
+      "ci95": [
+        0.9167,
+        3.4583
+      ],
+      "p_raw": 0.001,
+      "p_holm": 0.074
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0001
+      ],
+      "p_raw": 0.001499,
+      "p_holm": 0.109427
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "route_switches",
+      "diff_mean": -10.7,
+      "ci95": [
+        -11.9333,
+        -9.4667
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "queue_person_min",
+      "diff_mean": 75352.5133,
+      "ci95": [
+        67447.63,
+        83384.7533
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "makespan_min",
+      "diff_mean": -70.4583,
+      "ci95": [
+        -73.125,
+        -67.4917
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "max_density_pm2",
+      "diff_mean": -0.1452,
+      "ci95": [
+        -0.1501,
+        -0.1403
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "route_switches",
+      "diff_mean": 2.5333,
+      "ci95": [
+        2.2333,
+        2.8667
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-2",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "queue_person_min",
+      "diff_mean": -767889.88,
+      "ci95": [
+        -815672.6867,
+        -720114.1367
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.05
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "makespan_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "queue_person_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "makespan_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "queue_person_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "makespan_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "queue_person_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "makespan_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "queue_person_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "makespan_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-3",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "queue_person_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "makespan_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "GREEDY_DYNAMIC - STATIC_SHORTEST",
+      "metric": "queue_person_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "makespan_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_V73_STABILITY - GREEDY_DYNAMIC",
+      "metric": "queue_person_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "makespan_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_V74_COMMITMENT - MPC_V73_STABILITY",
+      "metric": "queue_person_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "makespan_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_PARETO_GATED - GREEDY_DYNAMIC",
+      "metric": "queue_person_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "completed_persons",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "makespan_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "max_density_pm2",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "route_switches",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "scenario_id": "SC-4",
+      "pair": "MPC_PARETO_GATED - MPC_V73_STABILITY",
+      "metric": "queue_person_min",
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    }
+  ],
+  "sc5_fault_injection": {
+    "n_trials": 120,
+    "ungated_unsafe_publications": 120,
+    "skyguard_blocked_publications": 120,
+    "skyguard_unsafe_publications": 0,
+    "by_class": {
+      "unknown_corridor_leak": {
+        "n": 30,
+        "ungated_unsafe": 30,
+        "skyguard_blocked": 30
+      },
+      "closed_exit_race": {
+        "n": 30,
+        "ungated_unsafe": 30,
+        "skyguard_blocked": 30
+      },
+      "capacity_overrun_flag": {
+        "n": 30,
+        "ungated_unsafe": 30,
+        "skyguard_blocked": 30
+      },
+      "stale_conflict_sensor": {
+        "n": 30,
+        "ungated_unsafe": 30,
+        "skyguard_blocked": 30
+      }
+    }
+  }
+}
