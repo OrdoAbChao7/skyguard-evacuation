@@ -1,0 +1,104 @@
+================================================================================
+SKYGUARD DATA, CODE, RANDOM SEEDS & REPRODUCIBILITY STATEMENT
+Manuscript: Fail-Closed Under Uncertainty: Research Architecture and
+            Multi-Testbed Validation for Safety-Governed Urban Crowd Evacuation
+            Decision Support
+Authors:    Junjie Chen (Corresponding Author, 364633@whut.edu.cn),
+            Ziming Gao, and Siyi Tian
+            School of Physics and Mechanics (Optoelectronic Information Science
+            and Engineering), Wuhan University of Technology, Wuhan 430070, China
+================================================================================
+
+1. SOURCE CODE & REPOSITORY LINEAGE
+--------------------------------------------------------------------------------
+- Git Commit Lineage (documented in manuscript & frozen artifacts):
+  * V6.4 VoI fair archive anchor:     4025ac1 (stadium-evacuation-v1 scenario)
+  * V7.5.2 frozen benchmark anchor:   25c1283
+  * Current paper reproduction anchor: 394aee7
+- Core Safety Kernel & Bounded-Agency HITL TypeScript Sources:
+  * Validator (14 CHECK_NAMES, 33 hard codes): backend/src/services/safety/validator.ts
+  * Effective Network Snapshot:                backend/src/services/safety/network.ts
+  * Four-State Dominance Machine:              backend/src/services/safety/state-machine.ts
+  * Production Request & Snapshot Service:     backend/src/services/safety/decision-service.ts
+  * Multi-Sensor Fusion Gate:                  backend/src/services/safety/fusion/fusion.ts
+  * Shared 15-Tool MCP Registry & HITL Ops:    backend/src/services/mvp/{tools.ts,ops.ts,ops/model.ts,agent.ts,budget.ts}
+  * Dynamic Simulator Gate (Hankou V7.5.2):    scripts/simulation/v752/safety.ts
+
+2. SCENARIO PROVENANCE & FIXED RANDOM SEEDS
+--------------------------------------------------------------------------------
+- Hankou 44-Zone Base Scenario: data/scenarios/hankou-marshland-v752-base.json
+  * sha256: 65d0bb051f4622633068521c958faa27cb4cadbd9cc1396656c34553393c38cb
+  * verified: false (estimated 733,600 m^2 floor area, 78 corridors incl. 1 unknown,
+    11 exits totaling 8,040 p/min; not municipal field survey data)
+- Hankou Stress Overrides: data/scenarios/hankou-v752-stress.json
+  * sha256: 154244ef4804064f4fe8c23767539bef24010f77546bba3db87a08987cb7b6ac
+- Fixed Random Seeds & Statistical Parameters:
+  * E1 & E3-A Hankou 30-Seed Grid:   seeds 20261201..20261230 (180-min horizon, dt=0.25 min)
+  * E1 / E3-B Bootstrap Resamples:   seed=42 (2,000 per-strategy resamples);
+                                     seed=99 (2,000 paired diff resamples)
+  * E1 / E3-B Permutation Tests:     seed=99 (frozen 2,000) & CUDA L4 20,000 sign-flip
+                                     permutations across 100-test Holm family (alpha=0.05)
+  * E1 SC-5 Fault Location Note:     seed ^ hash(fcls) in Python; per-node positions vary by
+                                     PYTHONHASHSEED while total 120/120 blocks remain invariant
+  * E3-C GPU Monte Carlo Grid:       4,400,000 empirical-residual draws (176,000 x 25 p_fault)
+                                     reused across 25 nested confidence thresholds (110M evals)
+  * V6.4 Fair VoI Cluster Bootstrap: 1,200 paired trials (30x40), 2-stage cluster bootstrap
+                                     (1,000 iterations, seed=29)
+
+3. SHA-256 VERIFIED EXPERIMENT ARTIFACTS
+--------------------------------------------------------------------------------
+[Frozen Core & Colab E1/E2 Bundle: evaluation/paper_tits_2026/]
+  colab_driver.py                            sha256=7be6d532c96a813dffc8338f02fa74663d1953b9fa62120c0b9363f374079fdc
+  e1_runs.jsonl                              sha256=fa94754bc2fc6533eb423fae8667b034e13b3369ea52fdfc82065ed93f5dbb52
+  e1_summary.json                            sha256=d07c65aa71a1c745207cbab96da86d3d5ba3204c212ffdaaf8f28c2690157fb3
+  e2_runs.jsonl                              sha256=4202c1cfbeb0c951ff9f4505cdeab6010be8d41a1bf80327cfc3c396b5e28574
+  e2_summary.json                            sha256=b38879a548f9f184d2d5802c9bef99622cc2b6b9051504e96bae58247b8d2dbc
+  run_colab_e1_hankou_ctm.py                 sha256=ceb463529cc33cf1662115441c81543ed86afd084a34141e40e926a27ae67808
+  run_colab_e2_perception_propagation.py     sha256=e991ca56766582b2f5b9fc3a615432672de01b7f23a8188c66d0b6eeb2eeea89
+  RUN_METADATA.json                          sha256=54990c71f9835497c6e78780e00a42676df8a6ba7496792c4cb20c11792b892e
+  SHA256SUMS.txt                             sha256=ee3cdc8d3063e9f1f2f528b5def80c79024c1a909e5b829a963780cabdd0cc11
+
+[Colab Host & NVIDIA L4 Supplementary Audit: evaluation/paper_tits_2026_l4/]
+  e3a_spatiotemporal_ctm.json                sha256=12ef6710e24ff6a191a0cc9734924d9e18bd53e0bf459fd1fc080abf2682edb8
+  e3b_gpu_permutation_audit.json             sha256=02276dd4c3ed1dca147d989a5e6a8f0d5ddcf8cabcf7fe1a387ddeb96e861683
+  e3c_l4_perception_surface.json             sha256=ed898ec3bc41b08af7f43a400a2732001b64df704886ab68111c18b6bc02704f
+  run_colab_l4_supplementary.py              sha256=6635995c9e422499d3a71ec304192c587d1649d17458f07aeceaeb0c18f243d2
+  RUN_METADATA.json                          sha256=4cfa06b6803e5458a55eb8ab125ac1e9c823c0580186b73faf1804ac30b7ea6a
+  run_remote.sh                              sha256=9336c1356b0992219761dc540f10a9e582b7ddaec451032f6bbf77d6dc1f1f85
+  SHA256SUMS.txt                             sha256=3f893861328c63b314e47b470d47448eb0d9694e1bdba5e0dac3a0d6cc887bed
+
+[Additional Frozen Repository Archives Cited]
+  * evaluation/realworld_hankou/v752/benchmark-summary.json
+  * evaluation/v75/v75-final-20261110/{detection,stability,multiobjective,fusion}_summary.json
+  * evaluation/v75/v75-final-20261110/ascend/onnx_cpu_benchmark.json
+  * evaluation/real-data/RESULTS.json
+  * evaluation/voi-v2/2026-11-08T17-00-16-896Z/experiment_a_fair.json
+  * evaluation/v62/experiment_a_multi_region_30seeds.json
+
+4. EXACT REPRODUCTION COMMANDS
+--------------------------------------------------------------------------------
+- Safety Kernel & MVP Regression Suites:
+    npm test
+    npm run build
+- Supplementary E1 / E2 Execution & E3 NVIDIA L4 Audit:
+    python evaluation/paper_tits_2026/run_colab_e1_hankou_ctm.py
+    python evaluation/paper_tits_2026_l4/run_colab_l4_supplementary.py
+- Publication Figure & Manuscript Build Pipeline:
+    python paper/figures/build_fig2_hybrid.py
+    python paper/figures/patch_fig1_fig3.py
+    python paper/figures/generate_paper_figures.py
+    python paper/scripts/build_claim_evidence_map.py
+    python paper/scripts/check_compile.py
+
+5. COMPUTE PROVENANCE & THIRD-PARTY DATASET EXCLUSIONS
+--------------------------------------------------------------------------------
+- Local Host: Windows, Node.js v24.19.0, AMD Ryzen 7 7745HX, Python 3.13.7, PyTorch 2.14.0+cpu
+- Colab L4 VM: NVIDIA L4 (23,034 MiB), CUDA 13.0, Driver 580.82.07, Intel Xeon 2.20 GHz,
+               Python 3.13.18, PyTorch 2.14.1+cu130, NumPy 2.4.6
+- Colab E1/E2 CPU VM: colab2 session skyguard-tits (CPU SKU not recorded in metadata)
+- Dataset Redistribution Note: ShanghaiTech Part A raw images (182 test images, license
+  UNVERIFIED) and third-party official P2PNet weights (SHTechA.pth) are not redistributed
+  in this repository; only summarized relative-residual tables and test metrics are included.
+- Unverified External Subsystems: AgentArts cloud live tenant (not_configured), Ascend
+  NPU/CANN hardware (npu-smi/atc absent), live UAV flight, live RTSP cameras, Docker daemon.
+================================================================================

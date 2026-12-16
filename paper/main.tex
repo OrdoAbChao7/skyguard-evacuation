@@ -1,0 +1,81 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{relsize}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{balance}
+\usepackage{xcolor}
+\usepackage{xurl}
+\urlstyle{tt}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\ttdefault}{txtt}
+\let\origtexttt\texttt
+\renewcommand{\texttt}[1]{\ifmmode{\origtexttt{#1}}\else{\textsmaller[1]{\origtexttt{\hyphenchar\font=`\-\relax #1}}}\fi}
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\tolerance=800
+\emergencystretch=1.6em
+
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+
+\input{math_commands}
+\input{figures/latex_includes}
+
+\setlength{\textfloatsep}{4.0pt plus 1.0pt minus 1.0pt}
+\setlength{\dbltextfloatsep}{4.0pt plus 1.0pt minus 1.0pt}
+\setlength{\intextsep}{4.0pt plus 1.0pt minus 1.0pt}
+\setlength{\abovecaptionskip}{1.8pt}
+\setlength{\belowcaptionskip}{0.6pt}
+\renewcommand{\IEEEbibitemsep}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\hyphenation{op-tical net-works semi-conduc-tor evacuation Sky-Guard}
+
+\begin{document}
+
+\title{Fail-Closed Under Uncertainty: Research Architecture and Multi-Testbed Validation for Safety-Governed Urban Crowd Evacuation Decision Support}
+
+\author{Junjie Chen, Ziming Gao, and Siyi Tian%
+\thanks{Manuscript drafted December 2026. The authors are with the School of Physics and Mechanics (Optoelectronic Information Science and Engineering), Wuhan University of Technology, Wuhan 430070, China (Corresponding author: Junjie Chen, e-mail: 364633@whut.edu.cn).}
+\thanks{This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. The authors declare no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. The SkyGuard software system and testbeds described in this work constitute a research prototype and decision-support architecture, not a field-certified emergency command system.}}
+
+\markboth{IEEE Transactions on Intelligent Transportation Systems (Research Manuscript)}{Chen \MakeLowercase{\textit{et al.}}: Fail-Closed Safety-Governed Crowd Evacuation Decision Support}
+
+\maketitle
+
+\input{sections/0_abstract}
+\input{sections/1_intro}
+\input{sections/2_related}
+\input{sections/3_architecture}
+\input{sections/4_safety_kernel}
+\input{sections/5_methodology}
+\input{sections/6_results}
+\input{sections/7_discussion}
+\input{sections/8_conclusion}
+
+\bibliographystyle{IEEEtran}
+\balance
+\bibliography{references}
+
+\end{document}

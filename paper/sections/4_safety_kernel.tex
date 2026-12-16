@@ -1,0 +1,121 @@
+\section{Independent Safety Kernel and Formal Guarantees}\label{sec:kernel}
+
+To prevent unverified optimization heuristics or corrupted telemetry from dictating crowd guidance, SkyGuard separates candidate plan generation from deterministic verification and publication state control (Fig.~\ref{fig:kernel}).
+
+\subsection{Code-Verified 14-Family / 33-Code Validator Taxonomy}\label{sec:kernel_val}
+The production safety validator \texttt{validate\-Safety\-Plan(\allowbreak{}input)} (\path{backend/src/services/safety/validator.ts:53--510}) takes a typed \texttt{Validate\-Safety\-Plan\-Input} record containing candidate plan $\pi$, scenario $\calG$, effective network snapshot $\calG_{\text{eff}}$ built from $\calG$ and active incidents, version tuple $\mathbf{v} = (v_{\text{scn}}, v_{\text{con}}, v_{\text{obs}})$, and latest observations $\calO$. Crucially, the validator reads \emph{zero} planner self-reported status fields (\texttt{plan.\allowbreak{}status}, feasibility flags, or heuristic scores). It runs all \textbf{14} named check families (\texttt{CHECK\_NAMES}), computing \texttt{hasHard =} \texttt{violations.\allowbreak{} some(\allowbreak{}v =>} \texttt{v.severity} \texttt{=== 'hard')} and returning \texttt{valid = !has\-Hard} (\texttt{validator.\allowbreak{}ts:\allowbreak{}497--499}) across exactly \textbf{33} distinct hard violation codes (30 non-staleness hard codes plus 3 staleness codes), enumerated in Table~\ref{tab:validator_taxonomy}. All corridors or exits whose status equals \texttt{unknown} or whose capacity is \texttt{null} trigger hard violations whenever referenced (while \texttt{routeCheck} in dynamic simulation additionally blocks $K \le 0$).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\textwidth]{\figkernel}
+\caption{Deterministic four-state safety arbitration and bounded-agency HITL resource lifecycle. (a) Independent \texttt{validate\-Safety\-Plan} ($14$ families / $33$ codes, reading zero planner status) feeds strict priority dominance ($\Degraded \succ \Reject \succ \Reroute \succ \Normal$, with \texttt{!inference\-Healthy}, \texttt{!has\-Observations}, \texttt{untrusted}, or \texttt{!plan} entering $\Degraded$, \texttt{state-machine.\allowbreak{}ts:\allowbreak{}83}) and dynamic region screening; (b) conditional SHA-256 idempotency, atomic soft reservations (\texttt{PENDING\_APPROVAL}), explicit \texttt{approve} to \texttt{APPROVED}, separate \texttt{assign\-Staff} dispatch gated on \texttt{context\_version} staleness (\texttt{ops.ts:507}), and single-instance atomic persistence.}
+\label{fig:kernel}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Exact 14 Check Families (\texttt{CHECK\_NAMES}) and 33 Hard Violation Codes Verified in \texttt{validator.\allowbreak{}ts}}
+\label{tab:validator_taxonomy}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}rll>{\raggedright\arraybackslash}X@{}}
+\toprule
+\# & Check Family (\texttt{CHECK\_NAMES}) & Count & Verified Hard Violation Codes (\texttt{severity = 'hard'}) \\
+\midrule
+1 & \texttt{version\_match} & 3 & \texttt{stale\_scenario}, \texttt{stale\_constraints}, \texttt{stale\_observations} \\
+2 & \texttt{reference\_integrity} & 6 & \texttt{duplicate\_route\_id}, \texttt{unknown\_region}, \texttt{unknown\_exit}, \texttt{invalid\_persons}, \texttt{invalid\_time\_order}, \texttt{unknown\_corridor} \\
+3 & \texttt{corridor\_direction} & 1 & \texttt{corridor\_direction\_violation} \\
+4 & \texttt{path\_chain} & 5 & \texttt{path\_broken\_chain}, \texttt{step\_time\_inconsistent}, \texttt{step\_duration\_mismatch}, \texttt{path\_does\_not\_reach\_exit}, \texttt{route\_arrival\_mismatch} \\
+5 & \texttt{corridor\_status} & 2 & \texttt{closed\_corridor\_used}, \texttt{unknown\_corridor\_used} \\
+6 & \texttt{corridor\_capacity} & 2 & \texttt{corridor\_capacity\_unknown}, \texttt{corridor\_capacity\_exceeded} \\
+7 & \texttt{exit\_status} & 2 & \texttt{closed\_exit\_used}, \texttt{unknown\_exit\_used} \\
+8 & \texttt{exit\_capacity} & 3 & \texttt{exit\_capacity\_unknown}, \texttt{exit\_capacity\_exceeded}, \texttt{exit\_total\_capacity\_exceeded} \\
+9 & \texttt{flow\_conservation} & 1 & \texttt{flow\_conservation\_violation} \\
+10 & \texttt{demand\_completeness} & 1 & \texttt{unresolved\_demand} \\
+11 & \texttt{totals\_consistency} & 1 & \texttt{totals\_inconsistent} (3 aggregate consistency checks: total, assigned, unresolved) \\
+12 & \texttt{demand\_matches\_observations} & 1 & \texttt{demand\_mismatch} \\
+13 & \texttt{observation\_trust} & 4 & \texttt{observation\_missing}, \texttt{observation\_invalid}, \texttt{observation\_stale}, \texttt{observation\_low\_confidence} \\
+14 & \texttt{horizon\_bounds} & 1 & \texttt{horizon\_exceeded} \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Total Verified Taxonomy}} & \textbf{33} & \textbf{30 non-staleness hard codes + 3 version-staleness codes across 14 families} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Four-State Priority Machine and Dynamic Safety Gate}\label{sec:kernel_sm}
+When supplied with version-matched validation output (\texttt{input.\allowbreak{}validation}), \texttt{decide\-Safety\-State(\allowbreak{}input)} (\path{state-machine.ts:71--218}) classifies hard violations (\texttt{severity === 'hard'}) using exact staleness set $\mathcal{V}_{\text{stale}} = \{$\texttt{stale\_scenario}, \texttt{stale\_constraints}, \texttt{stale\_observations}, \texttt{version\_changed\_during\_planning}$\}$ (\texttt{STALE\_CODES}, lines~64--69) under strict dominance $\Degraded \succ \Reject \succ \Reroute \succ \Normal$:
+\begin{enumerate}
+  \item \textbf{$\Degraded$}: Entered first if \texttt{!inference\-Healthy}, \texttt{!has\-Observations}, or \texttt{untrusted\-Regions.\allowbreak{}length > 0}, or after validation slicing if \texttt{!plan} (lines~124--140). Both \texttt{publishable} and \texttt{validated\_route\_display\_allowed} are \texttt{false}.
+  \item \textbf{$\Reject$}: Entered when \texttt{plan} exists, telemetry is trusted, and non-staleness hard violations exist (\texttt{non\-Stale\-Hard.\allowbreak{}length > 0}, lines~142--158). Sets \texttt{publishable = false}, \texttt{candidate\_route\_\-display\_allowed = true}.
+  \item \textbf{$\Reroute$ (Dual Modes)}: \emph{Mode~1 (Invalidation/Stale \Reroute, lines~161--183)} triggers when \texttt{plan\-Invalidated} or only hard staleness codes remain; it enforces \texttt{publishable = false}, \texttt{validated\_route\_\-display\_allowed = false}, \texttt{candidate\_route\_\-display\_allowed = true}, and \texttt{requires\_operator\_\-action = true}. \emph{Mode~2 (Incident-Active \Reroute, lines~186--203)} triggers when $V_{\text{hard}}=\emptyset$, \texttt{!plan\-Invalidated}, and \texttt{active\-Incident\-Ids.\-length > 0}; it permits \texttt{publishable = true} and \texttt{validated\_route\_\-display\_allowed = true}.
+  \item \textbf{$\Normal$}: Reached when zero untrusted regions, non-null plan, $V_{\text{hard}}=\emptyset$, \texttt{!plan\-Invalidated}, and zero incidents hold (\texttt{publishable = true}).
+\end{enumerate}
+
+The production request handler and closed-loop simulator invoke distinct entrypoints (Algorithm~\ref{alg:kernel}):
+\begin{itemize}
+  \item \textbf{Production Request Path}: Evaluates \texttt{validate\-Safety\-Plan(\allowbreak{}input)} once and passes the result to \texttt{decide\-Safety\-State}.
+  \item \textbf{Continuous Dynamic Path (\texttt{scripts/\allowbreak{}simulation/\allowbreak{}v752/\allowbreak{}safety.\allowbreak{}ts:\allowbreak{}182--359})}: \texttt{validate\-Dynamic\-Decisions} first builds region decisions and dynamic hard violations $V_{\text{dyn}}$ by screening each region (\texttt{!route} $\to$ \texttt{!trusted} $\to$ \texttt{routeCheck}, which alone appends hard violations to $V_{\text{dyn}}$, followed separately by region-only \texttt{path\_regions} trust checks that reject individual routes without adding to $V_{\text{dyn}}$), collects \texttt{untrusted\-Regions} when an existing observation is untrusted with \texttt{count === null} or \texttt{count > 0}, constructs internal \texttt{Safety\-Validation\-Result} from $V_{\text{dyn}}$ and \texttt{minimal\-Plan(...)}, calls \texttt{decide\-Safety\-State} once with \texttt{inference\-Healthy = true}, \texttt{has\-Observations = some(\allowbreak{}count !== null)}, and \texttt{plan\-Invalidated = (}$|\calI| > 0$\texttt{)}, iff global state $S = \Reject$ downgrades solely initially \texttt{validated} regions to \texttt{degraded\_continue} (if valid prior $P^{\text{prev}}_r$ passes \texttt{routeCheck}) else \texttt{rejected}, and returns summary state $S$, $\{d_r\}$, and attempt counters.
+\end{itemize}
+
+\begin{algorithm}[!t]
+\caption{Decoupled Production vs.\ Dynamic Safety Entrypoints}
+\label{alg:kernel}
+\footnotesize
+\begin{algorithmic}[1]
+\REQUIRE Graph $\calG=(\calR,\calC,\calX)$, complete $\calG_{\text{eff}}$, obs $\calO$, incidents $\calI$, versions $\mathbf{v}$, plan $\pi$, flags $(\text{healthy}, \text{hasObs}, \text{untrusted}, \text{planInv})$ [prod.] or $\{P_r\},\{P_r^{\text{prev}}\}$, dynamic maps [dyn.]
+\ENSURE Production: $(\texttt{valid}, S)$;\quad Dynamic: $(S_{\text{sum}}, \{d_r\}, \text{counters})$
+\STATE \textbf{Production Path:} if $\pi \neq \bot$, run \texttt{validate\-Safety\-Plan(\allowbreak{}input)} $\to (V, \texttt{valid})$ and $V_{\text{hard}} \gets \{v\in V : v.\text{severity}=\texttt{'hard'}\}$; else set $\text{val} \gets \bot$, $V_{\text{hard}} \gets \emptyset$ (\texttt{decision-service.\allowbreak{}ts:\allowbreak{}375--394})
+\STATE \textbf{Production \texttt{decide\-Safety\-State}} (\texttt{state-machine.\allowbreak{}ts:\allowbreak{}83--218}, with $\calI$ excluding \texttt{sensor\_failure}): $\Degraded$ (\texttt{pub=false}) if $\neg\text{healthy} \lor \neg\text{hasObs} \lor |\text{untrusted}|>0 \lor \pi=\bot$; else $\Reject$ (\texttt{pub=false}) if $V_{\text{hard}}\setminus\mathcal{V}_{\text{stale}}\neq\emptyset$; else $\Reroute_{\text{stale}}$ (\texttt{pub=false}) if $\text{planInv} \lor (V_{\text{hard}}\cap\mathcal{V}_{\text{stale}}\neq\emptyset)$; else $\Reroute_{\text{inc}}$ (\texttt{pub=true}) if $|\calI|>0$; else $\Normal$ (\texttt{pub=true}); return $(\texttt{valid}, S)$
+\STATE \textbf{Dynamic Loop Path (\texttt{safety.\allowbreak{}ts:\allowbreak{}182--359}):} initialize $V_{\text{dyn}} \gets \emptyset$, $U_{\text{dyn}} \gets \emptyset$, counters $(\text{cc},\text{ce},\text{uk},\text{dg}) \gets (0,0,0,0)$
+\FORALL{$r \in \calR$}
+  \STATE If $\calO(r)$ exists, $\neg\text{trusted}(\calO(r))$, and $(\calO(r).\text{count}=\texttt{null} \lor \calO(r).\text{count}>0)$: append $r$ to $U_{\text{dyn}}$
+  \STATE If $\neg P_r$: $d_r \gets \texttt{degraded\_continue}$ if $P^{\text{prev}}_r$ passes $\texttt{routeCheck}(P^{\text{prev}}_r).\text{hard}=\emptyset$ else \texttt{no\_route}
+  \STATE Else if $\neg\text{trusted}(\calO(r))$: $d_r \gets \texttt{degraded\_continue}$ if $P^{\text{prev}}_r$ passes $\texttt{routeCheck}(P^{\text{prev}}_r).\text{hard}=\emptyset$ else \texttt{rejected}
+  \STATE Else run \texttt{routeCheck}($P_r$) on dynamic maps: if $V_{\text{rc}} \neq \emptyset$, append $V_{\text{rc}}$ to $V_{\text{dyn}}$, increment attempt counters $(\text{cc},\text{ce},\text{uk},\text{dg})$, and set $d_r \gets \texttt{rejected}$; else if any $r' \in P_r.\text{path\_regions}$ has $\neg\text{trusted}(\calO(r'))$, set $d_r \gets \texttt{rejected}$ (no append to $V_{\text{dyn}}$); else $d_r \gets \texttt{validated}$
+\ENDFOR
+\STATE Build internal $\text{val} \gets (V_{\text{dyn}}, \texttt{valid}=(V_{\text{dyn}}=\emptyset))$ with \texttt{minimal\-Plan}; call \texttt{decide\-Safety\-State} once with $\text{healthy}=\texttt{true}$, $\text{hasObs}=(\exists r: \calO(r).\text{count}\neq\texttt{null})$, $\text{untrusted}=U_{\text{dyn}}$, $\text{planInv}=(|\calI|>0) \to S$
+\STATE If $S = \Reject$, downgrade each initially \texttt{validated} $d_r$ via $\texttt{routeCheck}(P^{\text{prev}}_r).\text{hard}=\emptyset$ (\texttt{degraded\_continue} else \texttt{rejected})
+\RETURN $(S_{\text{sum}}, \{d_r\}, (\text{cc},\text{ce},\text{uk},\text{dg}))$ \quad // dynamic omits global \texttt{publishable} \& top-level \texttt{valid}
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Formal Safety and Stability Guarantees}\label{sec:kernel_proofs}
+
+\needspace{4\baselineskip}
+\begin{theorem}[Non-Bypassable Unknown-Asset Exclusion]\label{thm:unknown}
+Over all venue graphs $\calG=(\calR,\calC,\calX)$ with unique asset IDs, complete effective-network snapshots $\calG_{\text{eff}}$ built from $(\calG, \calI)$ (\path{network.ts:89--158}, containing every corridor and exit of $\calG$), observation maps $\calO$, and candidate plans $\pi$, let corridor $c \in \calC$ or exit $x \in \calX$ have $\sigma = \texttt{unknown}$ or $K = \texttt{null}$. Whenever any route $P_r \in \pi$ references $c$ or $x$ (or an unmapped ID absent from $\calC,\calX$), \texttt{validate\-Safety\-Plan(\allowbreak{}input)} emits at least one hard violation among \{\texttt{unknown\_corridor\_used}, \texttt{closed\_corridor\_used} (if an active incident overrides an \texttt{unknown} corridor to \texttt{closed}), \texttt{corridor\_capacity\_unknown}, \texttt{unknown\_exit\_used}, \texttt{closed\_exit\_used} (corresponding exit override), \texttt{exit\_capacity\_unknown}, \texttt{unknown\_corridor}, \texttt{unknown\_exit}\} and returns \texttt{valid = false}, independently of any planner self-reported status field. (Dynamic \texttt{routeCheck} additionally blocks $K \le 0$.)
+\end{theorem}
+\begin{proof}
+Inspection of \texttt{validate\-Safety\-Plan} (\texttt{validator.\allowbreak{}ts:\allowbreak{}108, 145--311, 497--499}) shows zero reads of planner status attributes. For step $c \in P_r$, line~145 checks $\calC(c)$ membership (\texttt{unknown\_corridor}). Under completeness of $\calG_{\text{eff}}$ (\texttt{network.\allowbreak{}ts:\allowbreak{}89--158}), an active blocker overrides \texttt{effective.\allowbreak{}status = 'closed'} (line~97) triggering \texttt{closed\_corridor\_used} (line~231); otherwise $\sigma_c = \texttt{unknown}$ triggers \texttt{unknown\_corridor\_used} (line~239); regardless, $K_c = \texttt{null}$ triggers \texttt{corridor\_capacity\_unknown} (line~248). Symmetrically, exits are checked at lines~108 (\texttt{unknown\_exit}), \texttt{network.\allowbreak{}ts:\allowbreak{}135--139} + \texttt{validator.\allowbreak{}ts:\allowbreak{}286--300} (\texttt{closed\_exit\_used} / \texttt{unknown\_exit\_used}), and line~305 (\texttt{exit\_capacity\_unknown}). Every emitted violation carries \texttt{severity = 'hard'}, and lines~497--499 compute \texttt{has\-Hard = violations.\allowbreak{}some(\allowbreak{}v => v.\allowbreak{}severity === 'hard')} and \texttt{valid = !has\-Hard}, yielding \texttt{valid = false}.
+\end{proof}
+
+\needspace{4\baselineskip}
+\begin{theorem}[Four-State Priority Dominance and Fail-Closed Publication]\label{thm:dominance}
+Assume \texttt{decide\-Safety\-State(\allowbreak{}input)} (\texttt{state-machine.\allowbreak{}ts:\allowbreak{}71--218}) receives a freshly computed \texttt{input.\allowbreak{}validation} matching the current candidate plan and snapshot versions, plus consistently constructed \texttt{has\-Observations} and \texttt{untrusted\-Regions} (noting that \texttt{decide\-Safety\-State} itself reads \texttt{input.\allowbreak{}validation?.\allowbreak{}violations ?? []} without verifying version alignment). Then, for the production state machine \texttt{decide\-Safety\-State}, the four states partition valid inputs under strict precedence $\Degraded \succ \Reject \succ \Reroute \succ \Normal$, guaranteeing \texttt{publishable = true} occurs \emph{only} when (i) \texttt{has\-Observations = true}, \texttt{inference\-Healthy = true}, \texttt{untrusted\-Regions} $= \emptyset$, (ii) \texttt{plan} is non-null, (iii) $V_{\text{hard}} = \emptyset$, and (iv) \texttt{!plan\-Invalidated}—permitting publication solely in $\Reroute_{\text{incident}}$ or $\Normal$ (while $\Reroute_{\text{stale}}$ sets \texttt{publishable = false} and \texttt{candidate\_route\_display\_allowed = true}). Separately, in the dynamic simulator wrapper \texttt{validate\-Dynamic\-Decisions} (\texttt{safety.\allowbreak{}ts:\allowbreak{}201--287, 324--358}, whose summary omits \texttt{publishable} and downgrades initially \texttt{validated} regions only on global $\Reject$, so incident-triggered $\Reroute$ can co-exist with locally \texttt{validated} region routes unless a downstream consumer gates on global state), a prior route $P^{\text{prev}}_r$ enters \texttt{degraded\_continue} iff it passes \texttt{routeCheck}$(P^{\text{prev}}_r).\text{hard} = \emptyset$ under \texttt{!route}, \texttt{!trusted}, or global $\Reject$ downgrade of an initially \texttt{validated} route.
+\end{theorem}
+\begin{proof}
+Sequential non-falling-through \texttt{return} guards partition inputs: lines~83--117 check $\neg$\texttt{inference\-Healthy}, $\neg$\texttt{has\-Observations}, and \texttt{untrusted\-Regions.\allowbreak{}length > 0} ($\Degraded$, \texttt{publishable=false}). Under matched \texttt{validation}, lines~120--122 extract \texttt{hard\-Violations} and \texttt{non\-Stale\-Hard} via \texttt{STALE\_CODES}; lines~124--140 check \texttt{!plan} ($\Degraded$, \texttt{publishable=false}); lines~142--158 check \texttt{non\-Stale\-Hard.\allowbreak{}length > 0} ($\Reject$, \texttt{publishable=false}); lines~161--183 check \texttt{plan\-Invalidated || hard\-Violations.\allowbreak{}length > 0} ($\Reroute_{\text{stale}}$, \texttt{publishable = false}, \texttt{candidate\_route\_display\_allowed = true}); lines~186 ($\Reroute_{\text{incident}}$) and~206 ($\Normal$) alone return \texttt{publishable=true}, strictly entailing (i)--(iv). Dynamic \texttt{validate\-Dynamic\-Decisions} screens regions first (lines~201--287), calls \texttt{decide\-Safety\-State} once with \texttt{plan\-Invalidated = active\-Incident\-Ids.\allowbreak{}length > 0} (line~318), and at lines~324--344 downgrades solely initially \texttt{validated} regions upon global $\Reject$.
+\end{proof}
+
+\needspace{4\baselineskip}
+\begin{theorem}[Bounded-Error Fusion Safety Under Positive Weights and Rounding]\label{thm:fusion}
+Consider multi-sensor records $\{ (x_i, r_i, q_i, \text{obs}_i, \text{rec}_i) \}_{i=1}^m$ for region $r$ processed by \texttt{fuse\-Sensor\-Readings} (\texttt{fusion.\allowbreak{}ts:\allowbreak{}107--266}) at $t_{\text{now}}$ under spread threshold $r_{\text{rel}}$, sigma factor $r_\sigma$, and quorum $k_{\min} =$ \texttt{cfg.\allowbreak{}min\-Sensors} (default~$2$). Let $\calI_{\text{acc}}$ be the accepted records surviving region-match, finiteness/non-negativity, future-timestamp, staleness, duplicate-key (\texttt{sensor\-Id|observed\-At}, so distinct timestamps from one sensor count separately if unaggregated), and floor gating (where non-finite $r_i, q_i$ default to $0.5$, clamp independently to $[0,1]$, and form $w_i = \text{clamp}_{[0,1]}(\tilde{r}_i \tilde{q}_i) \ge$ \texttt{cfg.\allowbreak{}reliability\-Floor}), plus batch skew ($\le$ \texttt{maxSkewMs}) and pairwise conflict gating ($|\calI_{\text{acc}}|=2$: $\max(1,\allowbreak r_{\text{rel}}\max(1, \tilde{x}))$; $|\calI_{\text{acc}}|\ge 3$: $\max(r_{\text{rel}}\max(1, \tilde{x}),\allowbreak r_\sigma \max(1, \sigma_{\text{MAD}}))$). Assume under exact real arithmetic:
+(H1) $|\calI_{\text{acc}}| \ge k_{\min}$ and total weight $W = \sum_{j\in\calI_{\text{acc}}} w_j > 0$ (e.g., \texttt{cfg.\allowbreak{}reliability\-Floor} ${}> 0$, since \texttt{reliability\-Floor=0} permits division by zero at line~253); and
+(H2) true count $x^*$ satisfies $|x_i - x^*| \le \epsilon$ for all $i \in \calI_{\text{acc}}$.
+Then $\hat{x} = W^{-1} \sum_{i\in\calI_{\text{acc}}} w_i x_i$ and 4-decimal nearest-rounded $\hat{x}_4 = \texttt{round}_4(\hat{x})$ (\texttt{fusion.\allowbreak{}ts:\allowbreak{}259}) satisfy
+\begin{equation}
+|\hat{x} - x^*| \le \epsilon, \qquad |\hat{x}_4 - x^*| \le \epsilon + 5 \times 10^{-5}.
+\end{equation}
+Moreover, if all accepted records share a common-mode offset $b$ ($x_i = x^* + b + \eta_i$), convex linearity leaves offset $b$ structurally unattenuated in $\hat{x} - x^* = b + \sum_{i\in\calI_{\text{acc}}} \tilde{w}_i \eta_i$ regardless of reliability weights (and $|\hat{x} - x^*| > \epsilon$ holds whenever $|b| - |\sum_i \tilde{w}_i\eta_i| > \epsilon$).
+\end{theorem}
+\begin{proof}
+Under (H1), the quorum guard (line~238) and positive weight condition $W>0$ guarantee normalized convex weights $\tilde{w}_i = w_i / W \ge 0$ with $\sum_{i\in\calI_{\text{acc}}} \tilde{w}_i = 1$. By the triangle inequality and (H2), $|\hat{x} - x^*| = |\sum_i \tilde{w}_i (x_i - x^*)| \le \sum_i \tilde{w}_i |x_i - x^*| \le \epsilon$, and decimal nearest rounding at line~259 adds at most $0.5 \times 10^{-4} = 5 \times 10^{-5}$ under real arithmetic. Common-mode linearity follows from $\sum_i \tilde{w}_i b = b$. Separately, Track~E tests an independent \emph{single rotating biased sensor} ($+40$ on one sensor per seed), where reliability weighting cannot discard the offset when spread remains below the conflict gate ($\text{MAE}=13.3338$ vs.\ \texttt{median} $5.1655$).
+\end{proof}
+
+\needspace{4\baselineskip}
+\begin{proposition}[Conditional Cost-Stability Gap Under Strictly Separating Regimes]\label{prop:cost_stability}
+Under a finite-horizon evacuation model, let $\mathcal{U}$ be the nonempty set of all dynamically feasible control policies under scalar cost $J : \mathcal{U} \to \mathbb{R}_{\ge 0}$, let $U^* \in \argmin_{U \in \mathcal{U}} J(U)$ be an unconstrained minimizer, and let $S(U) \ge 0$ measure route switching. For threshold $K < S(U^*)$, define stabilized subclass $\mathcal{S}_K = \{U \in \mathcal{U} : S(U) \le K\}$, assuming $\mathcal{S}_K$ is nonempty and attains $\min_{\Pi \in \mathcal{S}_K} J(\Pi)$. Whenever active congestion shifts yield $\mathcal{S}_K \cap \argmin_{U \in \mathcal{U}} J(U) = \varnothing$—equivalently strict separation $J(U^*) < \min_{\Pi \in \mathcal{S}_K} J(\Pi)$—every policy $\Pi \in \mathcal{S}_K$ incurs a strictly positive performance penalty $\Delta J(\Pi) = J(\Pi) - J(U^*) > 0$. Empirically, V7.4 claim \texttt{C65} (\texttt{CLAIMS.md}) reports that none of the tested V7.4 configurations reduced switching without increasing makespan under the V7.4 model, while V7.5 benchmarks report differences across the tested strategies without establishing strict optimality separation universally across all models.
+\end{proposition}
+\begin{proof}
+Because $\min_{\Pi \in \mathcal{S}_K} J(\Pi)$ is attained and $\mathcal{S}_K \cap \argmin_{\mathcal{U}} J = \varnothing$, $J(\Pi) \ge \min_{\Pi' \in \mathcal{S}_K} J(\Pi') > J(U^*)$ for all $\Pi \in \mathcal{S}_K$, giving $J(\Pi) - J(U^*) > 0$.
+\end{proof}

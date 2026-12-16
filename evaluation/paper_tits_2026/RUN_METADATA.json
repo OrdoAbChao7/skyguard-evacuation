@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-13T08:09:03.069772+00:00",
+  "executor": "Google Colab CPU VM (colab2 session skyguard-tits)",
+  "files": [
+    "colab_driver.py",
+    "e1_runs.jsonl",
+    "e1_summary.json",
+    "e2_runs.jsonl",
+    "e2_summary.json",
+    "run_colab_e1_hankou_ctm.py",
+    "run_colab_e2_perception_propagation.py"
+  ],
+  "note": "Synthetic stochastic Weidmann-CTM (E1) and empirical ShanghaiTech Part A P2PNet error propagation (E2). Frozen repository evidence untouched."
+}
