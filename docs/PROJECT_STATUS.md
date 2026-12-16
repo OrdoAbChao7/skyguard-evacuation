@@ -3,7 +3,7 @@
 > **唯一事实来源（Single Source of Truth）**：本文件描述项目当前真实状态。  
 > 研发规则与长期目标见 [`AGENTS.md`](../AGENTS.md)；安全边界见 [`LIMITATIONS.md`](LIMITATIONS.md)、[`MVP_LIMITATIONS.md`](MVP_LIMITATIONS.md)；
 > 技术主张等级见 [`research/CLAIMS.md`](../research/CLAIMS.md)。  
-> 最后核对：2026-11-18（数据来自仓库文件与脚本，不复制旧报告）。
+> 最后核对：2026-12-15（数据来自仓库文件与脚本，不复制旧报告）。
 
 ## 1. 项目定位
 
@@ -855,3 +855,12 @@ Docker daemon/CI 实跑、第三方安全评审与真实演练。
 - **全站自定义主题色**：新增 `ThemeSettings`（8 组快捷主题色、4 套明暗预设、导航栏/主色调独立 Hex 与取色器、基于 WCAG 相对亮度自动计算前景对比色、持久同步至 `:root` 与 `<meta name="theme-color">`），同时严格隔离安全四态语义色（`NORMAL` / `REROUTE` / `REJECT` / `DEGRADED`），不被自定义主题色覆盖。
 - **数据边界未变更**：三阳广场 12 区合成模拟数据仍严格只读展示，不进入后端 44 区规划器、独立校验器与四态状态机；未新增任何算法、平台或硬件实机验证主张。
 - **验证（本机）**：后端 **398/398**、前端 **20 文件 / 152/152**、`npm run demo`（安全三场景）、`npm run demo:mvp`（MVP 三场景）与 `npm run build` 全部通过。
+
+### 2026-12-15：第一版交付整理与归档（竞赛初赛材料 + 论文初版）
+
+- **总归档索引与清单**：新增 [`docs/ARCHIVE_V1_20261215.md`](ARCHIVE_V1_20261215.md)，更新 [`submission/README.md`](../submission/README.md)，生成 [`submission/SHA256SUMS_V1_20261215.txt`](../submission/SHA256SUMS_V1_20261215.txt)（39 项）与 [`paper/SHA256SUMS_V1_20261215.txt`](../paper/SHA256SUMS_V1_20261215.txt)（59 项）。
+- **竞赛初赛第一版归档（`submission/`）**：收纳 20 页技术设计说明书（`.docx`/`.pdf`）、答辩汇报 PPT（`.pptx`/`.pdf`）、1080p 演示视频（配音版/无配音版/字幕/分镜）、[`设计文档事实核验清单.md`](../submission/设计文档事实核验清单.md)、最终版 `fig1`–`fig6`、高清标注截图与 `scripts/` 下 8 个构建/审校脚本。
+- **论文初版与增补实验归档（`paper/` + `evaluation/paper_tits_2026*`）**：收纳手稿与投稿包（`paper/submission_package/`、`SkyGuard_Submission_Package.zip`）、LaTeX 源码与审校审计文档，以及 `evaluation/paper_tits_2026/`（7/7 SHA-256 通过）与 `evaluation/paper_tits_2026_l4/`（5/5 SHA-256 通过）。
+- **工作区彻底清理与大文件隔离（释放约 656 MB）**：彻底清理过程候选图、旧截图备份、早期 `ppt_slides_gflow/`、`.aris` 轨迹、残留 `.claude/worktrees/`（349.9 MB）、18 个已合入 `main` 的本地旧分支（保留未合入的 `claude/dreamy-kilby-0e1dc8`）、LaTeX 编译临时文件、重复 `main_final.pdf`、`paper-backup-20261213/`、`__pycache__`、`.playwright-cli/` 与本地开发审计日志；更新 `.gitignore` 隔离大体积渲染成品、视频与报名模板，保持 Git 仓库轻量与防敏感信息误提交。
+- **验证（本机，2026-12-15）**：后端 **398/398**、前端 **20 文件 / 152/152**（总计 **550/550**）、`npm run demo`（3/3）、`npm run demo:mvp`（3/3）、`npm run build`、`verify:evidence` **178/178**、V7.2 冻结基线 **299/299**，以及 4 份第一版 SHA-256 清单（39+59+7+5）全部通过。
+- **边界与外部阻塞未变化**：仍为研究原型；AgentArts 真实租户与平台 Trace、昇腾 NPU/CANN/`.om`、真实 RTSP 摄像头、真实无人机平台、Docker/CI 实跑、真实场馆标定与专业消防评审均未实机验证；未对 Git 仓库执行提交、打标签或删分支（待人工确认）。
