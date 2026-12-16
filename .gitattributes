@@ -33,3 +33,8 @@ evaluation/v72/baseline_snapshot/** -text
 
 # V7.5 最终证据清单同样记录生成时字节；保持原样以便跨平台校验。
 evaluation/v75/v75-final-20261110/** -text
+
+# 第一版交付归档（paper/、submission/）的 SHA-256 清单按生成时原始字节登记；
+# 禁止换行符转换，保证任意平台干净检出后字节与清单一致。
+paper/** -text
+submission/** -text
