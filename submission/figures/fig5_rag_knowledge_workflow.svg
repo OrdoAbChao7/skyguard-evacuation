@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1044pt" height="547.2pt" viewBox="0 0 1044 547.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-12T23:31:58.340246</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 547.2 
+L 1044 547.2 
+L 1044 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 163.6731 387.459692 
+L 368.3754 387.459692 
+Q 381.321 387.459692 381.321 380.051446 
+L 381.321 86.962708 
+Q 381.321 79.554462 368.3754 79.554462 
+L 163.6731 79.554462 
+Q 150.7275 79.554462 150.7275 86.962708 
+L 150.7275 380.051446 
+Q 150.7275 387.459692 163.6731 387.459692 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #f8fafc; stroke: #0f2942; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 172.5732 199.938462 
+L 359.4753 199.938462 
+Q 367.5663 199.938462 367.5663 195.308308 
+L 367.5663 124.929969 
+Q 367.5663 120.299815 359.4753 120.299815 
+L 172.5732 120.299815 
+Q 164.4822 120.299815 164.4822 124.929969 
+L 164.4822 195.308308 
+Q 164.4822 199.938462 172.5732 199.938462 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 172.5732 294.856615 
+L 359.4753 294.856615 
+Q 367.5663 294.856615 367.5663 290.226462 
+L 367.5663 215.217969 
+Q 367.5663 210.587815 359.4753 210.587815 
+L 172.5732 210.587815 
+Q 164.4822 210.587815 164.4822 215.217969 
+L 164.4822 290.226462 
+Q 164.4822 294.856615 172.5732 294.856615 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 172.5732 378.199385 
+L 359.4753 378.199385 
+Q 367.5663 378.199385 367.5663 373.569231 
+L 367.5663 311.062154 
+Q 367.5663 306.432 359.4753 306.432 
+L 172.5732 306.432 
+Q 164.4822 306.432 164.4822 311.062154 
+L 164.4822 373.569231 
+Q 164.4822 378.199385 172.5732 378.199385 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #eef4fa; stroke: #1d4ed8; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 430.6761 387.459692 
+L 639.4239 387.459692 
+Q 652.3695 387.459692 652.3695 380.051446 
+L 652.3695 86.962708 
+Q 652.3695 79.554462 639.4239 79.554462 
+L 430.6761 79.554462 
+Q 417.7305 79.554462 417.7305 86.962708 
+L 417.7305 380.051446 
+Q 417.7305 387.459692 430.6761 387.459692 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #f8fafc; stroke: #1d4ed8; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 439.5762 194.382277 
+L 630.5238 194.382277 
+Q 638.6148 194.382277 638.6148 189.752123 
+L 638.6148 124.929969 
+Q 638.6148 120.299815 630.5238 120.299815 
+L 439.5762 120.299815 
+Q 431.4852 120.299815 431.4852 124.929969 
+L 431.4852 189.752123 
+Q 431.4852 194.382277 439.5762 194.382277 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 439.5762 283.281231 
+L 630.5238 283.281231 
+Q 638.6148 283.281231 638.6148 278.651077 
+L 638.6148 208.272738 
+Q 638.6148 203.642585 630.5238 203.642585 
+L 439.5762 203.642585 
+Q 431.4852 203.642585 431.4852 208.272738 
+L 431.4852 278.651077 
+Q 431.4852 283.281231 439.5762 283.281231 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #eef4fa; stroke: #1d4ed8; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 701.7246 387.459692 
+L 906.4269 387.459692 
+Q 919.3725 387.459692 919.3725 380.051446 
+L 919.3725 86.962708 
+Q 919.3725 79.554462 906.4269 79.554462 
+L 701.7246 79.554462 
+Q 688.779 79.554462 688.779 86.962708 
+L 688.779 380.051446 
+Q 688.779 387.459692 701.7246 387.459692 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #f8fafc; stroke: #0d9488; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 713.052 148.080738 
+L 895.0995 148.080738 
+Q 903.1905 148.080738 903.1905 143.450585 
+L 903.1905 122.151877 
+Q 903.1905 117.521723 895.0995 117.521723 
+L 713.052 117.521723 
+Q 704.961 117.521723 704.961 122.151877 
+L 704.961 143.450585 
+Q 704.961 148.080738 713.052 148.080738 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #ffffff; stroke: #0f2942; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 713.052 193.919262 
+L 895.0995 193.919262 
+Q 903.1905 193.919262 903.1905 189.289108 
+L 903.1905 167.9904 
+Q 903.1905 163.360246 895.0995 163.360246 
+L 713.052 163.360246 
+Q 704.961 163.360246 704.961 167.9904 
+L 704.961 189.289108 
+Q 704.961 193.919262 713.052 193.919262 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #eef4fa; stroke: #1d4ed8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 713.052 239.757785 
+L 895.0995 239.757785 
+Q 903.1905 239.757785 903.1905 235.127631 
+L 903.1905 213.828923 
+Q 903.1905 209.198769 895.0995 209.198769 
+L 713.052 209.198769 
+Q 704.961 209.198769 704.961 213.828923 
+L 704.961 235.127631 
+Q 704.961 239.757785 713.052 239.757785 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #eef4fa; stroke: #1d4ed8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 713.052 285.596308 
+L 895.0995 285.596308 
+Q 903.1905 285.596308 903.1905 280.966154 
+L 903.1905 259.667446 
+Q 903.1905 255.037292 895.0995 255.037292 
+L 713.052 255.037292 
+Q 704.961 255.037292 704.961 259.667446 
+L 704.961 280.966154 
+Q 704.961 285.596308 713.052 285.596308 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 713.052 331.434831 
+L 895.0995 331.434831 
+Q 903.1905 331.434831 903.1905 326.804677 
+L 903.1905 305.505969 
+Q 903.1905 300.875815 895.0995 300.875815 
+L 713.052 300.875815 
+Q 704.961 300.875815 704.961 305.505969 
+L 704.961 326.804677 
+Q 704.961 331.434831 713.052 331.434831 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 713.052 377.273354 
+L 895.0995 377.273354 
+Q 903.1905 377.273354 903.1905 372.6432 
+L 903.1905 351.344492 
+Q 903.1905 346.714338 895.0995 346.714338 
+L 713.052 346.714338 
+Q 704.961 346.714338 704.961 351.344492 
+L 704.961 372.6432 
+Q 704.961 377.273354 713.052 377.273354 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #fef2f2; stroke: #c7000b; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 162.0549 475.432615 
+L 908.0451 475.432615 
+Q 919.3725 475.432615 919.3725 468.9504 
+L 919.3725 433.298215 
+Q 919.3725 426.816 908.0451 426.816 
+L 162.0549 426.816 
+Q 150.7275 426.816 150.7275 433.298215 
+L 150.7275 468.9504 
+Q 150.7275 475.432615 162.0549 475.432615 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #0f2942; stroke: #0f2942; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 160.4367 109.650462 
+L 371.6118 109.650462 
+Q 381.321 109.650462 381.321 104.094277 
+L 381.321 85.110646 
+Q 381.321 79.554462 371.6118 79.554462 
+L 160.4367 79.554462 
+Q 150.7275 79.554462 150.7275 85.110646 
+L 150.7275 104.094277 
+Q 150.7275 109.650462 160.4367 109.650462 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #0f2942; stroke: #0f2942; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f2942" x="266.02425" y="135.18567" transform="rotate(-0 266.02425 135.18567)">声明式场馆拓扑 JSON</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.4px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="175.0005" y="155.163955" transform="rotate(-0 175.0005 155.163955)">• hankou-mvp.json: 44区 / 78通道 / 11出口</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.4px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="175.0005" y="171.832509" transform="rotate(-0 175.0005 171.832509)">• venue-default.json: 6区 / 11通道 / 4出口</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.4px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="175.0005" y="189.434968" transform="rotate(-0 175.0005 189.434968)">• 物理字段: area_sqm / capacity_per_min</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0d9488" x="266.02425" y="224.56678" transform="rotate(-0 266.02425 224.56678)">强约束场馆规则与门槛</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="175.0005" y="244.935096" transform="rotate(-0 175.0005 244.935096)">• min_confidence = 0.6 (低置信→DEGRADED)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="175.0005" y="262.091306" transform="rotate(-0 175.0005 262.091306)">• RULE_FLOOD_PREVENTION (防汛隔离)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="175.0005" y="279.255297" transform="rotate(-0 175.0005 279.255297)">• RULE_STAIR_CROWD_CONTROL (台阶限流)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c7000b" x="175.0005" y="292.120752" transform="rotate(-0 175.0005 292.120752)">• status: unknown / null 一律禁止规划</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d4ed8" x="266.02425" y="322.194775" transform="rotate(-0 266.02425 322.194775)">确定性 MCP 直读工具</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: middle; fill: #0f2942" x="266.02425" y="342.289139" transform="rotate(-0 266.02425 342.289139)">get_venue_information()</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: middle; fill: #0f2942" x="266.02425" y="359.649974" transform="rotate(-0 266.02425 359.649974)">get_venue_rules()</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="266.02425" y="374.082069" transform="rotate(-0 266.02425 374.082069)">100% 精确 JSON 返回 · 零语义失真</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 427.4397 109.650462 
+L 642.6603 109.650462 
+Q 652.3695 109.650462 652.3695 104.094277 
+L 652.3695 85.110646 
+Q 652.3695 79.554462 642.6603 79.554462 
+L 427.4397 79.554462 
+Q 417.7305 79.554462 417.7305 85.110646 
+L 417.7305 104.094277 
+Q 417.7305 109.650462 427.4397 109.650462 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #1d4ed8; stroke: #1d4ed8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f2942" x="535.05" y="135.194858" transform="rotate(-0 535.05 135.194858)">应急规程 Markdown 语料切分</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="441.1944" y="156.056324" transform="rotate(-0 441.1944 156.056324)">• 策略: 按 Markdown 二/三级标题边界切片</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="441.1944" y="172.733227" transform="rotate(-0 441.1944 172.733227)">• 窗口: 400–600 tokens | 重叠 80 tokens</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="441.1944" y="189.418073" transform="rotate(-0 441.1944 189.418073)">• 语料: 疏散 SOP / 巡检要点 / 广播话术</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d4ed8" x="535.05" y="218.016313" transform="rotate(-0 535.05 218.016313)">5 维检索元数据标签 (Metadata)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="442.0035" y="235.476741" transform="rotate(-0 442.0035 235.476741)">region_type:</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="517.2498" y="235.482015" transform="rotate(-0 517.2498 235.482015)">plaza / crest / eco / river</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="442.0035" y="246.58911" transform="rotate(-0 442.0035 246.58911)">incident_type:</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="517.2498" y="246.5869" transform="rotate(-0 517.2498 246.5869)">sensor_gap / closure / surge</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="442.0035" y="257.734605" transform="rotate(-0 442.0035 257.734605)">mandatory:</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="517.2498" y="257.787682" transform="rotate(-0 517.2498 257.787682)">true / false (合规硬条)</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="442.0035" y="268.847052" transform="rotate(-0 442.0035 268.847052)">source:</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="517.2498" y="268.811639" transform="rotate(-0 517.2498 268.811639)">venue_sop_manual.md</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f2942" x="442.0035" y="279.926218" transform="rotate(-0 442.0035 279.926218)">doc_id:</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="517.2498" y="279.931491" transform="rotate(-0 517.2498 279.931491)">SOP-FLOOD-01 / SOP-STAIR-02</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 698.4882 109.650462 
+L 909.6633 109.650462 
+Q 919.3725 109.650462 919.3725 104.094277 
+L 919.3725 85.110646 
+Q 919.3725 79.554462 909.6633 79.554462 
+L 698.4882 79.554462 
+Q 688.779 79.554462 688.779 85.110646 
+L 688.779 104.094277 
+Q 688.779 109.650462 698.4882 109.650462 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #0d9488; stroke: #0d9488; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f2942" x="804.07575" y="130.712678" transform="rotate(-0 804.07575 130.712678)">1. Start</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f2942" x="804.07575" y="142.039006" transform="rotate(-0 804.07575 142.039006)">注入安全四态 + 版本号 + 缺口区域</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d4ed8" x="804.07575" y="176.551113" transform="rotate(-0 804.07575 176.551113)">2. Knowledge / RAG</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f2942" x="804.07575" y="187.85125" transform="rotate(-0 804.07575 187.85125)">按 region/incident 召回 Top-K SOP</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d4ed8" x="804.07575" y="222.50072" transform="rotate(-0 804.07575 222.50072)">3. LLM 推理节点</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f2942" x="804.07575" y="233.70874" transform="rotate(-0 804.07575 233.70874)">多源冲突归因 + VoI 调查参数翻译</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #d97706" x="804.07575" y="268.343508" transform="rotate(-0 804.07575 268.343508)">4. Condition 门禁</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f2942" x="804.07575" y="279.543607" transform="rotate(-0 804.07575 279.543607)">防环路签名拦截 · 遇批即断 (≤4步)</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0d9488" x="804.07575" y="314.102318" transform="rotate(-0 804.07575 314.102318)">5. Plugin-MCP 调用</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f2942" x="804.07575" y="325.397364" transform="rotate(-0 804.07575 325.397364)">调度 15 项统一工具 (RBAC+Zod)</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c7000b" x="804.07575" y="360.016289" transform="rotate(-0 804.07575 360.016289)">6. End 输出提案</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f2942" x="804.07575" y="371.213264" transform="rotate(-0 804.07575 371.213264)">仅输出 PENDING_APPROVAL 工单建议</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #1d4ed8" transform="translate(663.686869 162.687167)">SOP</text>
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; fill: #1d4ed8" transform="translate(663.9879 171.168449)">片段</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="535.05" y="445.444164" transform="rotate(-0 535.05 445.444164)">本地确定性安全收口：ToolRegistry (RBAC + Zod + 幂等指纹)  →  14 维独立 Validator (严禁读 plan.status)  →  四态状态机 &amp; 人工审批</text>
+   </g>
+   <g id="text_43">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #fde68a" x="535.05" y="465.41745" transform="rotate(-0 535.05 465.41745)">当前边界诚实标注: 本地模式运行于 LOCAL DEMO + 6 节点官方编排蓝图（契约与 Stub 已测，无真实 AgentArts 云端租户 Trace）</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="266.02425" y="98.051469" transform="rotate(-0 266.02425 98.051469)">Layer 1 · 确定性结构化场馆库</text>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="535.05" y="98.040297" transform="rotate(-0 535.05 98.040297)">Layer 2 · AgentArts RAG 应急规程库</text>
+   </g>
+   <g id="patch_20">
+    <path d="M 439.5762 379.588431 
+L 630.5238 379.588431 
+Q 641.8512 379.588431 641.8512 373.106215 
+L 641.8512 299.023754 
+Q 641.8512 292.541538 630.5238 292.541538 
+L 439.5762 292.541538 
+Q 428.2488 292.541538 428.2488 299.023754 
+L 428.2488 373.106215 
+Q 428.2488 379.588431 439.5762 379.588431 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #fef2f2; stroke: #c7000b; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_46">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="804.07575" y="98.040297" transform="rotate(-0 804.07575 98.040297)">AgentArts 6 节点编排闭环</text>
+   </g>
+   <g id="patch_21">
+    <path d="M 804.07575 150.083936 
+Q 804.07575 155.722154 804.07575 159.929341 
+" clip-path="url(#p7019cee3a7)" style="fill: none; stroke: #0d9488; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 808.07575 153.429341 
+L 804.07575 159.929341 
+L 800.07575 153.429341 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #0d9488; stroke: #0d9488; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 804.07575 195.922459 
+Q 804.07575 201.560677 804.07575 205.767864 
+" clip-path="url(#p7019cee3a7)" style="fill: none; stroke: #0d9488; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 808.07575 199.267864 
+L 804.07575 205.767864 
+L 800.07575 199.267864 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #0d9488; stroke: #0d9488; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 804.07575 241.760982 
+Q 804.07575 247.3992 804.07575 251.606387 
+" clip-path="url(#p7019cee3a7)" style="fill: none; stroke: #0d9488; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 808.07575 245.106387 
+L 804.07575 251.606387 
+L 800.07575 245.106387 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #0d9488; stroke: #0d9488; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 804.07575 287.599505 
+Q 804.07575 293.237723 804.07575 297.44491 
+" clip-path="url(#p7019cee3a7)" style="fill: none; stroke: #0d9488; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 808.07575 290.94491 
+L 804.07575 297.44491 
+L 800.07575 290.94491 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #0d9488; stroke: #0d9488; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 804.07575 333.438028 
+Q 804.07575 339.076246 804.07575 343.283433 
+" clip-path="url(#p7019cee3a7)" style="fill: none; stroke: #0d9488; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 808.07575 336.783433 
+L 804.07575 343.283433 
+L 800.07575 336.783433 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #0d9488; stroke: #0d9488; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 640.611179 176.843421 
+Q 671.786515 177.713684 701.245282 178.536029 
+" clip-path="url(#p7019cee3a7)" style="fill: none; stroke: #1d4ed8; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 694.85943 174.356209 
+L 701.245282 178.536029 
+L 694.636196 182.353094 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #1d4ed8; stroke: #1d4ed8; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 367.5663 359.678769 
+L 399.1212 359.678769 
+L 399.1212 405.980308 
+L 670.9788 405.980308 
+L 670.9788 316.155323 
+L 700.1064 316.155323 
+" clip-path="url(#p7019cee3a7)" style="fill: none; stroke: #0d9488; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 804.07575 379.272114 
+Q 804.07575 402.04437 804.07575 423.099388 
+" clip-path="url(#p7019cee3a7)" style="fill: none; stroke: #c7000b; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 808.07575 416.599388 
+L 804.07575 423.099388 
+L 800.07575 416.599388 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #c7000b; stroke: #c7000b; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 266.02425 380.202327 
+Q 266.02425 402.509121 266.02425 423.28948 
+" clip-path="url(#p7019cee3a7)" style="fill: none; stroke: #0f2942; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 270.02425 416.78948 
+L 266.02425 423.28948 
+L 262.02425 416.78948 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #0f2942; stroke: #0f2942; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 454.14 310.136123 
+L 615.96 310.136123 
+Q 624.051 310.136123 624.051 305.505969 
+L 624.051 294.3936 
+Q 624.051 289.763446 615.96 289.763446 
+L 454.14 289.763446 
+Q 446.049 289.763446 446.049 294.3936 
+L 446.049 305.505969 
+Q 446.049 310.136123 454.14 310.136123 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #c7000b; stroke: #c7000b; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_47">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c7000b" x="535.05" y="330.416766" transform="rotate(-0 535.05 330.416766)">RAG 严禁覆盖物理容量与置信门槛</text>
+   </g>
+   <g id="text_48">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c7000b" x="439.5762" y="348.575011" transform="rotate(-0 439.5762 348.575011)">[禁止] 由文本切片修改 capacity_per_min</text>
+   </g>
+   <g id="text_49">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c7000b" x="439.5762" y="362.006254" transform="rotate(-0 439.5762 362.006254)">[禁止] 降低 min_confidence=0.6 或跳过校验</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0d9488" x="439.5762" y="375.495162" transform="rotate(-0 439.5762 375.495162)">[允许] 仅辅助归因与核查工单参数建议</text>
+   </g>
+   <g id="patch_30">
+    <path d="M 694.824534 316.155323 
+Q 698.890504 316.155323 701.048432 316.155323 
+" clip-path="url(#p7019cee3a7)" style="fill: none; stroke: #0d9488; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 694.548432 312.155323 
+L 701.048432 316.155323 
+L 694.548432 320.155323 
+z
+" clip-path="url(#p7019cee3a7)" style="fill: #0d9488; stroke: #0d9488; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_51">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="535.05" y="302.635843" transform="rotate(-0 535.05 302.635843)">硬隔离门禁 (RAG 只读参考)</text>
+   </g>
+   <g id="text_52">
+    <g id="patch_31">
+     <path d="M 379.840648 412.3538 
+L 690.259352 412.3538 
+Q 692.085352 412.3538 692.085352 410.5278 
+L 692.085352 401.432816 
+Q 692.085352 399.606816 690.259352 399.606816 
+L 379.840648 399.606816 
+Q 378.014648 399.606816 378.014648 401.432816 
+L 378.014648 410.5278 
+Q 378.014648 412.3538 379.840648 412.3538 
+z
+" style="fill: #ffffff; stroke: #0d9488; stroke-width: 0.9; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0d9488" x="535.05" y="408.424269" transform="rotate(-0 535.05 408.424269)">确定性场馆参数直通路径（物理绕过 RAG 文本，直达 Plugin-MCP 与独立校验器）</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7019cee3a7">
+   <rect x="130.5" y="65.664" width="809.1" height="421.344"/>
+  </clipPath>
+ </defs>
+</svg>
